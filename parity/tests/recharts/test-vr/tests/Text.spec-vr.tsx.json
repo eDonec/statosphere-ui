@@ -1,27 +1,48 @@
 {
   "source": "test-vr/tests/Text.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Text with default props",
-    "Text with verticalAnchor",
-    "Text with maxLines",
-    "Text with maxLines + width",
-    "Text with width + verticalAnchor",
-    "Text with scaleToFit and width",
-    "Text with scaleToFit without width (no effect)",
-    "Text with angle rotation around pivot point",
-    "Text with maxLines without width (no effect)",
-    "Text with scaleToFit bypassing maxLines",
-    "Text with ellipsis truncation",
-    "Text with breakAll character breaking",
-    "Text with different textAnchor alignments",
-    "Text with undefined and null children",
-    "Text with numeric children",
-    "Text with complex style and lineHeight combinations",
-    "Text with angle and textAnchor combinations",
-    "Text with scaleToFit and angle combination",
-    "Text with width + verticalAnchor + scaleToFit combination"
-  ]
+  "cases": {
+    "Text with default props": "open",
+    "Text with verticalAnchor": "open",
+    "Text with maxLines": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with maxLines + width": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with width + verticalAnchor": "open",
+    "Text with scaleToFit and width": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with scaleToFit without width (no effect)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with angle rotation around pivot point": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with maxLines without width (no effect)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with scaleToFit bypassing maxLines": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with ellipsis truncation": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with breakAll character breaking": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with different textAnchor alignments": "open",
+    "Text with undefined and null children": "open",
+    "Text with numeric children": "open",
+    "Text with complex style and lineHeight combinations": "open",
+    "Text with angle and textAnchor combinations": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with scaleToFit and angle combination": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Text with width + verticalAnchor + scaleToFit combination": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

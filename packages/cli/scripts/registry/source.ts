@@ -16,6 +16,7 @@ export interface SourceFile {
 
 const KINDS: { from: string; to: string; type: FileType }[] = [
   { from: "ui", to: "ui", type: "registry:ui" },
+  { from: "charts", to: "ui/charts", type: "registry:ui" },
   { from: "lib", to: "lib", type: "registry:lib" },
   { from: "hooks", to: "hooks", type: "registry:hook" },
   { from: "behaviours", to: "lib", type: "registry:lib" },
@@ -120,6 +121,23 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+export function readCharts(folder: string, components: Map<string, SourceFile>): BlockSource[] {
+  const paths = new Map([...components.keys()].map((path) => [path, path]));
+  return listFiles(folder)
+    .filter((file) => file.startsWith("chart-"))
+    .map((file) => {
+      const path = `charts/${file}`;
+      const chart = readSource(join(folder, file), { source: path, path, type: "registry:block", paths });
+      const name = moduleOf(file);
+      return {
+        name,
+        description: /<CardTitle[^>]*>([^<{]+)</.exec(chart.code)?.[1].trim(),
+        categories: ["charts", `charts-${name.split("-")[1]}`],
+        files: [chart],
+      };
+    });
+}
+
 const withoutMenuColor = (code: string) =>
   code
     .replace(/^import \{ colored, MenuColor \} from "[^"]*";\n/m, "")
@@ -158,7 +176,7 @@ function readSource(
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: `${PACKAGE}/${wanted}` });
       continue;
     }
-    const resolved = ["", ".ts", ".tsx", ".client.ts"]
+    const resolved = ["", ".ts", ".tsx", ".client.ts", "/index.ts"]
       .map((extension) => `${wanted}${extension}`)
       .find((name) => paths.has(name));
     if (!resolved) {
@@ -169,11 +187,12 @@ function readSource(
     edits.push({
       start: literal.start! + 1,
       end: literal.end! - 1,
-      text: `@/registry/{style}/${target.replace(SOURCE, "")}`,
+      text: `@/registry/{style}/${target.replace(/(?:\/index)?\.tsx?$/, "")}`,
     });
   }
 
-  for (const { openingElement } of getDescendants(tree, t.isJSXElement)) {
+  const icons = getDescendants(tree, t.isImportSpecifier).filter(({ local }) => local.name === "Icon");
+  for (const { openingElement } of icons.length > 0 ? getDescendants(tree, t.isJSXElement) : []) {
     if (
       openingElement.name.type === "JSXIdentifier" &&
       openingElement.name.name === "Icon" &&
@@ -182,15 +201,17 @@ function readSource(
       edits.push({ start: openingElement.name.start!, end: openingElement.name.end!, text: "IconPlaceholder" });
     }
   }
-  for (const specifier of getDescendants(tree, t.isImportSpecifier)) {
-    if (specifier.local.name === "Icon" && specifier.start === specifier.local.start) {
+  for (const specifier of icons) {
+    if (specifier.start === specifier.local.start) {
       edits.push({ start: specifier.start!, end: specifier.end!, text: "IconPlaceholder" });
     }
   }
 
+  const nested = /^(ui|lib)\/.+\//.exec(path);
   return {
     path,
     type,
+    ...(nested && { target: `@${path}` }),
     code: applyEdits(code, edits),
     imports: [...imports].sort(),
     packages: [...packages].filter(mergeableDependencies).sort(),

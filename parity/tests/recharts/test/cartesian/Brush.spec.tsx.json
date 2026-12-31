@@ -1,30 +1,71 @@
 {
   "source": "test/cartesian/Brush.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Brush /> > with panorama > should render two lines, one for the big chart another in the panorama",
-    "<Brush /> > with panorama > should hide dots in the main chart after moving the slider, but keep all dots in the panorama visible",
-    "<Brush /> > Render 2 travelers and 1 slide in simple Brush",
-    "<Brush /> > custom traveller Element should receive extra sneaky props",
-    "<Brush /> > custom traveller component receives props",
-    "<Brush /> > Should not filter out the value 0 in scaleValues and cause indices to be off by 1",
-    "<Brush /> > Don't render any travellers or slide when data is empty in simple Brush",
-    "<Brush /> > Renders Brush in a custom component",
-    "<Brush /> > Render panorama when specified LineChart as child",
-    "<Brush /> > mouse over on traveller will trigger the brush text display",
-    "<Brush /> > mouse down on traveller will trigger the brush text display, and mouse move out will hide the brush text",
-    "<Brush /> > render text when alwaysShowText is true",
-    "<Brush /> > Brush a11y features > Brush travellers should be marked up correctly",
-    "<Brush /> > Brush a11y features > Brush text should appear while travellers are in focus",
-    "<Brush /> > Brush a11y features > Travellers should move when valid keyboard events are fired",
-    "<Brush /> > Brush a11y features > Travellers should move when valid keyboard events are fired AFTER mouse interaction",
-    "<Brush /> > Brush a11y features > Travellers should move and chart should update when brush start and end indexes are controlled",
-    "<Brush /> > Brush a11y features > Should render panorama in brush",
-    "<Brush /> > panorama and state integration > should select data from the parent chart",
-    "<Brush /> > panorama and state integration > should have its own viewBox, and its own YAxis range",
-    "<Brush /> > dy props > should added its given y value",
-    "<Brush /> > dy props > should added its automatically calculated y value"
-  ]
+  "cases": {
+    "<Brush /> > with panorama > should render two lines, one for the big chart another in the panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > with panorama > should hide dots in the main chart after moving the slider, but keep all dots in the panorama visible": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Render 2 travelers and 1 slide in simple Brush": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > custom traveller Element should receive extra sneaky props": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > custom traveller component receives props": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Should not filter out the value 0 in scaleValues and cause indices to be off by 1": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Don't render any travellers or slide when data is empty in simple Brush": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Renders Brush in a custom component": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Render panorama when specified LineChart as child": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > mouse over on traveller will trigger the brush text display": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > mouse down on traveller will trigger the brush text display, and mouse move out will hide the brush text": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > render text when alwaysShowText is true": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Brush travellers should be marked up correctly": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Brush text should appear while travellers are in focus": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Travellers should move when valid keyboard events are fired": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Travellers should move when valid keyboard events are fired AFTER mouse interaction": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Travellers should move and chart should update when brush start and end indexes are controlled": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > Brush a11y features > Should render panorama in brush": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > panorama and state integration > should select data from the parent chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > panorama and state integration > should have its own viewBox, and its own YAxis range": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > dy props > should added its given y value": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Brush /> > dy props > should added its automatically calculated y value": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

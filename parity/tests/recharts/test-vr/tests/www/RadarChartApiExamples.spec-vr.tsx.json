@@ -8,7 +8,7 @@
       ]
     },
     "SpecifiedDomainRadarChart": {
-      "excluded": "It is about PolarRadiusAxis.domain=[0, 150], which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "SimpleRadarChart": {
       "covered": [
@@ -17,7 +17,7 @@
       ]
     },
     "RadarChartExample": {
-      "excluded": "It is about PolarRadiusAxis.domain=[0, 150], which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }
   }
 }

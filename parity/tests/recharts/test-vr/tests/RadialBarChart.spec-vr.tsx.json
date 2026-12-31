@@ -25,34 +25,34 @@
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > the examples of Recharts' website > a radius axis with a dataKey names the rings"
     },
     "Rings With Types": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Rings With Data Keys And Types": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Rings With Custom Domain": {
-      "excluded": "It is about PolarAngleAxis.domain=[0, totalCountOfRings], which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Rings With Radius Axis Vertically": {
-      "excluded": "It is about PolarAngleAxis.domain=[0, totalCountOfRings], which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Reversed Angle Axis": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Reversed Radius Axis": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Reversed Both Axes": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Angled": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Chart Reversed By Angles": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Chart Reversed By Both Angles And Reverse Axis": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }
   }
 }

@@ -1,25 +1,56 @@
 {
   "source": "omnidoc/readStorybookDoc.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "readStorybookDoc > should identify all exported symbols",
-    "readStorybookDoc > should return null when SVG parent info not available",
-    "readStorybookDoc > should return empty array for unknown component props",
-    "readStorybookDoc > should return props for known components",
-    "readStorybookDoc > should return all chart components",
-    "readStorybookDoc > should return props for different components",
-    "readStorybookDoc > should return props for Area component",
-    "readStorybookDoc > should return props for Bar component",
-    "readStorybookDoc > should return null for SVG parent of any component",
-    "readStorybookDoc > should handle components in subdirectories",
-    "readStorybookDoc > should return sorted component names",
-    "readStorybookDoc > should return sorted prop names",
-    "readStorybookDoc > should handle ResponsiveContainer - which has no argTypes",
-    "readStorybookDoc > should get default value of a prop",
-    "readStorybookDoc > should get integer default value",
-    "readStorybookDoc > should return undefined for comment of unknown component",
-    "readStorybookDoc > should return undefined for comment of unknown prop"
-  ]
+  "cases": {
+    "readStorybookDoc > should identify all exported symbols": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return null when SVG parent info not available": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return empty array for unknown component props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return props for known components": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return all chart components": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return props for different components": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return props for Area component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return props for Bar component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return null for SVG parent of any component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should handle components in subdirectories": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return sorted component names": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return sorted prop names": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should handle ResponsiveContainer - which has no argTypes": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should get default value of a prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should get integer default value": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return undefined for comment of unknown component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readStorybookDoc > should return undefined for comment of unknown prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

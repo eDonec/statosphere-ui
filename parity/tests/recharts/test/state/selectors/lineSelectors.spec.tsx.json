@@ -1,12 +1,13 @@
 {
   "source": "test/state/selectors/lineSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectLinePoints > should return undefined when called out of Recharts context",
-    "selectLinePoints > should return undefined when called with initial state",
-    "selectLinePoints > when in Line chart > should call one more time after re-render with different dataKey",
-    "selectLinePoints > when in Line chart > should return the same points after rendering the same chart"
-  ]
+  "cases": {
+    "selectLinePoints > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLinePoints > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLinePoints > when in Line chart > should call one more time after re-render with different dataKey": "open",
+    "selectLinePoints > when in Line chart > should return the same points after rendering the same chart": "open"
+  }
 }

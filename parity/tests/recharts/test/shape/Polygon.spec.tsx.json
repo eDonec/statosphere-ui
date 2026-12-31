@@ -1,22 +1,29 @@
 {
   "source": "test/shape/Polygon.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Polygon /> > Render 1 path in simple Polygon",
-    "<Polygon /> > Don't render any path when points is empty or null",
-    "<Polygon /> > Renders null when points array has no valid points",
-    "<Polygon /> > Filters out points with only one valid coordinate",
-    "<Polygon /> > Render multi paths in simple Polygon when connectNulls is false",
-    "<Polygon /> > Render 1 path in simple Polygon when connectNulls is true",
-    "<Polygon /> > Render range polygon with baseLinePoints",
-    "<Polygon /> > Render range polygon with discontinuous points (no Z in outerPath)",
-    "<Polygon /> > Render range polygon with discontinuous baseline (no Z in rangePath)",
-    "<Polygon /> > Render range polygon without stroke",
-    "<Polygon /> > Handles events correctly",
-    "<Polygon /> > Renders standard polygon with custom className",
-    "<Polygon /> > Handles single point correctly",
-    "<Polygon /> > Correctly handles last invalid point if it causes empty segment"
-  ]
+  "cases": {
+    "<Polygon /> > Render 1 path in simple Polygon": "open",
+    "<Polygon /> > Don't render any path when points is empty or null": "open",
+    "<Polygon /> > Renders null when points array has no valid points": "open",
+    "<Polygon /> > Filters out points with only one valid coordinate": "open",
+    "<Polygon /> > Render multi paths in simple Polygon when connectNulls is false": "open",
+    "<Polygon /> > Render 1 path in simple Polygon when connectNulls is true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Polygon /> > Render range polygon with baseLinePoints": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Polygon /> > Render range polygon with discontinuous points (no Z in outerPath)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Polygon /> > Render range polygon with discontinuous baseline (no Z in rangePath)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Polygon /> > Render range polygon without stroke": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Polygon /> > Handles events correctly": "open",
+    "<Polygon /> > Renders standard polygon with custom className": "open",
+    "<Polygon /> > Handles single point correctly": "open",
+    "<Polygon /> > Correctly handles last invalid point if it causes empty segment": "open"
+  }
 }

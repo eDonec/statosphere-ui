@@ -36,10 +36,10 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders sectors in simple RadialBarChart"
     },
     "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a react element": {
-      "excluded": "It is about RadialBar.shape=<Shape />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a function": {
-      "excluded": "It is about RadialBar.shape=renderShape, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Renders 7 legend item when add a Legend element": {
       "excluded": "A legend with an entry for each row of a radial chart. No radial chart of shadcn has a legend. Ours has an entry for each series there, as in the other charts."
@@ -52,19 +52,19 @@
       "difference": "Cell takes the look of a bar and no class. No chart of shadcn gives it one."
     },
     "<RadialBarChart /> > Renders customized active shape when activeShape set to be a function": {
-      "excluded": "It is about RadialBar.activeShape=(props: SectorProps) => <Sector {...props} fill=\"red\" />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Renders customized active bar when activeBar set to be a ReactElement": {
-      "excluded": "It is about RadialBar.activeShape=<Sector fill=\"red\" />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Renders customized active bar when activeBar is set to be a truthy boolean": {
-      "excluded": "It is about RadialBar.activeShape=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Does not render customized active bar when activeBar set to be a falsy boolean": {
-      "excluded": "It is about RadialBar.activeShape=false, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > Renders customized active bar when activeBar set to be an object": {
-      "excluded": "It is about RadialBar.activeShape={ fill: 'red' }, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBarChart /> > RadialBarChart layout context > should provide viewBox": {
       "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."

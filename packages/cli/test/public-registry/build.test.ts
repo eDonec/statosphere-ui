@@ -10,6 +10,7 @@ import { withTempDir } from "../test-helpers/index.ts"
 
 const UI = path.resolve(import.meta.dirname, "../../../ui")
 const BLOCKS = path.resolve(import.meta.dirname, "../cli/fixtures/components/blocks")
+const CHARTS = path.resolve(import.meta.dirname, "../../../../apps/www/src/charts")
 
 async function build(files: Record<string, string>) {
   return withTempDir(async (folder) => {
@@ -43,7 +44,7 @@ describe("the public registry of packages/ui", () => {
     const temporary = path.join(import.meta.dirname, "../../../../.tmp")
     await fs.ensureDir(temporary)
     output = await fs.mkdtemp(path.join(temporary, "registry-"))
-    await buildRegistry({ components: UI, blocks: BLOCKS, output })
+    await buildRegistry({ components: UI, blocks: BLOCKS, charts: CHARTS, output })
   }, 120000)
 
   afterAll(async () => {
@@ -116,6 +117,49 @@ describe("the public registry of packages/ui", () => {
     }
   })
 
+  it("gives chart all of its parts, each with a place in the folder of the components", async () => {
+    const read = async (folder: string, target: string) =>
+      (await fs.readdir(path.join(UI, "src", folder))).map((file) => `${target}/${file}`)
+    const parts = [...(await read("charts", "@ui/charts")), ...(await read("lib/chart", "@lib/chart"))]
+    const { version } = await fs.readJson(path.resolve(UI, "../cli/package.json"))
+    for (const { name } of STYLES) {
+      const chart = registryItemSchema.parse(
+        await fs.readJson(path.join(output, `styles/${name}/chart.json`))
+      )
+      expect(chart.type).toBe("registry:ui")
+      expect(chart.files![0].path).toBe(`registry/${name}/ui/chart.tsx`)
+      expect(chart.files!.slice(1).map(({ target }) => target).sort()).toEqual(parts.sort())
+      expect(chart.dependencies).toBeUndefined()
+      expect(chart.devDependencies).toEqual([`@statosphere/ui-cli@^${version}`])
+      const { files: tooltip } = await fs.readJson(path.join(output, `styles/${name}/tooltip.json`))
+      expect(tooltip.map((file: { path: string }) => file.path)).toEqual([`registry/${name}/ui/tooltip.tsx`])
+      const { type } = await fs.readJson(path.join(output, `styles/${name}/index.json`))
+      expect(type).toBe("registry:style")
+    }
+  })
+
+  it("has every chart of the gallery in every style, with what it needs", async () => {
+    const charts = (await fs.readdir(CHARTS)).map((file) => path.basename(file, ".tsx"))
+    expect(charts.length).toBeGreaterThan(0)
+    for (const { name } of STYLES) {
+      const { items } = await fs.readJson(path.join(output, `styles/${name}/registry.json`))
+      const listed = items.filter((item: { categories?: string[] }) => item.categories?.includes("charts"))
+      expect(listed.map((item: { name: string }) => item.name).sort()).toEqual(charts.sort())
+      for (const chart of charts) {
+        const item = registryItemSchema.parse(
+          await fs.readJson(path.join(output, `styles/${name}/${chart}.json`))
+        )
+        expect(item.type).toBe("registry:block")
+        expect(item.description, chart).toBeTruthy()
+        expect(item.categories).toEqual(["charts", `charts-${chart.split("-")[1]}`])
+        expect(item.registryDependencies).toEqual(expect.arrayContaining(["card", "chart"]))
+        expect(item.files!.map((file) => [file.path, file.type])).toEqual([
+          [`registry/${name}/charts/${chart}.tsx`, "registry:block"],
+        ])
+      }
+    }
+  }, 60000)
+
   it("gives a block its page and its files", async () => {
     const block = registryItemSchema.parse(
       await fs.readJson(path.join(output, "styles/nova/login-01.json"))
@@ -171,6 +215,14 @@ describe("items of the public registry", () => {
       "registry/nova/lib/open-behaviour.ts",
       "registry/nova/lib/open.tsx",
     ])
+  })
+
+  it("takes an Icon for the placeholder only where it is imported", async () => {
+    const { button: item } = await build({
+      "ui/button.tsx": `${button}export const Own = ({ Icon }: { Icon: () => JSX.Element }) => <Icon />;\n`,
+    })
+    expect(item.files![0].content).toContain("=> <Icon />")
+    expect(item.files![0].content).not.toContain("IconPlaceholder")
   })
 
   it("refuses two items of one name", async () => {

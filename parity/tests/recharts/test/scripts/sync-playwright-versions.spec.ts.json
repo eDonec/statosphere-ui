@@ -1,9 +1,8 @@
 {
   "source": "test/scripts/sync-playwright-versions.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "replacePlaywrightVersion > replaces the version in the given content"
-  ]
+  "cases": {
+    "replacePlaywrightVersion > replaces the version in the given content": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

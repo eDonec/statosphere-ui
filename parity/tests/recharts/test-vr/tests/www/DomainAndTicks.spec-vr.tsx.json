@@ -1,13 +1,10 @@
 {
   "source": "test-vr/tests/www/DomainAndTicks.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "MassBarChart",
-    "MassBarChartCategoricalY",
-    "MassBarChartCustomYDomain",
-    "MassBarChartLogScale",
-    "MassBarChartCustomTicks"
-  ]
+  "cases": {
+    "MassBarChart": "open",
+    "MassBarChartCategoricalY": "open",
+    "MassBarChartCustomYDomain": "open",
+    "MassBarChartLogScale": "open",
+    "MassBarChartCustomTicks": "open"
+  }
 }

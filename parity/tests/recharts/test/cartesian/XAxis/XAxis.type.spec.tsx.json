@@ -1,16 +1,13 @@
 {
   "source": "test/cartesian/XAxis/XAxis.type.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis type > in vertical chart > with default type > should default to \"category\" type",
-    "XAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"",
-    "XAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"",
-    "XAxis type > in vertical chart > with type=\"auto\" > should infer type as \"number\"",
-    "XAxis type > in horizontal chart > with default type > should default to \"category\" type",
-    "XAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"",
-    "XAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"",
-    "XAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"category\""
-  ]
+  "cases": {
+    "XAxis type > in vertical chart > with default type > should default to \"category\" type": "open",
+    "XAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"": "open",
+    "XAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"": "open",
+    "XAxis type > in vertical chart > with type=\"auto\" > should infer type as \"number\"": "open",
+    "XAxis type > in horizontal chart > with default type > should default to \"category\" type": "open",
+    "XAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"": "open",
+    "XAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"": "open",
+    "XAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"category\"": "open"
+  }
 }

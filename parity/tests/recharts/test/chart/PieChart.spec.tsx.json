@@ -11,16 +11,16 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 sectors circles in simple PieChart"
     },
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an element": {
-      "excluded": "It is about Pie.activeShape=<Sector fill=\"#ff7300\" className=\"customized-active-shape\" />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a function": {
-      "excluded": "It is about Pie.activeShape=(props: SectorProps) => ( <Sector {...props} fill=\"#ff7300\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an object": {
-      "excluded": "It is about Pie.activeShape={ fill: '#ff7300', className: 'customized-active-shape' }, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a truthy boolean": {
-      "excluded": "It is about Pie.activeShape=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PieChart /> > Renders 6 sectors circles when add Cell to specified props of each slice": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 sectors circles when add Cell to specified props of each slice"
@@ -51,13 +51,13 @@
       "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
     },
     "<PieChart /> > mouse events > click on Sector should invoke onClick callback": {
-      "excluded": "It is about onClick, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<PieChart /> > mouse events > onMouseEnter Sector should invoke onMouseEnter callback": {
-      "excluded": "It is about onMouseEnter, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<PieChart /> > mouse events > onMouseLeave Sector should invoke onMouseLeave callback": {
-      "excluded": "It is about onMouseLeave, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<PieChart /> > PieChart layout context > should provide viewBox": {
       "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."

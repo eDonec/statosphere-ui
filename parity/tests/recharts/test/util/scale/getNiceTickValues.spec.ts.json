@@ -1,82 +1,135 @@
 {
   "source": "test/util/scale/getNiceTickValues.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getNiceTickValues > getValidInterval > should return correct interval",
-    "getNiceTickValues > getAdaptiveStep > should return 0 when roughStep is less than 0",
-    "getNiceTickValues > getAdaptiveStep > should return correct step",
-    "getNiceTickValues > getAdaptiveStep > should return bigger step for bigger numbers",
-    "getNiceTickValues > getAdaptiveStep > should return smaller step for small numbers",
-    "getNiceTickValues > getAdaptiveStep > should return correct step without decimals",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false (2)",
-    "getNiceTickValues > getTickOfSingleValue > should generate 3 ticks for single value with decimal between 0 and 1",
-    "getNiceTickValues > calculateStep > should return zeros for non-finite calculations",
-    "getNiceTickValues > calculateStep > should calculate step correctly",
-    "getNiceTickValues > calculateStep > should contains 0 when min <= 0 and max >= 0",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count not allow decimals",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count not allow decimals",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count not allow decimals",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and odd tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and even tick count",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with -Infinity values",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of positive integer",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative to positive integer & has odd ticks",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative integer",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has odd ticks",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has even ticks",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [39.9156, 42.5401, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [0.3885416666666666, 0.04444444444444451, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7] not allow decimals",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 14, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1e+100, 6]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, Infinity, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, 100, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-100, Infinity, 5]",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with very small values [0, 0.000013202017268238587, 5]",
-    "getNiceTickValues > getSnap125Step > should return 0 when roughStep is less than 0",
-    "getNiceTickValues > getSnap125Step > should snap to the nearest nice number",
-    "getNiceTickValues > getSnap125Step > should return 0.25 for roughStep of 0.25",
-    "getNiceTickValues > getSnap125Step > should return 0.5 for roughStep of 0.5",
-    "getNiceTickValues > getSnap125Step > should snap up to next order of magnitude when normalized > 5",
-    "getNiceTickValues > getSnap125Step > should return bigger step for bigger numbers",
-    "getNiceTickValues > getSnap125Step > should return smaller step for small numbers",
-    "getNiceTickValues > getSnap125Step > should return correct step without decimals",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer ticks for [0, 14], 5 (step of 5 instead of 4)",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should return correct ticks with [0, 1], 5",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for [-5, 95], 7",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for negative ranges [-105, -25], 6",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks when min > max (reversed) [67, 5], 5",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should return correct ticks with small range [1, 5], 5",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer integer ticks for float range [39.9156, 42.5401], 5",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer integer ticks for negative-to-positive float range [-4.10389, 0.59414], 7",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for very small values [0, 0.000013202017268238587], 5",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should handle very large numbers [0, 1e100], 6",
-    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice step ticks constrained to domain [0, 14], 5",
-    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should return correct ticks with [0, 1], 5",
-    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice step ticks constrained to domain [-5, 95], 7",
-    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice round step ticks for [0, 100], 6",
-    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce stable ticks for log-like positive domains",
-    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' for symlog-like domains > should include zero when domain spans negative and positive values"
-  ]
+  "cases": {
+    "getNiceTickValues > getValidInterval > should return correct interval": "open",
+    "getNiceTickValues > getAdaptiveStep > should return 0 when roughStep is less than 0": "open",
+    "getNiceTickValues > getAdaptiveStep > should return correct step": "open",
+    "getNiceTickValues > getAdaptiveStep > should return bigger step for bigger numbers": "open",
+    "getNiceTickValues > getAdaptiveStep > should return smaller step for small numbers": "open",
+    "getNiceTickValues > getAdaptiveStep > should return correct step without decimals": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false (2)": "open",
+    "getNiceTickValues > getTickOfSingleValue > should generate 3 ticks for single value with decimal between 0 and 1": "open",
+    "getNiceTickValues > calculateStep > should return zeros for non-finite calculations": "open",
+    "getNiceTickValues > calculateStep > should calculate step correctly": "open",
+    "getNiceTickValues > calculateStep > should contains 0 when min <= 0 and max >= 0": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and even tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with -Infinity values": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of positive integer": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative to positive integer & has odd ticks": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative integer": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has odd ticks": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has even ticks": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [39.9156, 42.5401, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [0.3885416666666666, 0.04444444444444451, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7] not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 14, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1e+100, 6]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, Infinity, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, 100, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-100, Infinity, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with very small values [0, 0.000013202017268238587, 5]": "open",
+    "getNiceTickValues > getSnap125Step > should return 0 when roughStep is less than 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should snap to the nearest nice number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should return 0.25 for roughStep of 0.25": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should return 0.5 for roughStep of 0.5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should snap up to next order of magnitude when normalized > 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should return bigger step for bigger numbers": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should return smaller step for small numbers": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getSnap125Step > should return correct step without decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer ticks for [0, 14], 5 (step of 5 instead of 4)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should return correct ticks with [0, 1], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for [-5, 95], 7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for negative ranges [-105, -25], 6": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks when min > max (reversed) [67, 5], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should return correct ticks with small range [1, 5], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer integer ticks for float range [39.9156, 42.5401], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nicer integer ticks for negative-to-positive float range [-4.10389, 0.59414], 7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should produce nice ticks for very small values [0, 0.000013202017268238587], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' > should handle very large numbers [0, 1e100], 6": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice step ticks constrained to domain [0, 14], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should return correct ticks with [0, 1], 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice step ticks constrained to domain [-5, 95], 7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce nice round step ticks for [0, 100], 6": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getTickValuesFixedDomain with niceTicks='snap125' > should produce stable ticks for log-like positive domains": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getNiceTickValues > getNiceTickValues with niceTicks='snap125' for symlog-like domains > should include zero when domain spans negative and positive values": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

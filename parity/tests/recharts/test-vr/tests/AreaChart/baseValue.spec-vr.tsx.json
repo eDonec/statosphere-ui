@@ -1,10 +1,11 @@
 {
   "source": "test-vr/tests/AreaChart/baseValue.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AreaChart with root baseValue",
-    "AreaChart with Area.baseValue"
-  ]
+  "cases": {
+    "AreaChart with root baseValue": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "AreaChart with Area.baseValue": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

@@ -1,18 +1,27 @@
 {
   "source": "test/state/selectors/selectIsTooltipActive.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectIsTooltipActive > default Tooltip props > should select false before any interactions",
-    "selectIsTooltipActive > default Tooltip props > should select true after mouse hover, and then false again on mouse leave",
-    "selectIsTooltipActive > with defaultIndex=number > should select true before any interactions",
-    "selectIsTooltipActive > with defaultIndex=number > should select true after mouse hover, and then false on mouse leave",
-    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select false before any interactions",
-    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select true after mouse hover, and then false on mouse leave",
-    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true before any interactions",
-    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true after mouse hover, and then false on mouse leave",
-    "selectIsTooltipActive > with active=true > should select false before any interactions",
-    "selectIsTooltipActive > with active=true > should select true after mouse hover, and then continue returning true after mouse leave"
-  ]
+  "cases": {
+    "selectIsTooltipActive > default Tooltip props > should select false before any interactions": "open",
+    "selectIsTooltipActive > default Tooltip props > should select true after mouse hover, and then false again on mouse leave": "open",
+    "selectIsTooltipActive > with defaultIndex=number > should select true before any interactions": "open",
+    "selectIsTooltipActive > with defaultIndex=number > should select true after mouse hover, and then false on mouse leave": "open",
+    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select false before any interactions": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select true after mouse hover, and then false on mouse leave": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true before any interactions": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true after mouse hover, and then false on mouse leave": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectIsTooltipActive > with active=true > should select false before any interactions": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectIsTooltipActive > with active=true > should select true after mouse hover, and then continue returning true after mouse leave": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

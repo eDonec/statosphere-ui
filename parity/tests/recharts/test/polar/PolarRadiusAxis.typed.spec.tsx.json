@@ -1,11 +1,14 @@
 {
   "source": "test/polar/PolarRadiusAxis.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "PolarRadiusAxis with strong typing > should allow implicit dataKey typing",
-    "PolarRadiusAxis with strong typing > should allow explicit dataKey typing and reject invalid values",
-    "PolarRadiusAxis event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "PolarRadiusAxis with strong typing > should allow implicit dataKey typing": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "PolarRadiusAxis with strong typing > should allow explicit dataKey typing and reject invalid values": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "PolarRadiusAxis event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

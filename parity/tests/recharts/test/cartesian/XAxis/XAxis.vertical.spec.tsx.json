@@ -1,14 +1,13 @@
 {
   "source": "test/cartesian/XAxis/XAxis.vertical.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<XAxis /> > layout=vertical > should render categorical XAxis when type=category",
-    "<XAxis /> > layout=vertical > should render categorical XAxis when type=undefined",
-    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=category",
-    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=undefined",
-    "<XAxis /> > layout=vertical > should allow switching to number",
-    "<XAxis /> > layout=vertical > should render with in LineChart VerticalWithSpecifiedDomain"
-  ]
+  "cases": {
+    "<XAxis /> > layout=vertical > should render categorical XAxis when type=category": "open",
+    "<XAxis /> > layout=vertical > should render categorical XAxis when type=undefined": "open",
+    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=category": "open",
+    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=undefined": "open",
+    "<XAxis /> > layout=vertical > should allow switching to number": "open",
+    "<XAxis /> > layout=vertical > should render with in LineChart VerticalWithSpecifiedDomain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

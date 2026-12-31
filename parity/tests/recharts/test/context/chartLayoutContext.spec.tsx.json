@@ -1,22 +1,35 @@
 {
   "source": "test/context/chartLayoutContext.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ClipPathIdContext > should generate unique clipPathId",
-    "ClipPathIdContext > should return undefined when using the hook outside of chart",
-    "useOffsetInternal > should return offset with all zeroes when used outside of chart",
-    "useOffsetInternal > should return default offset in an empty chart",
-    "useOffsetInternal > should add chart margin",
-    "useOffsetInternal > should include default Brush height (40) in bottom property",
-    "useOffsetInternal > should include explicit brush height in bottom property",
-    "useOffsetInternal > should include default width of YAxis",
-    "useOffsetInternal > should include explicit width of YAxis",
-    "useOffsetInternal > should exclude hidden YAxis dimensions",
-    "useOffsetInternal > should include default height of XAxis",
-    "useOffsetInternal > should include explicit height of XAxis",
-    "useOffsetInternal > should exclude hidden XAxis height",
-    "useOffsetInternal > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour"
-  ]
+  "cases": {
+    "ClipPathIdContext > should generate unique clipPathId": "open",
+    "ClipPathIdContext > should return undefined when using the hook outside of chart": "open",
+    "useOffsetInternal > should return offset with all zeroes when used outside of chart": "open",
+    "useOffsetInternal > should return default offset in an empty chart": "open",
+    "useOffsetInternal > should add chart margin": "open",
+    "useOffsetInternal > should include default Brush height (40) in bottom property": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "useOffsetInternal > should include explicit brush height in bottom property": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "useOffsetInternal > should include default width of YAxis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should include explicit width of YAxis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should exclude hidden YAxis dimensions": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should include default height of XAxis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should include explicit height of XAxis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should exclude hidden XAxis height": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useOffsetInternal > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour": "open"
+  }
 }

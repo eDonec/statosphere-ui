@@ -1,3 +1,5 @@
+import { Area, AreaChart, CartesianGrid, Defs } from "@statosphere/ui/charts"
+
 import {
   Card,
   CardContent,
@@ -5,6 +7,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 import {
   Combobox,
   ComboboxContent,
@@ -14,23 +22,66 @@ import {
   ComboboxList,
 } from "@statosphere/ui/combobox"
 import { Field, FieldGroup, FieldLabel } from "@statosphere/ui/field"
+import { Separator } from "@statosphere/ui/separator"
 
 const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
 
+const CHART_DATA: Record<string, { month: string; price: number }[]> = {
+  VOO: [
+    { month: "Jan", price: 412 },
+    { month: "Feb", price: 438 },
+    { month: "Mar", price: 395 },
+    { month: "Apr", price: 450 },
+    { month: "May", price: 420 },
+    { month: "Jun", price: 462 },
+  ],
+  AAPL: [
+    { month: "Jan", price: 185 },
+    { month: "Feb", price: 210 },
+    { month: "Mar", price: 172 },
+    { month: "Apr", price: 198 },
+    { month: "May", price: 178 },
+    { month: "Jun", price: 215 },
+  ],
+}
+
+const DEFAULT_DATA = [
+  { month: "Jan", price: 100 },
+  { month: "Feb", price: 118 },
+  { month: "Mar", price: 95 },
+  { month: "Apr", price: 125 },
+  { month: "May", price: 108 },
+  { month: "Jun", price: 130 },
+]
+
+const chartConfig = {
+  price: {
+    label: "Price",
+    color: "var(--chart-1)",
+  },
+} satisfies ChartConfig
+
 export function StockPerformance() {
+  const id = $id()
+  let ticker = $state("VOO")
+  const data = $derived(CHART_DATA[ticker] ?? DEFAULT_DATA)
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Stock Performance</CardTitle>
-        <CardDescription>Choose a ticker to follow.</CardDescription>
+        <CardDescription>6-month price history.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent class="flex flex-col gap-4">
         <FieldGroup>
           <Field>
             <FieldLabel for="ticker-select">Ticker</FieldLabel>
             <Combobox
               items={TICKERS}
-              defaultValue="VOO"
+              value={ticker}
+              onValueChange={(value) => {
+                if (value !== null) ticker = value
+              }}
             >
               <ComboboxInput
                 id="ticker-select"
@@ -49,6 +100,41 @@ export function StockPerformance() {
             </Combobox>
           </Field>
         </FieldGroup>
+        <Separator class="style-sera:hidden" />
+        <ChartContainer config={chartConfig} class="h-[200px] w-full">
+          <AreaChart
+            accessibilityLayer
+            data={data}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+          >
+            <Defs>
+              <linearGradient id={`${id}-fillPrice`} x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="0%"
+                  stop-color="var(--color-price)"
+                  stop-opacity={0.3}
+                />
+                <stop
+                  offset="100%"
+                  stop-color="var(--color-price)"
+                  stop-opacity={0.05}
+                />
+              </linearGradient>
+            </Defs>
+            <CartesianGrid vertical={false} strokeDasharray="3 3" />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Area
+              type="monotone"
+              dataKey="price"
+              stroke="var(--color-price)"
+              strokeWidth={2}
+              fill={`url(#${id}-fillPrice)`}
+            />
+          </AreaChart>
+        </ChartContainer>
       </CardContent>
     </Card>
   )

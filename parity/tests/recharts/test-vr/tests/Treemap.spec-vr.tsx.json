@@ -1,12 +1,17 @@
 {
   "source": "test-vr/tests/Treemap.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "simple treemap",
-    "nested treemap",
-    "custom aspect ratio",
-    "custom content"
-  ]
+  "cases": {
+    "simple treemap": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "nested treemap": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "custom aspect ratio": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "custom content": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

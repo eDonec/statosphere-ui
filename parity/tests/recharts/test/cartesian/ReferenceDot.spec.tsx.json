@@ -1,23 +1,50 @@
 {
   "source": "test/cartesian/ReferenceDot.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<ReferenceDot /> > Render 1 dot and 1 label in ReferenceDot",
-    "<ReferenceDot /> > Don't render any dot or label when reference dot is outside domain in ReferenceDot",
-    "<ReferenceDot /> > Don't render any dot or label when x is not defined",
-    "<ReferenceDot /> > Don't render any dot or label when y is not defined",
-    "<ReferenceDot /> > should render dot and label even when yAxis is not present",
-    "<ReferenceDot /> > adds a clipPath attribute when ifOverflow is \"hidden\"",
-    "<ReferenceDot /> > Render 1 line and 1 label when ifOverflow is `extendDomain` in ReferenceDot",
-    "<ReferenceDot /> > Render custom label when label is set to be a react element",
-    "<ReferenceDot /> > Render custom label when label is set to be a function",
-    "<ReferenceDot /> > Don't render any label when label is a plain object",
-    "<ReferenceDot /> > Don't render any dot when x or y is not specified",
-    "<ReferenceDot /> > shape as a React Element > should render whatever the shape returns, and pass in extra sneaky props",
-    "<ReferenceDot /> > shape as a React Component > should render whatever the Component returns, and pass in props",
-    "<ReferenceDot /> > events > should fire event handlers when provided",
-    "<ReferenceDot /> > state integration > should report its settings to Redux state, and remove it after removing from DOM"
-  ]
+  "cases": {
+    "<ReferenceDot /> > Render 1 dot and 1 label in ReferenceDot": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Don't render any dot or label when reference dot is outside domain in ReferenceDot": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Don't render any dot or label when x is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Don't render any dot or label when y is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > should render dot and label even when yAxis is not present": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > adds a clipPath attribute when ifOverflow is \"hidden\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Render 1 line and 1 label when ifOverflow is `extendDomain` in ReferenceDot": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Render custom label when label is set to be a react element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Render custom label when label is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Don't render any label when label is a plain object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > Don't render any dot when x or y is not specified": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > shape as a React Element > should render whatever the shape returns, and pass in extra sneaky props": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > shape as a React Component > should render whatever the Component returns, and pass in props": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ReferenceDot /> > events > should fire event handlers when provided": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<ReferenceDot /> > state integration > should report its settings to Redux state, and remove it after removing from DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

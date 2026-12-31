@@ -1,15 +1,12 @@
 {
   "source": "test/util/DomUtils.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "DOMUtils > getStringSize() returns 0",
-    "DOMUtils > getStringSize() with value returns mocked getBoundingClientRect values",
-    "DOMUtils > cache should store and retrieve values correctly",
-    "DOMUtils > clearStringCache should clear the cache",
-    "DOMUtils > cache should handle different styles separately",
-    "DOMUtils > configureTextMeasurement should update configuration",
-    "DOMUtils > should not cache when caching is disabled"
-  ]
+  "cases": {
+    "DOMUtils > getStringSize() returns 0": "open",
+    "DOMUtils > getStringSize() with value returns mocked getBoundingClientRect values": "open",
+    "DOMUtils > cache should store and retrieve values correctly": "open",
+    "DOMUtils > clearStringCache should clear the cache": "open",
+    "DOMUtils > cache should handle different styles separately": "open",
+    "DOMUtils > configureTextMeasurement should update configuration": "open",
+    "DOMUtils > should not cache when caching is disabled": "open"
+  }
 }

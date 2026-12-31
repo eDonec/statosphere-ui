@@ -1,15 +1,14 @@
 {
   "source": "test/chart/ComposedChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<ComposedChart /> > Render 1 line, 1 area, 1bar in the ComposedChart",
-    "<ComposedChart /> > Render 1 bar, 1 dot when data has only one element",
-    "<ComposedChart /> > MouseEnter ComposedChart should show tooltip, active dot, and cursor",
-    "<ComposedChart /> > ComposedChart layout context > should provide viewBox",
-    "<ComposedChart /> > ComposedChart layout context > should provide clipPathId",
-    "<ComposedChart /> > ComposedChart layout context > should provide width",
-    "<ComposedChart /> > ComposedChart layout context > should provide height"
-  ]
+  "cases": {
+    "<ComposedChart /> > Render 1 line, 1 area, 1bar in the ComposedChart": "open",
+    "<ComposedChart /> > Render 1 bar, 1 dot when data has only one element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<ComposedChart /> > MouseEnter ComposedChart should show tooltip, active dot, and cursor": "open",
+    "<ComposedChart /> > ComposedChart layout context > should provide viewBox": "open",
+    "<ComposedChart /> > ComposedChart layout context > should provide clipPathId": "open",
+    "<ComposedChart /> > ComposedChart layout context > should provide width": "open",
+    "<ComposedChart /> > ComposedChart layout context > should provide height": "open"
+  }
 }

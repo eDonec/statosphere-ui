@@ -1,12 +1,9 @@
 {
   "source": "test/state/selectors/combiners/combineActiveTooltipIndex.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "combineActiveTooltipIndex > returns null when the hovered datum falls outside the provided numeric domain",
-    "combineActiveTooltipIndex > clamps the index to visible entries and still honors the numeric domain guard",
-    "combineActiveTooltipIndex > keeps categorical axes interactive because categorical domains are ignored by the guard",
-    "combineActiveTooltipIndex > returns the original index when it cannot be coerced into a finite number"
-  ]
+  "cases": {
+    "combineActiveTooltipIndex > returns null when the hovered datum falls outside the provided numeric domain": "open",
+    "combineActiveTooltipIndex > clamps the index to visible entries and still honors the numeric domain guard": "open",
+    "combineActiveTooltipIndex > keeps categorical axes interactive because categorical domains are ignored by the guard": "open",
+    "combineActiveTooltipIndex > returns the original index when it cannot be coerced into a finite number": "open"
+  }
 }

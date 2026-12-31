@@ -210,11 +210,45 @@ There is no `ThemeProvider`, and the app needs no `TooltipProvider` around it: t
 
 ---
 
+## Charts
+
+`add chart` writes `components/ui/chart.tsx` and the folder `components/ui/charts`. The parts have the names and props of Recharts, for what the charts of shadcn/ui use. The 70 charts of the gallery are items too: `search @statosphere -q "area chart"`, then `add chart-area-interactive`.
+
+**Incorrect:**
+
+```tsx
+import { Bar, BarChart } from "recharts"
+
+<Bar dataKey={shown} fill={`var(--color-${shown})`} />
+```
+
+**Correct:**
+
+```tsx
+import { Bar, BarChart } from "@/components/ui/charts"
+
+const rows = $derived(data.map((row) => ({ date: row.date, views: row[shown] })))
+
+<ChartContainer config={config} style={{ "--color-views": `var(--color-${shown})` }}>
+  <BarChart data={rows}>
+    <Bar dataKey="views" fill="var(--color-views)" />
+  </BarChart>
+</ChartContainer>
+```
+
+- A `dataKey` is fixed when the site is built. When the visitor chooses the series, change the data.
+- The `formatter` of `ChartTooltipContent` gets one object: `formatter={({ value, name }) => <b>{name}: {value}</b>}`.
+- A gradient goes into `<Defs>`, not `<defs>`, and takes its `id` from `$id()`, so that two charts on a page do not share it.
+- Format dates with `timeZone: "UTC"`. The build writes the labels of the axis.
+- Give the chart an `aria-label` that says what it shows. `accessibilityLayer` changes nothing: the arrow keys always work on a chart with a tooltip.
+
+---
+
 ## Porting a React item
 
 1. Change the names in the table above.
 2. Turn hooks into runes. `npx statosphere guide react` has the pairs.
 3. `asChild` becomes `render`. A link that looks like a button becomes an `<a>` with `buttonVariants()`.
-4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place. There is no chart component.
+4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place. The charts of `recharts` come from `@/components/ui/charts`, see [Charts](#charts).
 5. Give a live component one root element, one `return`, and a name at the top level of its module.
 6. Run `npx statosphere check` and fix what it reports. Each error names the form to use.

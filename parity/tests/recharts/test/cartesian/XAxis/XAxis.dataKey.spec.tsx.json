@@ -1,11 +1,10 @@
 {
   "source": "test/cartesian/XAxis/XAxis.dataKey.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis dataKey > should render array indexes when dataKey is not specified",
-    "XAxis dataKey > should not render any ticks when dataKey is specified but does not match the data",
-    "XAxis dataKey > Render 1 x-CartesianAxis and 1 y-CartesianAxis ticks in ScatterChart"
-  ]
+  "cases": {
+    "XAxis dataKey > should render array indexes when dataKey is not specified": "open",
+    "XAxis dataKey > should not render any ticks when dataKey is specified but does not match the data": "open",
+    "XAxis dataKey > Render 1 x-CartesianAxis and 1 y-CartesianAxis ticks in ScatterChart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

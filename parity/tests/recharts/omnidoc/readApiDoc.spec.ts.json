@@ -1,16 +1,29 @@
 {
   "source": "omnidoc/readApiDoc.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "readApiDoc > should identify all exported symbols",
-    "readApiDoc > should return props",
-    "readApiDoc > should return null when SVG parent info not available in API docs",
-    "readApiDoc > should return empty array for unknown component props",
-    "readApiDoc > should get default value of a prop",
-    "readApiDoc > should get comment of known prop",
-    "readApiDoc > should return undefined for comment of unknown component",
-    "readApiDoc > should return undefined for comment of unknown prop"
-  ]
+  "cases": {
+    "readApiDoc > should identify all exported symbols": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should return props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should return null when SVG parent info not available in API docs": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should return empty array for unknown component props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should get default value of a prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should get comment of known prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should return undefined for comment of unknown component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readApiDoc > should return undefined for comment of unknown prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

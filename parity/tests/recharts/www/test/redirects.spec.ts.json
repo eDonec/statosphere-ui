@@ -1,9 +1,8 @@
 {
   "source": "www/test/redirects.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "redirects > should have complete redirect mappings"
-  ]
+  "cases": {
+    "redirects > should have complete redirect mappings": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

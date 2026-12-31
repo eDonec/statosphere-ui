@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -51,6 +52,52 @@ describe("a StatoSphere site", () => {
     expect(login).toContain('data-slot="card"')
     expect(login).toContain("Welcome back")
     expect(login).not.toContain("cn-")
+  }, 600000)
+
+  it("finds, shows and takes a chart of the gallery, with chart and all of its parts, and builds", async () => {
+    const created = await npxStatoUi(
+      folder,
+      ["init", "--name", "site-chart", "--preset", "luma", "--no-monorepo", "-y"],
+      { timeout: 300000 }
+    )
+    expect(created.exitCode, created.stderr).toBe(0)
+    const site = path.join(folder, "site-chart")
+
+    const found = await npxStatoUi(site, ["search", "@statosphere", "-q", "area chart interactive", "--json"])
+    expect(found.exitCode, found.stderr).toBe(0)
+    expect(JSON.parse(found.stdout).items[0].name).toBe("chart-area-interactive")
+    const viewed = await npxStatoUi(site, ["view", "chart"])
+    expect(viewed.exitCode, viewed.stderr).toBe(0)
+    const [{ name, files }] = JSON.parse(viewed.stdout)
+    expect(name).toBe("chart")
+    expect(files.map((file: { target?: string }) => file.target)).toContain("@ui/charts/index.ts")
+
+    const added = await npxStatoUi(site, ["add", "chart-area-interactive", "-y"], { timeout: 300000 })
+    expect(added.exitCode, added.stderr).toBe(0)
+    const inSite = async (place: string) => (await fs.readdir(path.join(site, "src", place))).sort()
+    const inPackage = async (place: string) =>
+      (await fs.readdir(path.resolve(import.meta.dirname, "../../../../ui/src", place))).sort()
+    expect(await inSite("components/ui/charts")).toEqual(await inPackage("charts"))
+    expect(await inSite("lib/chart")).toEqual(await inPackage("lib/chart"))
+    expect(await inSite("components/ui")).toEqual(expect.arrayContaining(["card.tsx", "chart.tsx", "charts", "select.tsx"]))
+    expect(await fs.readFile(path.join(site, "src/components/chart-area-interactive.tsx"), "utf8")).toContain(
+      'from "@/components/ui/charts"'
+    )
+    await fs.writeFile(
+      path.join(site, "src/pages/visitors.tsx"),
+      'import Visitors from "@/components/chart-area-interactive";\n\nexport default () => <Visitors />;\n'
+    )
+
+    const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
+    run(site, stato, "check")
+    run(site, stato, "build")
+    const page = await fs.readFile(path.join(site, "dist/visitors/index.html"), "utf8")
+    expect(page).toContain('data-slot="chart"')
+    expect(page).not.toContain("cn-")
+    const sheets = [...page.matchAll(/href="(\/_stato\/[^"]+\.css)"/g)].map(([, href]) =>
+      readFileSync(path.join(site, "dist", href), "utf8")
+    )
+    expect(sheets.join("\n")).toMatch(/\.chart-layer\s*\{[^}]*container-type:\s*size/)
   }, 600000)
 
   it("is created with pnpm, takes a component, and builds", async () => {

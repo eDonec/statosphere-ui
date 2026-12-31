@@ -1,10 +1,7 @@
 {
   "source": "test/component/Tooltip/Tooltip.content.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip.content > should be called and receive payload before any user interactions",
-    "Tooltip.content > should be called and receive payload on hover"
-  ]
+  "cases": {
+    "Tooltip.content > should be called and receive payload before any user interactions": "open",
+    "Tooltip.content > should be called and receive payload on hover": "open"
+  }
 }

@@ -1,14 +1,23 @@
 {
   "source": "test/cartesian/Brush.stacked.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Brush in a stacked chart > before moving the brush traveller > should render Brush",
-    "Brush in a stacked chart > before moving the brush traveller > should select stack groups",
-    "Brush in a stacked chart > after moving the brush traveller > should display fewer bars after moving the brush traveller",
-    "Brush in a stacked chart > after moving the brush traveller > should select stack groups",
-    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should display bars for the last 3 pages",
-    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should select correct stack groups with proper data range"
-  ]
+  "cases": {
+    "Brush in a stacked chart > before moving the brush traveller > should render Brush": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Brush in a stacked chart > before moving the brush traveller > should select stack groups": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Brush in a stacked chart > after moving the brush traveller > should display fewer bars after moving the brush traveller": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Brush in a stacked chart > after moving the brush traveller > should select stack groups": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should display bars for the last 3 pages": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should select correct stack groups with proper data range": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

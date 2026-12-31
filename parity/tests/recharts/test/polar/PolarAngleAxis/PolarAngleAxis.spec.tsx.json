@@ -108,43 +108,43 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarAngleAxis > in RadarChart, with implicit axis, should not render ticks or labels"
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select axis settings": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select polar items": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis domain": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis range": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select real scale type": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select scale": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select ticks": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select nice ticks": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should select applied data": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should render axis ticks": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > with type=number > should render angle labels": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > renders regularly spaced ticks, even if the data is different": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > renders 4 ticks": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > Renders ticks when tick is set to be a react element": {
       "excluded": "Recharts clones a React element and adds props to it. Here the prop takes a function that gets the values."
@@ -158,7 +158,7 @@
       "difference": "x and y are 0, because the group around the label has its place from CSS and so follows the width without script. The place of the group is asserted."
     },
     "<PolarAngleAxis /> > in RadarChart > renders labels and ticks on the inside with orientation=inner": {
-      "excluded": "It is about PolarAngleAxis.orientation=\"inner\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > does not render any line when axisLine=false": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarAngleAxis > in RadarChart, does not render any line when axisLine=false"
@@ -173,10 +173,10 @@
       "excluded": "The line of the angle axis has no colour unless the author gives one, so it is not to be seen in Recharts either. No chart of shadcn sets axisLineType or that colour, and PolarAngleAxis has no axisLineType: the outermost ring of PolarGrid is this line."
     },
     "<PolarAngleAxis /> > in RadarChart > renders labels in reverse if reversed=true": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > linear scale should produce niceTicks=undefined too because that is what the generator does": {
-      "excluded": "It is about PolarAngleAxis.type=\"number\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadarChart > uses linear scale when type=number": {
       "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
@@ -293,22 +293,22 @@
       "difference": "Without an axis only the bars show the scale of the angles. Their ends are asserted."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select axis settings": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select domain": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select range": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select scale": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render ticks": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render labels reversed": {
-      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis settings": {
       "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
@@ -376,7 +376,7 @@
       "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
     },
     "<PolarAngleAxis /> > state integration > should select angle axis settings": {
-      "excluded": "It is about Radar.angleAxisId=\"angle-id\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarAngleAxis /> > with custom tick formatter and numerical values > should render labels with custom formatter": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarAngleAxis > with custom tick formatter and numerical values"
@@ -394,7 +394,7 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarAngleAxis > with custom tick formatter and category values"
     },
     "<PolarAngleAxis /> > events > should fire event handlers when provided": {
-      "excluded": "It is about event handler, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     }
   }
 }

@@ -1,15 +1,12 @@
 {
   "source": "test/component/Cursor.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Cursor > Internal component > should render a custom cursor",
-    "Cursor > Internal component > should render rectangle cursor for bar chart",
-    "Cursor > Internal component > should render sector cursor for radial layout charts",
-    "Cursor > Connected component > should render curve cursor by default",
-    "Cursor > Connected component > should render a custom cursor",
-    "Cursor > Connected component > should render cross cursor for scatter chart",
-    "Cursor > Connected component > should render sector cursor for radial layout charts"
-  ]
+  "cases": {
+    "Cursor > Internal component > should render a custom cursor": "open",
+    "Cursor > Internal component > should render rectangle cursor for bar chart": "open",
+    "Cursor > Internal component > should render sector cursor for radial layout charts": "open",
+    "Cursor > Connected component > should render curve cursor by default": "open",
+    "Cursor > Connected component > should render a custom cursor": "open",
+    "Cursor > Connected component > should render cross cursor for scatter chart": "open",
+    "Cursor > Connected component > should render sector cursor for radial layout charts": "open"
+  }
 }

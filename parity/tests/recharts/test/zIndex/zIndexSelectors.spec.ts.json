@@ -1,15 +1,26 @@
 {
   "source": "test/zIndex/zIndexSelectors.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "zIndexSelectors > selectZIndexPortalElement > should select zIndex portal elements correctly",
-    "zIndexSelectors > selectZIndexPortalElement > should return undefined for undefined zIndex",
-    "zIndexSelectors > selectZIndexPortalElement > should differentiate between panorama and main chart",
-    "zIndexSelectors > selectAllRegisteredZIndexes > should select all registered zIndexes correctly",
-    "zIndexSelectors > selectAllRegisteredZIndexes > should memoize results based on array contents",
-    "zIndexSelectors > selectAllRegisteredZIndexes > should not duplicate zIndex when registered multiple times",
-    "zIndexSelectors > selectAllRegisteredZIndexes > should not affect zIndex list when only registering/unregistering portal element"
-  ]
+  "cases": {
+    "zIndexSelectors > selectZIndexPortalElement > should select zIndex portal elements correctly": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectZIndexPortalElement > should return undefined for undefined zIndex": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectZIndexPortalElement > should differentiate between panorama and main chart": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectAllRegisteredZIndexes > should select all registered zIndexes correctly": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectAllRegisteredZIndexes > should memoize results based on array contents": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectAllRegisteredZIndexes > should not duplicate zIndex when registered multiple times": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "zIndexSelectors > selectAllRegisteredZIndexes > should not affect zIndex list when only registering/unregistering portal element": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    }
+  }
 }

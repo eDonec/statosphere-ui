@@ -1,15 +1,16 @@
 {
   "source": "test/util/cursor/getCursorPoints.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getCursorPoints > horizontal layout > should return coordinates based on X dimension",
-    "getCursorPoints > vertical layout > should return coordinates based on Y dimension",
-    "getCursorPoints > centric layout > should return undefined if cx or cy is not defined",
-    "getCursorPoints > centric layout > should return cartesian coordinates",
-    "getCursorPoints > centric layout > should ignore offset",
-    "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined",
-    "getCursorPoints > radial layout > should call getRadialCursorPoints"
-  ]
+  "cases": {
+    "getCursorPoints > horizontal layout > should return coordinates based on X dimension": "open",
+    "getCursorPoints > vertical layout > should return coordinates based on Y dimension": "open",
+    "getCursorPoints > centric layout > should return undefined if cx or cy is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getCursorPoints > centric layout > should return cartesian coordinates": "open",
+    "getCursorPoints > centric layout > should ignore offset": "open",
+    "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getCursorPoints > radial layout > should call getRadialCursorPoints": "open"
+  }
 }

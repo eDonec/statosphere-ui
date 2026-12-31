@@ -30,7 +30,7 @@ function closure(path: string, found: Set<string>): Set<string> {
   found.add(path);
   for (const [, to] of readFileSync(path, "utf8").matchAll(/from "([^"]+)"/g)) {
     const base = to!.startsWith("@/") ? `${site}/src/${to!.slice(2)}` : to!.startsWith(".") ? resolve(dirname(path), to!) : undefined;
-    const next = base && [".tsx", ".ts", ".client.ts"].map((end) => base + end).find(existsSync);
+    const next = base && [".tsx", ".ts", ".client.ts", "/index.ts"].map((end) => base + end).find(existsSync);
     if (next) closure(next, found);
   }
   return found;

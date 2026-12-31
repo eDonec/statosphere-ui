@@ -1,20 +1,21 @@
 {
   "source": "test/animation/CSSTransitionAnimate.timing.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call children function with animated style",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call onAnimationEnd at the end of the animation",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call children function with animated style",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call onAnimationStart and onAnimationEnd",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should add items to the animation queue on start, and call stop on unmount",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation if canBegin is false, and render with starting state",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should go straight to final state when isActive is false, and do not pass any transition",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via rerender",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via button click",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should rerender with the final state when isActive is false",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation on rerender if canBegin is false",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should start animation on rerender if canBegin changes from false to true"
-  ]
+  "cases": {
+    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call children function with animated style": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call onAnimationEnd at the end of the animation": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call children function with animated style": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call onAnimationStart and onAnimationEnd": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should add items to the animation queue on start, and call stop on unmount": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation if canBegin is false, and render with starting state": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should go straight to final state when isActive is false, and do not pass any transition": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via rerender": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via button click": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should rerender with the final state when isActive is false": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation on rerender if canBegin is false": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should start animation on rerender if canBegin changes from false to true": "open"
+  }
 }

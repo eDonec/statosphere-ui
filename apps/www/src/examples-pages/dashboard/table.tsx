@@ -1,6 +1,7 @@
 import { Badge } from "@statosphere/ui/badge";
 import { Button } from "@statosphere/ui/button";
 import { Checkbox } from "@statosphere/ui/checkbox";
+import { Drawer, DrawerTrigger } from "@statosphere/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -28,8 +29,8 @@ import { toast } from "@statosphere/ui/lib/sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@statosphere/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
+import { SectionEditor } from "../../blocks/dashboard-01/components/section-editor";
 import { type Section, sections } from "./data";
-import { SectionViewer } from "./viewer";
 
 const views = [
   { value: "outline", label: "Outline" },
@@ -79,7 +80,7 @@ const RowMenu = () => (
   </DropdownMenu>
 );
 
-const Row = ({ item }: { item: Section }) => (
+const Row = ({ item, onOpen }: { item: Section; onOpen: () => void }) => (
   <TableRow class="relative z-0">
     <TableCell>
       <Button variant="ghost" size="icon" class="size-7 text-muted-foreground hover:bg-transparent">
@@ -93,7 +94,7 @@ const Row = ({ item }: { item: Section }) => (
       </div>
     </TableCell>
     <TableCell>
-      <SectionViewer item={item} />
+      <DrawerTrigger render={<Button variant="link" class="w-fit px-0 text-start text-foreground" onClick={onOpen} />}>{item.header}</DrawerTrigger>
     </TableCell>
     <TableCell data-column="type">
       <div class="w-32">
@@ -136,7 +137,7 @@ const Row = ({ item }: { item: Section }) => (
   </TableRow>
 );
 
-const Rows = () => (
+const Rows = ({ onOpen }: { onOpen: (item: Section) => void }) => (
   <Table>
     <TableHeader class="sticky top-0 z-10 bg-muted">
       <TableRow>
@@ -161,7 +162,7 @@ const Rows = () => (
     </TableHeader>
     <TableBody class="**:data-[slot=table-cell]:first:w-8">
       {sections.slice(0, size).map((item) => (
-        <Row item={item} />
+        <Row item={item} onOpen={() => onOpen(item)} />
       ))}
     </TableBody>
   </Table>
@@ -212,6 +213,7 @@ const Pages = () => (
 );
 
 export function SectionsTable() {
+  let edited = $state(sections[0]!);
   let type = $state(true);
   let status = $state(true);
   let target = $state(true);
@@ -268,9 +270,12 @@ export function SectionsTable() {
           </div>
         </div>
         <TabsContent value="outline" class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
-          <div class="overflow-hidden rounded-lg border">
-            <Rows />
-          </div>
+          <Drawer swipeDirection="right">
+            <div class="overflow-hidden rounded-lg border">
+              <Rows onOpen={(item) => (edited = item)} />
+            </div>
+            <SectionEditor item={edited} />
+          </Drawer>
           <Pages />
         </TabsContent>
         {views.slice(1).map(({ value }) => (

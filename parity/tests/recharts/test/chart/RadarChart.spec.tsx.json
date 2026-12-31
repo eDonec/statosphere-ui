@@ -49,7 +49,7 @@
       "difference": "The case asserts a polygon without size, because it looks before the animation has begun. The one that shows is asserted here."
     },
     "<RadarChart /> > clockWise prop does not do anything": {
-      "excluded": "It is about RadarChart.clockWise=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadarChart /> > startAngle and endAngle props do not do anything": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > innerRadius, outerRadius, startAngle and endAngle place the polygon",
@@ -60,20 +60,20 @@
       "difference": "The case asserts polygons without size, because it looks before the animation has begun. Those that show are asserted here."
     },
     "<RadarChart /> > should move the polygons when cx and cy are percent string": {
-      "excluded": "It is about cx and cy, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadarChart /> > should place the polygons in the middle by default when cx and cy are undefined": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > renders multiple polygons with different dataKeys",
       "difference": "The case asserts polygons without size, because it looks before the animation has begun. Those that show are asserted here."
     },
     "<RadarChart /> > should move polygons when cx and cy and outerRadius are updated": {
-      "excluded": "It is about cx and cy, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadarChart /> > Render 8 dots when dot=true": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 8 dots when dot=true"
     },
     "<RadarChart /> > Render 8 labels when label=true": {
-      "excluded": "It is about Radar.label=true, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadarChart /> > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar"
@@ -82,7 +82,7 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar"
     },
     "<RadarChart /> > click on Sector should invoke onClick callback": {
-      "excluded": "It is about onClick, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<RadarChart /> > RadarChart layout context > should provide viewBox": {
       "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."

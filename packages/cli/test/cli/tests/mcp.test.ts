@@ -85,4 +85,34 @@ describe("shadcn mcp", () => {
       await client.close()
     }
   })
+
+  it("finds the charts of @statosphere, describes them and says how to add them", async () => {
+    const client = new Client({ name: "shadcn-tests", version: "1.0.0" })
+    await client.connect(
+      new StdioClientTransport({
+        command: "node",
+        args: [CLI_PATH, "mcp"],
+        cwd: await createFixtureTestDirectory("next-app-init"),
+        env: { ...getDefaultEnvironment(), REGISTRY_URL: getRegistryUrl() },
+      })
+    )
+    const call = async (name: string, args: Record<string, unknown>) => {
+      const { content, isError } = await client.callTool({ name, arguments: args })
+      expect(isError, name).toBeFalsy()
+      return (content as { text: string }[]).map(({ text }) => text).join("\n")
+    }
+
+    try {
+      expect(
+        await call("search_items_in_registries", { registries: ["@statosphere"], query: "area chart interactive" })
+      ).toContain("chart-area-interactive")
+      const items = ["@statosphere/chart", "@statosphere/chart-area-interactive"]
+      const viewed = await call("view_items_in_registries", { items })
+      expect(viewed).toMatch(/## chart\n\*\*Type:\*\* registry:ui\n/)
+      expect(viewed).toContain("Area Chart - Interactive")
+      expect(await call("get_add_command_for_items", { items })).toContain(`add ${items.join(" ")}`)
+    } finally {
+      await client.close()
+    }
+  })
 })

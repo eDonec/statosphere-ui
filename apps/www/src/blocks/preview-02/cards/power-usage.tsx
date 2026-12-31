@@ -1,3 +1,5 @@
+import { Bar, BarChart, XAxis } from "@statosphere/ui/charts"
+
 import {
   Card,
   CardContent,
@@ -6,6 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 import { Progress } from "@statosphere/ui/progress"
 import { Separator } from "@statosphere/ui/separator"
 
@@ -20,9 +28,14 @@ const chartData = [
   { hour: "8p", usage: 3.2 },
 ]
 
-export function PowerUsage() {
-  const maxUsage = Math.max(...chartData.map((item) => item.usage))
+const chartConfig = {
+  usage: {
+    label: "Usage (kW)",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
 
+export function PowerUsage() {
   return (
     <Card>
       <CardHeader>
@@ -30,25 +43,29 @@ export function PowerUsage() {
         <CardDescription>Whole Home</CardDescription>
       </CardHeader>
       <CardContent class="flex flex-col gap-4">
-        <div
-          class="flex h-[140px] w-full items-end gap-2"
-          role="img"
-          aria-label="Power usage by hour"
-        >
-          {chartData.map((item) => (
-            <div
-              class="flex h-full flex-1 flex-col justify-end gap-1.5"
-            >
-              <div
-                class="min-h-2 rounded-t bg-chart-2"
-                style={{ height: `${(item.usage / maxUsage) * 100}%` }}
-              />
-              <span class="text-center text-xs text-muted-foreground">
-                {item.hour}
-              </span>
-            </div>
-          ))}
-        </div>
+        <ChartContainer config={chartConfig} class="h-[140px] w-full style-lyra:**:[rect]:[clip-path:none]! style-sera:**:[rect]:[clip-path:none]!">
+          <BarChart
+            data={chartData}
+            margin={{ left: 0, right: 0, top: 4, bottom: 0 }}
+          >
+            <XAxis
+              dataKey="hour"
+              tickLine={false}
+              tickMargin={6}
+              axisLine={false}
+              class="text-xs"
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Bar
+              dataKey="usage"
+              fill="var(--color-usage)"
+              radius={[4, 4, 0, 0]}
+            />
+          </BarChart>
+        </ChartContainer>
         <Separator />
         <div class="grid grid-cols-2 gap-4">
           <div class="flex flex-col gap-0.5">

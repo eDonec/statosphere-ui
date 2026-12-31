@@ -1,12 +1,9 @@
 {
   "source": "test/util/usePrefersReducedMotion.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "prefers-reduced-motion query is not supported",
-    "prefers-reduced-motion query is supported and matches",
-    "prefers-reduced-motion query is supported and does not match",
-    "in SSR should return false"
-  ]
+  "cases": {
+    "prefers-reduced-motion query is not supported": "open",
+    "prefers-reduced-motion query is supported and matches": "open",
+    "prefers-reduced-motion query is supported and does not match": "open",
+    "in SSR should return false": "open"
+  }
 }

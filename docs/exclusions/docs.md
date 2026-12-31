@@ -5,7 +5,6 @@ Every page of shadcn's `content/docs` is here at its own address, except these.
 | Page | Why |
 | --- | --- |
 | `directory`, `registry/registry-index`, `registry/health` | The registry directory is out of the port. The other two are about being listed and measured in it |
-| `components/chart` | `docs/exclusions/charts.md` |
 | `react-19` | A note on installing React 19 |
 | `registry/open-in-v0` | v0 opens React components |
 | `installation/vite`, `react-router`, `remix`, `gatsby`, `tanstack`, `tanstack-router` | Guides for React apps. What this port gives such an app is a folder of static files. `installation/next`, `laravel` and `astro` show that for an app that renders, one that is not JavaScript and one that is static. `installation/index` sends the others to shadcn/ui |

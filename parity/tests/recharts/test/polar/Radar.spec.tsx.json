@@ -11,16 +11,16 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > should render Radar in a custom component"
     },
     "<Radar /> > Render customized shape when shape is set to be a function": {
-      "excluded": "It is about Radar.shape=CustomizedShape, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Radar /> > Render customized shape when shape is set to be a element": {
-      "excluded": "It is about Radar.shape=props => <CustomizedShape {...props} />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Radar /> > Render customized label when label is set to be a function": {
-      "excluded": "It is about Radar.label=CustomizedLabel, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Radar /> > Render customized label when label is set to be a react element": {
-      "excluded": "It is about Radar.label=<CustomizedLabel />, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Radar /> > Render customized dot when dot is set to be a function": {
       "excluded": "A dot of one's own on a radar. No chart of shadcn draws one, so dot takes true or the props of the circle."
@@ -33,16 +33,16 @@
       "difference": "The path stays in the page without a shape, because the data may come later."
     },
     "<Radar /> > events > should fire onClick event when clicking on the radar polygon": {
-      "excluded": "It is about onClick, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<Radar /> > events > should fire onMouseEnter and onMouseLeave events when mouse enters and leaves the radar polygon": {
-      "excluded": "It is about onMouseEnter, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<Radar /> > events > should fire onMouseOver and onMouseMove events": {
-      "excluded": "It is about onMouseOver, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<Radar /> > events > should fire onTouchMove and onTouchEnd events when touching the radar polygon": {
-      "excluded": "It is about onTouchMove, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": {
       "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."

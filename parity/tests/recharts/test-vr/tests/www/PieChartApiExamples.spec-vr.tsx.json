@@ -11,13 +11,13 @@
       "excluded": "Draws a needle with the hooks of Recharts that tell the size of the chart. There are none here, because no script measures it."
     },
     "PieChartWithPaddingAngle": {
-      "excluded": "It is about Pie.cornerRadius=\"50%\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "PieChartWithCustomizedLabel": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > the examples of Recharts' website > a label of one's own can stand in the middle of its slice"
     },
     "CustomActiveShapePieChart": {
-      "excluded": "It is about Pie.activeShape=renderActiveShape, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "StraightAnglePieChart": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > the examples of Recharts' website > a pie of half a turn goes from its start to its end"

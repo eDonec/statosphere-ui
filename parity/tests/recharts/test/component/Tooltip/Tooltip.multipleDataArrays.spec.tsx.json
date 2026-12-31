@@ -1,16 +1,29 @@
 {
   "source": "test/component/Tooltip/Tooltip.multipleDataArrays.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip in chart with multiple data arrays > with default props > should select activeTooltipDataPoints",
-    "Tooltip in chart with multiple data arrays > with default props > should render two lines",
-    "Tooltip in chart with multiple data arrays > with default props > should select individual items data",
-    "Tooltip in chart with multiple data arrays > with default props > should select displayed data",
-    "Tooltip in chart with multiple data arrays > with default props > should select scale",
-    "Tooltip in chart with multiple data arrays > with default props > should highlight the first dot when hovering the first xaxis tick",
-    "Tooltip in chart with multiple data arrays > with default props > should highlight the last dot when hovering the last xaxis tick",
-    "Tooltip in chart with multiple data arrays > with defaultIndex=0 > should highlight the first dot"
-  ]
+  "cases": {
+    "Tooltip in chart with multiple data arrays > with default props > should select activeTooltipDataPoints": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should render two lines": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should select individual items data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should select displayed data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should highlight the first dot when hovering the first xaxis tick": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with default props > should highlight the last dot when hovering the last xaxis tick": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip in chart with multiple data arrays > with defaultIndex=0 > should highlight the first dot": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

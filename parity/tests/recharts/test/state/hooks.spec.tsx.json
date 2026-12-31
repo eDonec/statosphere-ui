@@ -1,14 +1,23 @@
 {
   "source": "test/state/hooks.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useAppSelector > should return undefined when used outside of Redux context",
-    "useAppSelector > should not throw an error when used outside of Redux context",
-    "useAppSelector > should return state when inside a Redux context",
-    "useAppSelector > should trigger update after an action changes the state",
-    "useAppDispatch > should do nothing when called outside of Redux context",
-    "useAppDispatch > should dispatch actions in store when inside a Redux context"
-  ]
+  "cases": {
+    "useAppSelector > should return undefined when used outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useAppSelector > should not throw an error when used outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useAppSelector > should return state when inside a Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useAppSelector > should trigger update after an action changes the state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useAppDispatch > should do nothing when called outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useAppDispatch > should dispatch actions in store when inside a Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    }
+  }
 }

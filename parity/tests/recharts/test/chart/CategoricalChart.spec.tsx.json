@@ -1,16 +1,29 @@
 {
   "source": "test/chart/CategoricalChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "CategoricalChart > AreaChart > should call corresponding callback on mouse events",
-    "CategoricalChart > ComposedChart > should call corresponding callback on mouse events",
-    "CategoricalChart > FunnelChart > should call corresponding callback on mouse events",
-    "CategoricalChart > LineChart > should call corresponding callback on mouse events",
-    "CategoricalChart > PieChart > should call corresponding callback on mouse events",
-    "CategoricalChart > RadarChart > should call corresponding callback on mouse events",
-    "CategoricalChart > RadialBarChart > should call corresponding callback on mouse events",
-    "CategoricalChart > ScatterChart > should call corresponding callback on mouse events"
-  ]
+  "cases": {
+    "CategoricalChart > AreaChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > ComposedChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > FunnelChart > should call corresponding callback on mouse events": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "CategoricalChart > LineChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > PieChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > RadarChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > RadialBarChart > should call corresponding callback on mouse events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "CategoricalChart > ScatterChart > should call corresponding callback on mouse events": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

@@ -1,15 +1,26 @@
 {
   "source": "test/component/Tooltip/Tooltip.offset.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip offset > with number offset > should position tooltip at { x: 10, y: 30 } with default offset (10)",
-    "Tooltip offset > with number offset > should position tooltip at { x: 20, y: 40 } with offset=20",
-    "Tooltip offset > with number offset > should position tooltip at { x: 0, y: 20 } with offset=0",
-    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 10, y: 50 } with offset={ x: 10, y: 30 }",
-    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 0, y: 30 } with offset={ x: 0, y: 10 }",
-    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 10, y: 20 } with offset={ x: 10, y: 0 }",
-    "Tooltip offset > with negative offset value > should position tooltip at { x: 45, y: 35 } with offset={ x: -5, y: 15 }"
-  ]
+  "cases": {
+    "Tooltip offset > with number offset > should position tooltip at { x: 10, y: 30 } with default offset (10)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with number offset > should position tooltip at { x: 20, y: 40 } with offset=20": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with number offset > should position tooltip at { x: 0, y: 20 } with offset=0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 10, y: 50 } with offset={ x: 10, y: 30 }": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 0, y: 30 } with offset={ x: 0, y: 10 }": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with Coordinate offset (different x and y) > should position tooltip at { x: 10, y: 20 } with offset={ x: 10, y: 0 }": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip offset > with negative offset value > should position tooltip at { x: 45, y: 35 } with offset={ x: -5, y: 15 }": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

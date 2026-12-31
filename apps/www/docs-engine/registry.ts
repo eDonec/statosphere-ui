@@ -7,6 +7,7 @@ const registry = () =>
   (files ??= createRegistry({
     components: join(process.cwd(), "../../packages/ui"),
     blocks: join(process.cwd(), "src/blocks"),
+    charts: join(process.cwd(), "src/charts"),
   }).files);
 
 export const registryFile = (path: string) => {

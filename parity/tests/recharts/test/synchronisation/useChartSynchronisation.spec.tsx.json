@@ -1,18 +1,35 @@
 {
   "source": "test/synchronisation/useChartSynchronisation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should select syncId from the state",
-    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send one sync event on the initial render",
-    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send a sync event after mouse move, and another after mouse leave",
-    "useTooltipChartSynchronisation > with XAxis and dataKey > should send the XAxis label as activeLabel",
-    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should select syncId from the state",
-    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should not send any sync events",
-    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should select syncId from the state",
-    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should not send any sync events",
-    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should select syncId from the state",
-    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should not send any sync events"
-  ]
+  "cases": {
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should select syncId from the state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send one sync event on the initial render": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send a sync event after mouse move, and another after mouse leave": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > with XAxis and dataKey > should send the XAxis label as activeLabel": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should select syncId from the state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should not send any sync events": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should select syncId from the state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should not send any sync events": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should select syncId from the state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should not send any sync events": {
+      "excluded": "Synchronised charts (syncId), never used."
+    }
+  }
 }

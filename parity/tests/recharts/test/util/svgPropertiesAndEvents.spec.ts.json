@@ -1,16 +1,29 @@
 {
   "source": "test/util/svgPropertiesAndEvents.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "svgPropertiesAndEvents > should return an empty object when called with an empty object",
-    "svgPropertiesAndEvents > should include SVG attributes",
-    "svgPropertiesAndEvents > should include data-* attributes",
-    "svgPropertiesAndEvents > should include event handlers",
-    "svgPropertiesAndEvents > should include a mix of SVG attributes, data-* attributes, and event handlers",
-    "svgPropertiesAndEvents > should refine the type of the returned object",
-    "svgPropertiesAndEvents > should filter out function properties that are not event handlers",
-    "svgPropertiesAndEvents > should exclude symbols and numbers as keys"
-  ]
+  "cases": {
+    "svgPropertiesAndEvents > should return an empty object when called with an empty object": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should include SVG attributes": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should include data-* attributes": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should include event handlers": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should include a mix of SVG attributes, data-* attributes, and event handlers": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should refine the type of the returned object": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should filter out function properties that are not event handlers": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesAndEvents > should exclude symbols and numbers as keys": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

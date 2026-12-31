@@ -1,12 +1,17 @@
 {
   "source": "test-vr/tests/www/RadialBarChartApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "RadialBarChartNavExample",
-    "SimpleRadialBarChart",
-    "RadialBarChartExample",
-    "RadialBarChartClickToFocusLegendExample"
-  ]
+  "cases": {
+    "RadialBarChartNavExample": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "SimpleRadialBarChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "RadialBarChartExample": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "RadialBarChartClickToFocusLegendExample": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

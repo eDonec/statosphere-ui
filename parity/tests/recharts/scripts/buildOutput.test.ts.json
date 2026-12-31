@@ -1,18 +1,35 @@
 {
   "source": "scripts/buildOutput.test.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "expected folder structure > package.json > should include output files",
-    "expected folder structure > package.json > should point to a main file",
-    "expected folder structure > package.json > should point to a main module file",
-    "expected folder structure > package.json > should point to a jsnext:main file",
-    "expected folder structure > package.json > should point to a types file",
-    "expected folder structure > types folder output > should have expected files and no more",
-    "expected folder structure > es6 folder output > should have expected files and no more",
-    "expected folder structure > markdown files output > should have expected files and no more",
-    "expected folder structure > umd folder output > should have expected files and no more",
-    "expected folder structure > lib folder output > should have expected files and no more"
-  ]
+  "cases": {
+    "expected folder structure > package.json > should include output files": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > package.json > should point to a main file": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > package.json > should point to a main module file": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > package.json > should point to a jsnext:main file": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > package.json > should point to a types file": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > types folder output > should have expected files and no more": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > es6 folder output > should have expected files and no more": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > markdown files output > should have expected files and no more": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > umd folder output > should have expected files and no more": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "expected folder structure > lib folder output > should have expected files and no more": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

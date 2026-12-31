@@ -1,12 +1,17 @@
 {
   "source": "omnidoc/isReactComponent.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "isReactComponent > should return true for names starting with Uppercase",
-    "isReactComponent > should return false for names starting with lowercase",
-    "isReactComponent > should return false for hooks (starting with use)",
-    "isReactComponent > should return false for known non-component exports"
-  ]
+  "cases": {
+    "isReactComponent > should return true for names starting with Uppercase": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "isReactComponent > should return false for names starting with lowercase": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "isReactComponent > should return false for hooks (starting with use)": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "isReactComponent > should return false for known non-component exports": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

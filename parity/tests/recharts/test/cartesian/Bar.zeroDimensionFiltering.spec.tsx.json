@@ -1,17 +1,18 @@
 {
   "source": "test/cartesian/Bar.zeroDimensionFiltering.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Bar zero-dimension filtering > should filter zero-dimension rectangles inside BarStack and preserve originalDataIndex",
-    "Bar zero-dimension filtering > should keep BarStack clip-path indices aligned after filtering sparse rectangles",
-    "Bar zero-dimension filtering > should filter out zero-dimension rectangles from selectBarRectangles",
-    "Bar zero-dimension filtering > should render only non-zero rectangles as DOM elements",
-    "Bar zero-dimension filtering > should reduce component tree size proportionally to sparsity",
-    "Bar zero-dimension filtering > should reduce rectangle count at selector level",
-    "Bar zero-dimension filtering > should handle sparse dashboard data efficiently",
-    "Bar zero-dimension filtering > should handle extreme sparsity efficiently",
-    "Bar zero-dimension filtering > should not filter out zero-height bars that have a custom shape (BoxPlot use case)"
-  ]
+  "cases": {
+    "Bar zero-dimension filtering > should filter zero-dimension rectangles inside BarStack and preserve originalDataIndex": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Bar zero-dimension filtering > should keep BarStack clip-path indices aligned after filtering sparse rectangles": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Bar zero-dimension filtering > should filter out zero-dimension rectangles from selectBarRectangles": "open",
+    "Bar zero-dimension filtering > should render only non-zero rectangles as DOM elements": "open",
+    "Bar zero-dimension filtering > should reduce component tree size proportionally to sparsity": "open",
+    "Bar zero-dimension filtering > should reduce rectangle count at selector level": "open",
+    "Bar zero-dimension filtering > should handle sparse dashboard data efficiently": "open",
+    "Bar zero-dimension filtering > should handle extreme sparsity efficiently": "open",
+    "Bar zero-dimension filtering > should not filter out zero-height bars that have a custom shape (BoxPlot use case)": "open"
+  }
 }

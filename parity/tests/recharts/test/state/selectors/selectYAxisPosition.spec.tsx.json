@@ -1,11 +1,14 @@
 {
   "source": "test/state/selectors/selectYAxisPosition.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectYAxisPosition > should return undefined when called out of Recharts context",
-    "selectYAxisPosition > should return {\"x\":0,\"y\":5} when called with initial state",
-    "selectYAxisPosition > should be stable between renders"
-  ]
+  "cases": {
+    "selectYAxisPosition > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectYAxisPosition > should return {\"x\":0,\"y\":5} when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectYAxisPosition > should be stable between renders": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

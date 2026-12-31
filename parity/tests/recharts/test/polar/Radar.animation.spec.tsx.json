@@ -14,7 +14,7 @@
       "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
     },
     "Radar animation > with isAnimationActive=false > should not call animation start or end callbacks": {
-      "excluded": "It is about callback, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "Radar animation > initial animation with simple props > should render dots with initial animation": {
       "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > opening starts with nothing and grows to the values"

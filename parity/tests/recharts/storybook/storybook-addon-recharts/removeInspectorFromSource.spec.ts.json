@@ -1,12 +1,17 @@
 {
   "source": "storybook/storybook-addon-recharts/removeInspectorFromSource.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "removeInspectorFromSource > should do nothing in story source code that does not have the inspector",
-    "removeInspectorFromSource > should remove the RechartsHookInspector from the source code, and remove its import too",
-    "removeInspectorFromSource > should remove the RechartsHookInspector if it is formatted on multiple lines",
-    "removeInspectorFromSource > should remove the RechartsHookInspector if it has no props"
-  ]
+  "cases": {
+    "removeInspectorFromSource > should do nothing in story source code that does not have the inspector": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "removeInspectorFromSource > should remove the RechartsHookInspector from the source code, and remove its import too": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "removeInspectorFromSource > should remove the RechartsHookInspector if it is formatted on multiple lines": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "removeInspectorFromSource > should remove the RechartsHookInspector if it has no props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

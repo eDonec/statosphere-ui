@@ -1,6 +1,5 @@
 {
   "categories": {
-    "charts": "Charts, which the owner took out: docs/exclusions/charts.md",
     "chat": "Chat and AI, which the owner took out: docs/exclusions/chat.md",
     "directory": "The registry directory, which the owner left out",
     "other-base": "Exists only to serve the bases Radix, React Aria and UI SDK; there is one base here",
@@ -10,7 +9,6 @@
     "server": "An answer computed when a page is requested, which a static site gives in another way: docs/exclusions/create.md"
   },
   "rules": [
-    { "match": "{chart/,ui/chart#,example/chart,preview/chart,route/charts,docs/components/chart#,block/dashboard-01#file:components/chart-area-interactive}*", "category": "charts", "reason": "Charts are not part of this port (owner, 2026-12-29)" },
     { "match": "ui/{message,message-scroller,bubble,attachment,marker,trace,questionnaire}#*", "category": "chat", "reason": "A chat component" },
     { "match": "{example,preview}/{ai-sdk,attachment,bubble,chat,checkpoint,confirmation,context-demo,chain-of-thought,inline-citation,marker,message,model-selector,plan-,prompt-input,questionnaire,queue,reasoning,sources,stack-trace,subagent,suggestion,task,tanstack-ai,terminal,test-results,tool-,trace,file-tree-demo,markdown,code-block-chat}*#*", "category": "chat", "reason": "An example of a chat component or AI element" },
     { "match": "docs/{ai-elements,helpers,react/}*#*", "category": "chat", "reason": "Docs of chat and AI" },

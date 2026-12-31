@@ -1,176 +1,387 @@
 {
   "source": "test/cartesian/Area.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Area /> as a child of ComposedChart > label > Render customized label when label is set to be a function",
-    "<Area /> as a child of ComposedChart > label > Render customized label when label is set to be a react element",
-    "<Area /> as a child of ComposedChart > dot > Render customized dot when dot is set to be a function",
-    "<Area /> as a child of ComposedChart > dot > Render customized dot when dot is set to be a react element",
-    "<Area /> as a child of ComposedChart > dot > Does not throw when dot is null",
-    "<Area /> as a child of ComposedChart > dot > Does not clip dots when clipDot is false",
-    "<Area /> as a child of ComposedChart > dot > Does clip dots when clipDot is true",
-    "<Area /> as a child of ComposedChart > events > should fire onClick event when clicking on the area",
-    "<Area /> as a child of ComposedChart > events > should fire onMouseOver and onMouseOut events when hovering over the area",
-    "<Area /> as a child of ComposedChart > events > should fire onTouchMove and onTouchEnd events when touching the area",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to zero if no domain is defined in the axis",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to the first number in domain",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMin",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMax",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to zero if no domain is defined in the axis",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should not set curve path if YAxis is not present",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set curve path to null if YAxis is present but it has no dataKey",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to the first number in domain",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMin",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMax",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should default baseValue to 0",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to a number",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to 0 when dataMin",
-    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to dataMax",
-    "<Area /> as a child of ComposedChart > with explicit ID prop > should pass id prop to the path element",
-    "<Area /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Area /> as a child of ComposedChart > state integration > should report its props to redux state, and remove them when removed from DOM",
-    "<Area /> as a child of ComposedChart > state integration > should report default props to redux state",
-    "<Area /> as a child of ComposedChart > state integration > should remember the auto-generated ID between renders",
-    "<Area /> as a child of ComposedChart > state integration > should add a record to Legend payload, and remove it when the element is removed",
-    "<Area /> as a child of ComposedChart > state integration > should add a record to Legend and Tooltip payloads",
-    "<Area /> as a child of ComposedChart > state integration > should add no record to Legend and Tooltip payloads when inside Brush Panorama",
-    "<Area /> as a child of ComposedChart > Don't render any path when data is undefined",
-    "<Area /> as a child of ComposedChart > Don't render any path when data is []",
-    "<Area /> as a child of ComposedChart > renders the curve with the stroke on top (2nd) of the curve with the fill (1st)",
-    "<Area /> as a child of AreaChart > label > Render customized label when label is set to be a function",
-    "<Area /> as a child of AreaChart > label > Render customized label when label is set to be a react element",
-    "<Area /> as a child of AreaChart > dot > Render customized dot when dot is set to be a function",
-    "<Area /> as a child of AreaChart > dot > Render customized dot when dot is set to be a react element",
-    "<Area /> as a child of AreaChart > dot > Does not throw when dot is null",
-    "<Area /> as a child of AreaChart > dot > Does not clip dots when clipDot is false",
-    "<Area /> as a child of AreaChart > dot > Does clip dots when clipDot is true",
-    "<Area /> as a child of AreaChart > events > should fire onClick event when clicking on the area",
-    "<Area /> as a child of AreaChart > events > should fire onMouseOver and onMouseOut events when hovering over the area",
-    "<Area /> as a child of AreaChart > events > should fire onTouchMove and onTouchEnd events when touching the area",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to zero if no domain is defined in the axis",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to the first number in domain",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMin",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMax",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to zero if no domain is defined in the axis",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should not set curve path if YAxis is not present",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set curve path to null if YAxis is present but it has no dataKey",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to the first number in domain",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMin",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMax",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should default baseValue to 0",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to a number",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to 0 when dataMin",
-    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to dataMax",
-    "<Area /> as a child of AreaChart > with explicit ID prop > should pass id prop to the path element",
-    "<Area /> as a child of AreaChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Area /> as a child of AreaChart > state integration > should report its props to redux state, and remove them when removed from DOM",
-    "<Area /> as a child of AreaChart > state integration > should report default props to redux state",
-    "<Area /> as a child of AreaChart > state integration > should remember the auto-generated ID between renders",
-    "<Area /> as a child of AreaChart > state integration > should add a record to Legend payload, and remove it when the element is removed",
-    "<Area /> as a child of AreaChart > state integration > should add a record to Legend and Tooltip payloads",
-    "<Area /> as a child of AreaChart > state integration > should add no record to Legend and Tooltip payloads when inside Brush Panorama",
-    "<Area /> as a child of AreaChart > Don't render any path when data is undefined",
-    "<Area /> as a child of AreaChart > Don't render any path when data is []",
-    "<Area /> as a child of AreaChart > renders the curve with the stroke on top (2nd) of the curve with the fill (1st)",
-    "<Area /> as a child of BarChart > should not render any curves",
-    "<Area /> as a child of compact BarChart > should not render any curves",
-    "<Area /> as a child of LineChart > should not render any curves",
-    "<Area /> as a child of compact LineChart > should not render any curves",
-    "<Area /> as a child of ScatterChart > should not render any curves",
-    "<Area /> as a child of compact ScatterChart > should not render any curves",
-    "<Area /> as a child of FunnelChart > should not render any curves",
-    "<Area /> as a child of compact FunnelChart > should not render any curves",
-    "getBaseValue > when defined explicitly in props > should return number if baseValue is a number",
-    "getBaseValue > when defined explicitly in props > should read baseValue from chart props, if item.props.baseValue is undefined",
-    "getBaseValue > when defined explicitly in props > should prefer baseValue from Area props, if both are provided",
-    "getBaseValue > when defined explicitly in props > should return number from domain when baseValue is NaN",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 5 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 5 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 4 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 4 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when number axis domain is [ 4, 5 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when number axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when category axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when undefined axis domain is [ 5, 4 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -20, -10 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -10, -20 ]",
-    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -20, -10 ]",
-    "computeArea > should return empty points if displayedData is empty array",
-    "computeArea > should return displayedData mapped with getCateCoordinateOfLine in horizontal layout",
-    "computeArea > should return displayedData mapped with getCateCoordinateOfLine in vertical layout",
-    "computeArea > should return displayedData mapped to stackedData mapped to getCateCoordinateOfLine in horizontal chart",
-    "computeArea > should return displayedData mapped to stackedData mapped to getCateCoordinateOfLine in vertical chart",
-    "computeArea > should return .y coordinate set to null in vertical chart when YAxis dataKey is undefined"
-  ]
+  "cases": {
+    "<Area /> as a child of ComposedChart > label > Render customized label when label is set to be a function": "open",
+    "<Area /> as a child of ComposedChart > label > Render customized label when label is set to be a react element": "open",
+    "<Area /> as a child of ComposedChart > dot > Render customized dot when dot is set to be a function": "open",
+    "<Area /> as a child of ComposedChart > dot > Render customized dot when dot is set to be a react element": "open",
+    "<Area /> as a child of ComposedChart > dot > Does not throw when dot is null": "open",
+    "<Area /> as a child of ComposedChart > dot > Does not clip dots when clipDot is false": "open",
+    "<Area /> as a child of ComposedChart > dot > Does clip dots when clipDot is true": "open",
+    "<Area /> as a child of ComposedChart > events > should fire onClick event when clicking on the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of ComposedChart > events > should fire onMouseOver and onMouseOut events when hovering over the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of ComposedChart > events > should fire onTouchMove and onTouchEnd events when touching the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to zero if no domain is defined in the axis": "open",
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to the first number in domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to zero if no domain is defined in the axis": "open",
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should not set curve path if YAxis is not present": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set curve path to null if YAxis is present but it has no dataKey": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to the first number in domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should default baseValue to 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to 0 when dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > baseValue and curve paths > with no axes > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > with explicit ID prop > should pass id prop to the path element": "open",
+    "<Area /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
+    "<Area /> as a child of ComposedChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > state integration > should report default props to redux state": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of ComposedChart > state integration > should remember the auto-generated ID between renders": "open",
+    "<Area /> as a child of ComposedChart > state integration > should add a record to Legend payload, and remove it when the element is removed": "open",
+    "<Area /> as a child of ComposedChart > state integration > should add a record to Legend and Tooltip payloads": "open",
+    "<Area /> as a child of ComposedChart > state integration > should add no record to Legend and Tooltip payloads when inside Brush Panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Area /> as a child of ComposedChart > Don't render any path when data is undefined": "open",
+    "<Area /> as a child of ComposedChart > Don't render any path when data is []": "open",
+    "<Area /> as a child of ComposedChart > renders the curve with the stroke on top (2nd) of the curve with the fill (1st)": "open",
+    "<Area /> as a child of AreaChart > label > Render customized label when label is set to be a function": "open",
+    "<Area /> as a child of AreaChart > label > Render customized label when label is set to be a react element": "open",
+    "<Area /> as a child of AreaChart > dot > Render customized dot when dot is set to be a function": "open",
+    "<Area /> as a child of AreaChart > dot > Render customized dot when dot is set to be a react element": "open",
+    "<Area /> as a child of AreaChart > dot > Does not throw when dot is null": "open",
+    "<Area /> as a child of AreaChart > dot > Does not clip dots when clipDot is false": "open",
+    "<Area /> as a child of AreaChart > dot > Does clip dots when clipDot is true": "open",
+    "<Area /> as a child of AreaChart > events > should fire onClick event when clicking on the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of AreaChart > events > should fire onMouseOver and onMouseOut events when hovering over the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of AreaChart > events > should fire onTouchMove and onTouchEnd events when touching the area": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to zero if no domain is defined in the axis": "open",
+    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should default baseValue to the first number in domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > horizontal layout with numeric Y axis > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to zero if no domain is defined in the axis": "open",
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should not set curve path if YAxis is not present": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set curve path to null if YAxis is present but it has no dataKey": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should default baseValue to the first number in domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > vertical layout with numeric X axis requires dataKey on YAxis to be defined > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should default baseValue to 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to 0 when dataMin": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > baseValue and curve paths > with no axes > should set baseValue to dataMax": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > with explicit ID prop > should pass id prop to the path element": "open",
+    "<Area /> as a child of AreaChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
+    "<Area /> as a child of AreaChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > state integration > should report default props to redux state": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Area /> as a child of AreaChart > state integration > should remember the auto-generated ID between renders": "open",
+    "<Area /> as a child of AreaChart > state integration > should add a record to Legend payload, and remove it when the element is removed": "open",
+    "<Area /> as a child of AreaChart > state integration > should add a record to Legend and Tooltip payloads": "open",
+    "<Area /> as a child of AreaChart > state integration > should add no record to Legend and Tooltip payloads when inside Brush Panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Area /> as a child of AreaChart > Don't render any path when data is undefined": "open",
+    "<Area /> as a child of AreaChart > Don't render any path when data is []": "open",
+    "<Area /> as a child of AreaChart > renders the curve with the stroke on top (2nd) of the curve with the fill (1st)": "open",
+    "<Area /> as a child of BarChart > should not render any curves": "open",
+    "<Area /> as a child of compact BarChart > should not render any curves": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Area /> as a child of LineChart > should not render any curves": "open",
+    "<Area /> as a child of compact LineChart > should not render any curves": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Area /> as a child of ScatterChart > should not render any curves": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Area /> as a child of compact ScatterChart > should not render any curves": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Area /> as a child of FunnelChart > should not render any curves": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Area /> as a child of compact FunnelChart > should not render any curves": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "getBaseValue > when defined explicitly in props > should return number if baseValue is a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when defined explicitly in props > should read baseValue from chart props, if item.props.baseValue is undefined": "open",
+    "getBaseValue > when defined explicitly in props > should prefer baseValue from Area props, if both are provided": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when defined explicitly in props > should return number from domain when baseValue is NaN": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is undefined > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is undefined > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is NaN > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is NaN > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 4 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 5 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return 5 when undefined axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is \"dataMin\" > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when undefined axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMin\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 5 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 5 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 4 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return 4 when undefined axis domain is [ 5, 4 ]": "open",
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -20 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -20 when undefined axis domain is [ -10, -20 ]": "open",
+    "getBaseValue > when baseValue is \"dataMax\" > in horizontal layout uses Y axis > should return -10 when undefined axis domain is [ -20, -10 ]": "open",
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when number axis domain is [ 4, 5 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 5 when number axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when category axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return 4 when undefined axis domain is [ 5, 4 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when number axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when category axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when category axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -20 when undefined axis domain is [ -10, -20 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getBaseValue > when baseValue is \"dataMax\" > in vertical layout behaves the same but uses X axis instead of Y > should return -10 when undefined axis domain is [ -20, -10 ]": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "computeArea > should return empty points if displayedData is empty array": "open",
+    "computeArea > should return displayedData mapped with getCateCoordinateOfLine in horizontal layout": "open",
+    "computeArea > should return displayedData mapped with getCateCoordinateOfLine in vertical layout": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "computeArea > should return displayedData mapped to stackedData mapped to getCateCoordinateOfLine in horizontal chart": "open",
+    "computeArea > should return displayedData mapped to stackedData mapped to getCateCoordinateOfLine in vertical chart": "open",
+    "computeArea > should return .y coordinate set to null in vertical chart when YAxis dataKey is undefined": "open"
+  }
 }

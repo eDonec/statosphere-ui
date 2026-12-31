@@ -58,37 +58,37 @@
       "difference": "Recharts rounds the width of a ring down to whole pixels, 26 in place of 26.13. Ours is a share of the room, so it follows the width of the chart without script, and is wider by less than one pixel."
     },
     "<RadialBar /> > with configured axes > should select polar items": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select angle axis settings": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select angle axis scale": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select radius axis settings": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select radius axis realScaleType": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select radius axis scale": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select radius axis range": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select radius axis ticks": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select bar size and offset": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select bandSize": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select bar size list": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should select barGap": {
       "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
@@ -97,43 +97,43 @@
       "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
     },
     "<RadialBar /> > with configured axes > should select radial bar sectors": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > with configured axes > should render sectors": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select polar items": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select angle axis settings": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select angle axis realScaleType": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select angle axis scale": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radius axis settings": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radius axis realScaleType": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radius axis scale": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radius axis ticks for axis": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radius axis ticks for graphical item": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should select radial bar sectors": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > RingsWithTypes > should render sectors": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<RadialBar /> > Don't render any sector when data is empty": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > Don't render any sector when data is empty"
@@ -142,10 +142,10 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > Should render RadialBar in a custom component"
     },
     "<RadialBar /> > calls mouse handler events": {
-      "excluded": "It is about RadialBar.onMouseEnter, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<RadialBar /> > calls touch handler events": {
-      "excluded": "It is about RadialBar.onTouchMove, which no chart of shadcn uses."
+      "excluded": "Event handlers on chart elements, never used."
     },
     "<RadialBar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": {
       "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
@@ -158,14 +158,14 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is an object"
     },
     "RadialBar background zIndex > should render background with custom zIndex when background prop includes zIndex": {
-      "excluded": "It is about custom zIndex, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "RadialBar background zIndex > should handle background with zIndex as 0": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true",
       "difference": "The background has no zIndex: it always stands behind the bars."
     },
     "RadialBar background zIndex > should handle negative zIndex values in background prop": {
-      "excluded": "It is about negative zIndex, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "RadialBar background zIndex > should ignore non-number zIndex values and use default": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true",

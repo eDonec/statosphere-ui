@@ -1,13 +1,20 @@
 {
   "source": "test/polar/Radar.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Radar with strong typing > with all implicit types > should render Radar with correct data and correct dataKey",
-    "Radar with strong typing > with all implicit types > should allow incorrect or non-existent dataKeys in implicit mode",
-    "Radar with strong typing > with explicit Radar type parameters > should allow correct dataKey when typed explicitly",
-    "Radar with strong typing > with explicit Radar type parameters > should show errors when dataKey does not match explicit typing",
-    "Radar event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "Radar with strong typing > with all implicit types > should render Radar with correct data and correct dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Radar with strong typing > with all implicit types > should allow incorrect or non-existent dataKeys in implicit mode": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Radar with strong typing > with explicit Radar type parameters > should allow correct dataKey when typed explicitly": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Radar with strong typing > with explicit Radar type parameters > should show errors when dataKey does not match explicit typing": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Radar event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

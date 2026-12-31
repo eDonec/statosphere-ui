@@ -1,9 +1,8 @@
 {
   "source": "test-vr/tests/www/LabelListApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "LabelListChartExample"
-  ]
+  "cases": {
+    "LabelListChartExample": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

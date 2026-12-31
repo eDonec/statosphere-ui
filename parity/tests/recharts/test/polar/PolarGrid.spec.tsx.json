@@ -2,41 +2,41 @@
   "source": "test/polar/PolarGrid.spec.tsx",
   "cases": {
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Renders angle lines and polygons by default": {
-      "excluded": "It is about PolarGrid.polarAngles=polarAngles, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Renders angle lines, polygons and background if fill provided": {
-      "excluded": "It is about PolarGrid.polarAngles=polarAngles, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Don't render any lines or polygons when polarAngles and polarRadius are not specified": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Don't render any lines or polygons without data",
       "difference": "PolarGrid stands only inside a chart. One without data has no angles and no radii."
     },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Render circles when gridType is specified to be circle": {
-      "excluded": "It is about PolarGrid.polarAngles=polarAngles, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Don't render any path when outerRadius is smaller than 0": {
-      "excluded": "It is about PolarGrid.polarAngles=polarAngles, which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadarChart > Renders polar radius axis with RadarChart": {
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Renders polar radius axis with RadarChart"
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders polygon and lines when gridType=polygon and radialLines=true": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders polygon and lines when gridType=undefined and radialLines=true": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders polygon and lines when gridType=polygon and radialLines=undefined": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders polygon and lines when gridType=undefined and radialLines=undefined": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders circle instead of polygon when gridType=circle": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > does not render lines when radialLines=false": {
-      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis settings": {
       "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
@@ -78,52 +78,52 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes"
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=undefined > should not render any lines or polygons or circles": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-pv\" > should render lines pointing to labels of first angle axis": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-pv\" > should select ticks": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-pv\" > should select angles": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should select axis settings": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should select nice ticks": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should select scale": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should select ticks": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should select angles": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should render lines pointing to labels of second angle axis": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when angleAxisId=\"axis-uv\" > should render lines pointing to labels of second angle axis (2)": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when radiusAxisId=undefined > should render polygons": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when radiusAxisId=axis-name > should select nice ticks": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when radiusAxisId=axis-name > should select scale": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when radiusAxisId=axis-name > should select ticks": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > with multiple axes > when radiusAxisId=axis-name > should select array of radii": {
-      "excluded": "It is about RadialBar.angleAxisId=\"axis-pv\", which no chart of shadcn uses."
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }
   }
 }

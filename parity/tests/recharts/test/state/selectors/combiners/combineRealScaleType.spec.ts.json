@@ -1,18 +1,17 @@
 {
   "source": "test/state/selectors/combiners/combineRealScaleType.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "combineRealScaleType > returns undefined when axis config is missing",
-    "combineRealScaleType > returns point for auto + category in LineChart/AreaChart",
-    "combineRealScaleType > returns point for auto + category in ComposedChart without bars, but band with bars",
-    "combineRealScaleType > returns band for auto + category in non-line-like charts",
-    "combineRealScaleType > returns linear for auto + number axes",
-    "combineRealScaleType > returns short names for log and symlog scales",
-    "combineRealScaleType > returns supported short scale names as-is",
-    "combineRealScaleType > falls back to point for already-prefixed names like scaleLog",
-    "combineRealScaleType > falls back to point for unknown string scales",
-    "combineRealScaleType > returns undefined for function scales"
-  ]
+  "cases": {
+    "combineRealScaleType > returns undefined when axis config is missing": "open",
+    "combineRealScaleType > returns point for auto + category in LineChart/AreaChart": "open",
+    "combineRealScaleType > returns point for auto + category in ComposedChart without bars, but band with bars": "open",
+    "combineRealScaleType > returns band for auto + category in non-line-like charts": "open",
+    "combineRealScaleType > returns linear for auto + number axes": "open",
+    "combineRealScaleType > returns short names for log and symlog scales": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineRealScaleType > returns supported short scale names as-is": "open",
+    "combineRealScaleType > falls back to point for already-prefixed names like scaleLog": "open",
+    "combineRealScaleType > falls back to point for unknown string scales": "open",
+    "combineRealScaleType > returns undefined for function scales": "open"
+  }
 }

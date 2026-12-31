@@ -1,11 +1,10 @@
 {
   "source": "test/cartesian/XAxis/XAxis.barSize.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis barSize > Render Bars with gap when there are duplicate values in the data",
-    "XAxis barSize > Render Bars for a single data point with barSize=50%",
-    "XAxis barSize > Render Bars for a single data point with barSize=20% and no-gap"
-  ]
+  "cases": {
+    "XAxis barSize > Render Bars with gap when there are duplicate values in the data": "open",
+    "XAxis barSize > Render Bars for a single data point with barSize=50%": "open",
+    "XAxis barSize > Render Bars for a single data point with barSize=20% and no-gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

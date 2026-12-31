@@ -1,19 +1,16 @@
 {
   "source": "test/animation/util.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getDashCase > should convert camelCase to dash-case",
-    "getTransitionVal > should return correct transition string for multiple props",
-    "getTransitionVal > should handle empty props array",
-    "getTransitionVal > should handle numeric and string duration",
-    "getIntersectionKeys > should return keys present in both objects",
-    "getIntersectionKeys > should return empty array if no intersection",
-    "getIntersectionKeys > should return all keys if objects have same keys",
-    "getIntersectionKeys > should handle empty objects",
-    "mapObject > should map values using provided function",
-    "mapObject > should do nothing on an empty object",
-    "mapObject > should allow mapping keys to undefined"
-  ]
+  "cases": {
+    "getDashCase > should convert camelCase to dash-case": "open",
+    "getTransitionVal > should return correct transition string for multiple props": "open",
+    "getTransitionVal > should handle empty props array": "open",
+    "getTransitionVal > should handle numeric and string duration": "open",
+    "getIntersectionKeys > should return keys present in both objects": "open",
+    "getIntersectionKeys > should return empty array if no intersection": "open",
+    "getIntersectionKeys > should return all keys if objects have same keys": "open",
+    "getIntersectionKeys > should handle empty objects": "open",
+    "mapObject > should map values using provided function": "open",
+    "mapObject > should do nothing on an empty object": "open",
+    "mapObject > should allow mapping keys to undefined": "open"
+  }
 }

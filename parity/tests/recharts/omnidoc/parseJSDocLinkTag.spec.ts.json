@@ -1,18 +1,35 @@
 {
   "source": "omnidoc/parseJSDocLinkTag.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "parseJSDocLinkTag > should parse external url > input: https://example.com",
-    "parseJSDocLinkTag > should parse external url > input: {@link https://example.com}",
-    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com|Example Site}",
-    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com Example Site}",
-    "parseJSDocLinkTag > should parse reference to Recharts component > input: SomeComponent",
-    "parseJSDocLinkTag > should parse reference to Recharts component > input: {@link SomeComponent}",
-    "parseJSDocLinkTag > should parse Recharts website URL > input: https://recharts.github.io/en-US/guide/",
-    "parseJSDocLinkTag > should parse Recharts website URL > input: {@link https://recharts.github.io/en-US/guide/}",
-    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/|Recharts Guide}",
-    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/ Recharts Guide}"
-  ]
+  "cases": {
+    "parseJSDocLinkTag > should parse external url > input: https://example.com": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse external url > input: {@link https://example.com}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com|Example Site}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com Example Site}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse reference to Recharts component > input: SomeComponent": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse reference to Recharts component > input: {@link SomeComponent}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse Recharts website URL > input: https://recharts.github.io/en-US/guide/": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse Recharts website URL > input: {@link https://recharts.github.io/en-US/guide/}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/|Recharts Guide}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/ Recharts Guide}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

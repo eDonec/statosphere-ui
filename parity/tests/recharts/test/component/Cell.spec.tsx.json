@@ -1,9 +1,6 @@
 {
   "source": "test/component/Cell.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Cell /> > Render empty dom"
-  ]
+  "cases": {
+    "<Cell /> > Render empty dom": "open"
+  }
 }

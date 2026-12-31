@@ -1,28 +1,53 @@
 {
   "source": "test/state/selectors/rootPropsSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectRootMaxBarSize > should return undefined when called out of Recharts context",
-    "selectRootMaxBarSize > should return undefined when called with initial state",
-    "selectRootMaxBarSize > should return undefined in an empty chart",
-    "selectRootMaxBarSize > should return and update maxBarSize defined on chart root",
-    "selectBarGap > should return undefined when called out of Recharts context",
-    "selectBarGap > should return 4 when called with initial state",
-    "selectBarGap > should return default value in a chart without barGap prop",
-    "selectBarGap > should return and update barGap defined on chart root",
-    "selectBarCategoryGap > should return undefined when called out of Recharts context",
-    "selectBarCategoryGap > should return \"10%\" when called with initial state",
-    "selectBarCategoryGap > should return undefined when called outside of Redux context",
-    "selectBarCategoryGap > should return default value for initial state",
-    "selectBarCategoryGap > should return default value in an empty chart",
-    "selectBarCategoryGap > should return and update barCategoryGap defined on chart root",
-    "selectRootBarSize > should return undefined when called out of Recharts context",
-    "selectRootBarSize > should return undefined when called with initial state",
-    "selectRootBarSize > should return undefined in an empty chart",
-    "selectRootBarSize > should return and update barSize defined on chart root",
-    "selectSyncMethod > should return \"index\" by default",
-    "selectSyncMethod > should return and update syncMethod defined on chart root"
-  ]
+  "cases": {
+    "selectRootMaxBarSize > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectRootMaxBarSize > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectRootMaxBarSize > should return undefined in an empty chart": "open",
+    "selectRootMaxBarSize > should return and update maxBarSize defined on chart root": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectBarGap > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarGap > should return 4 when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarGap > should return default value in a chart without barGap prop": "open",
+    "selectBarGap > should return and update barGap defined on chart root": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectBarCategoryGap > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarCategoryGap > should return \"10%\" when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarCategoryGap > should return undefined when called outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarCategoryGap > should return default value for initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBarCategoryGap > should return default value in an empty chart": "open",
+    "selectBarCategoryGap > should return and update barCategoryGap defined on chart root": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectRootBarSize > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectRootBarSize > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectRootBarSize > should return undefined in an empty chart": "open",
+    "selectRootBarSize > should return and update barSize defined on chart root": "open",
+    "selectSyncMethod > should return \"index\" by default": "open",
+    "selectSyncMethod > should return and update syncMethod defined on chart root": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

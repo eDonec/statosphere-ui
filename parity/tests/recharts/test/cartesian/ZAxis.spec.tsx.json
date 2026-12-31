@@ -1,14 +1,23 @@
 {
   "source": "test/cartesian/ZAxis.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<ZAxis /> > should not render anything",
-    "<ZAxis /> > Renders Scatters symbols and tooltips with Z axis data",
-    "<ZAxis /> > should respect domain prop for calculating sizes",
-    "<ZAxis /> > should respect scale=\"log\" prop for calculating sizes",
-    "<ZAxis /> > state integration > should publish its configuration to redux store",
-    "<ZAxis /> > state integration > should remove old ID configuration when the ID changes"
-  ]
+  "cases": {
+    "<ZAxis /> > should not render anything": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ZAxis /> > Renders Scatters symbols and tooltips with Z axis data": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ZAxis /> > should respect domain prop for calculating sizes": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ZAxis /> > should respect scale=\"log\" prop for calculating sizes": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ZAxis /> > state integration > should publish its configuration to redux store": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ZAxis /> > state integration > should remove old ID configuration when the ID changes": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

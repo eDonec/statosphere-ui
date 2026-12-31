@@ -1,15 +1,26 @@
 {
   "source": "test/util/LRUCache.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "LRUCache > should store and retrieve values",
-    "LRUCache > should return undefined for non-existent keys",
-    "LRUCache > should update existing values",
-    "LRUCache > should evict least recently used items when capacity is exceeded",
-    "LRUCache > should update LRU order when accessing items",
-    "LRUCache > should clear all items",
-    "LRUCache > should handle single-item capacity"
-  ]
+  "cases": {
+    "LRUCache > should store and retrieve values": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should return undefined for non-existent keys": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should update existing values": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should evict least recently used items when capacity is exceeded": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should update LRU order when accessing items": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should clear all items": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "LRUCache > should handle single-item capacity": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

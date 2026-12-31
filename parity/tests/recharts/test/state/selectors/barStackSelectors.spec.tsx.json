@@ -1,22 +1,47 @@
 {
   "source": "test/state/selectors/barStackSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "BarStack Selectors > in chart with BarStack > selectAllBarsInStack",
-    "BarStack Selectors > in chart with BarStack > selectBarRectangles for first bar",
-    "BarStack Selectors > in chart with BarStack > selectBarRectangles for second bar",
-    "BarStack Selectors > in chart with BarStack > selectStackRects should select edges of all rectangles in this stack",
-    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectStackRects should select edges of all rectangles in this stack",
-    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with negative height",
-    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with positive height",
-    "BarStack Selectors > with sparse BarStack data after zero-dimension filtering > selectStackRects should preserve original data indices when combining filtered bars",
-    "BarStack Selectors > expandRectangle > should return undefined if both rectangles are undefined",
-    "BarStack Selectors > expandRectangle > should return the other rectangle if one is undefined",
-    "BarStack Selectors > expandRectangle > should expand two rectangles that are touching each other",
-    "BarStack Selectors > expandRectangle > should expand two rectangles that have a gap between them",
-    "BarStack Selectors > expandRectangle > should expand two overlapping rectangles",
-    "BarStack Selectors > expandRectangle > should expand rectangles with negative height"
-  ]
+  "cases": {
+    "BarStack Selectors > in chart with BarStack > selectAllBarsInStack": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with BarStack > selectBarRectangles for first bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with BarStack > selectBarRectangles for second bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with BarStack > selectStackRects should select edges of all rectangles in this stack": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectStackRects should select edges of all rectangles in this stack": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with negative height": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with positive height": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > with sparse BarStack data after zero-dimension filtering > selectStackRects should preserve original data indices when combining filtered bars": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should return undefined if both rectangles are undefined": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should return the other rectangle if one is undefined": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should expand two rectangles that are touching each other": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should expand two rectangles that have a gap between them": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should expand two overlapping rectangles": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack Selectors > expandRectangle > should expand rectangles with negative height": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

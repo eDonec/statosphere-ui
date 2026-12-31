@@ -1,17 +1,28 @@
 {
   "source": "test-vr/tests/www/ComposedChartApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "TargetPriceChart",
-    "ComposedChartNavExample",
-    "BandedChart",
-    "ScatterAndLineOfBestFit",
-    "ComposedChartWithAxisLabels",
-    "VerticalComposedChart",
-    "SameDataComposedChart",
-    "LineBarAreaComposedChart",
-    "ComposedChartExample"
-  ]
+  "cases": {
+    "TargetPriceChart": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "ComposedChartNavExample": "open",
+    "BandedChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "ScatterAndLineOfBestFit": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChartWithAxisLabels": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "VerticalComposedChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "SameDataComposedChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "LineBarAreaComposedChart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChartExample": "open"
+  }
 }

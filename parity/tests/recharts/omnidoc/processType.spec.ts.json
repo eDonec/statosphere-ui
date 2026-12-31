@@ -1,14 +1,23 @@
 {
   "source": "omnidoc/processType.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "processType > should handle simple unions",
-    "processType > should handle unions with object types containing unions",
-    "processType > should handle complex nested structures",
-    "processType > should deduplicate types",
-    "processType > should filter undefined strings",
-    "processType > should remove the readonly modified because it is not useful in the docs"
-  ]
+  "cases": {
+    "processType > should handle simple unions": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processType > should handle unions with object types containing unions": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processType > should handle complex nested structures": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processType > should deduplicate types": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processType > should filter undefined strings": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processType > should remove the readonly modified because it is not useful in the docs": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

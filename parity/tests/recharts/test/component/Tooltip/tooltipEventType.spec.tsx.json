@@ -1,140 +1,345 @@
 {
   "source": "test/component/Tooltip/tooltipEventType.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in FunnelChart > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in PieChart > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in PieChart > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in ScatterChart > trigger=undefined > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=hover > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=hover > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=click > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=click > should render chart area",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=undefined > should not display any tooltip before user interaction",
-    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=undefined > should render chart area",
-    "tooltipEventType > axis in BarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out",
-    "tooltipEventType > axis in BarChart > trigger=hover > should not react to mouse clicks",
-    "tooltipEventType > axis in BarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out",
-    "tooltipEventType > axis in BarChart > trigger=undefined > should not react to mouse clicks",
-    "tooltipEventType > axis in BarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again",
-    "tooltipEventType > axis in BarChart > trigger=click > should not react to mouse over",
-    "tooltipEventType > axis in RadialBarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out",
-    "tooltipEventType > axis in RadialBarChart > trigger=hover > should not react to mouse clicks",
-    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out",
-    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should not react to mouse clicks",
-    "tooltipEventType > axis in RadialBarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again",
-    "tooltipEventType > axis in RadialBarChart > trigger=click > should not react to mouse over",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should not react to mouse hover on the item",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should not react to mouse hover on the item",
-    "tooltipEventType > item in FunnelChart > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in FunnelChart > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in FunnelChart > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in FunnelChart > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in FunnelChart > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in FunnelChart > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in FunnelChart > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in FunnelChart > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in FunnelChart > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in FunnelChart > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in FunnelChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in FunnelChart > trigger=click > should not react to mouse hover on the item",
-    "tooltipEventType > item in PieChart > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in PieChart > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in PieChart > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in PieChart > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in PieChart > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in PieChart > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in PieChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in PieChart > trigger=click > should not react to mouse hover on the item",
-    "tooltipEventType > item in ScatterChart > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in ScatterChart > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in ScatterChart > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in ScatterChart > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in ScatterChart > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in ScatterChart > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in ScatterChart > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in ScatterChart > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in ScatterChart > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in ScatterChart > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in ScatterChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in ScatterChart > trigger=click > should not react to mouse hover on the item",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should render some items with given selector",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should render some items with given selector",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should render some items with given selector",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should not react to mouse clicks on the item",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should display tooltip when hovering over the item element",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should not react to mouse clicks on the item",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too",
-    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should not react to mouse hover on the item"
-  ]
+  "cases": {
+    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in BarChart > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=hover > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=hover > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=undefined > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=undefined > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=hover > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=hover > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=undefined > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in BarChart Background with tooltip.shared=false > trigger=undefined > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=hover > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=hover > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=click > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=undefined > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in FunnelChart > trigger=undefined > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in PieChart > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in PieChart > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should not display any tooltip before user interaction": "open",
+    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=hover > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=hover > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=click > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=undefined > should not display any tooltip before user interaction": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in ScatterChart > trigger=undefined > should render chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=hover > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=hover > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=click > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=click > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=undefined > should not display any tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=undefined > should render chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > axis in BarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
+    "tooltipEventType > axis in BarChart > trigger=hover > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in BarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
+    "tooltipEventType > axis in BarChart > trigger=undefined > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in BarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > axis in BarChart > trigger=click > should not react to mouse over": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > axis in RadialBarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
+    "tooltipEventType > axis in RadialBarChart > trigger=hover > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
+    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in RadialBarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > axis in RadialBarChart > trigger=click > should not react to mouse over": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=hover > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=undefined > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Bar with tooltip.shared=false > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=hover > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=undefined > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in BarChart Background with tooltip.shared=false > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=hover > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=click > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=undefined > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=hover > should display tooltip when hovering over the item element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=hover > should not react to mouse clicks on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=undefined > should display tooltip when hovering over the item element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=undefined > should not react to mouse clicks on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in FunnelChart > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in PieChart > trigger=hover > should render some items with given selector": "open",
+    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks or hovers on chart area": "open",
+    "tooltipEventType > item in PieChart > trigger=click > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in PieChart > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in PieChart > trigger=undefined > should render some items with given selector": "open",
+    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks or hovers on chart area": "open",
+    "tooltipEventType > item in PieChart > trigger=hover > should display tooltip when hovering over the item element": "open",
+    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks on the item": "open",
+    "tooltipEventType > item in PieChart > trigger=undefined > should display tooltip when hovering over the item element": "open",
+    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks on the item": "open",
+    "tooltipEventType > item in PieChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in PieChart > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=hover > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=click > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=undefined > should render some items with given selector": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=hover > should display tooltip when hovering over the item element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=hover > should not react to mouse clicks on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=undefined > should display tooltip when hovering over the item element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=undefined > should not react to mouse clicks on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in ScatterChart > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should render some items with given selector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=hover > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should display tooltip when hovering over the item element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=undefined > should not react to mouse clicks on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "tooltipEventType > item in RadialBarChart with shared=false > trigger=click > should not react to mouse hover on the item": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

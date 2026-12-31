@@ -1,22 +1,47 @@
 {
   "source": "test/util/ReactUtils.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ReactUtils > getDisplayName > getDisplayName return empty string when has a null as input",
-    "ReactUtils > getDisplayName > getDisplayName return the same string when has a string as input",
-    "ReactUtils > getDisplayName > getDisplayName return the \"Component\" when has an object as input",
-    "ReactUtils > adaptEventHandlers > adaptEventHandlers return event attributes",
-    "ReactUtils > adaptEventHandlers > adaptEventHandlers return null when input is not a react element",
-    "ReactUtils > adaptEventHandlers > adaptEventHandlers skips event props that are not functions",
-    "ReactUtils > adaptEventsOfChild > adaptEventsOfChild return null when input is not a props",
-    "ReactUtils > toArray > basic",
-    "ReactUtils > toArray > Array",
-    "ReactUtils > toArray > Ignores `undefined` and `null`",
-    "ReactUtils > toArray > Iterable",
-    "ReactUtils > toArray > Fragment",
-    "ReactUtils > findAllByType > findAllByType returns children that matched the type",
-    "ReactUtils > findAllByType > findAllByType includes children inside of the fragment"
-  ]
+  "cases": {
+    "ReactUtils > getDisplayName > getDisplayName return empty string when has a null as input": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > getDisplayName > getDisplayName return the same string when has a string as input": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > getDisplayName > getDisplayName return the \"Component\" when has an object as input": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers return event attributes": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers return null when input is not a react element": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers skips event props that are not functions": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > adaptEventsOfChild > adaptEventsOfChild return null when input is not a props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > toArray > basic": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > toArray > Array": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > toArray > Ignores `undefined` and `null`": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > toArray > Iterable": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > toArray > Fragment": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > findAllByType > findAllByType returns children that matched the type": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ReactUtils > findAllByType > findAllByType includes children inside of the fragment": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

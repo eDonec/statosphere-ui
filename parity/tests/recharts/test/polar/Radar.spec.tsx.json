@@ -1,23 +1,36 @@
 {
   "source": "test/polar/Radar.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Radar /> > in simple chart with implicit axes > should select radial axis settings",
-    "<Radar /> > in simple chart with implicit axes > should render a polygon",
-    "<Radar /> > should render Radar in a custom component",
-    "<Radar /> > Render customized shape when shape is set to be a function",
-    "<Radar /> > Render customized shape when shape is set to be a element",
-    "<Radar /> > Render customized label when label is set to be a function",
-    "<Radar /> > Render customized label when label is set to be a react element",
-    "<Radar /> > Render customized dot when dot is set to be a function",
-    "<Radar /> > Render customized dot when dot is set to be a react element",
-    "<Radar /> > Don't render polygon when data is empty",
-    "<Radar /> > events > should fire onClick event when clicking on the radar polygon",
-    "<Radar /> > events > should fire onMouseEnter and onMouseLeave events when mouse enters and leaves the radar polygon",
-    "<Radar /> > events > should fire onMouseOver and onMouseMove events",
-    "<Radar /> > events > should fire onTouchMove and onTouchEnd events when touching the radar polygon",
-    "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM"
-  ]
+  "cases": {
+    "<Radar /> > in simple chart with implicit axes > should select radial axis settings": "open",
+    "<Radar /> > in simple chart with implicit axes > should render a polygon": "open",
+    "<Radar /> > should render Radar in a custom component": "open",
+    "<Radar /> > Render customized shape when shape is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Radar /> > Render customized shape when shape is set to be a element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Radar /> > Render customized label when label is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Radar /> > Render customized label when label is set to be a react element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Radar /> > Render customized dot when dot is set to be a function": "open",
+    "<Radar /> > Render customized dot when dot is set to be a react element": "open",
+    "<Radar /> > Don't render polygon when data is empty": "open",
+    "<Radar /> > events > should fire onClick event when clicking on the radar polygon": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Radar /> > events > should fire onMouseEnter and onMouseLeave events when mouse enters and leaves the radar polygon": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Radar /> > events > should fire onMouseOver and onMouseMove events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Radar /> > events > should fire onTouchMove and onTouchEnd events when touching the radar polygon": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": "open"
+  }
 }

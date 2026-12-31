@@ -1,24 +1,43 @@
 {
   "source": "test-vr/tests/LabelList.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Area > implicit LabelList",
-    "Area > explicit LabelList",
-    "Bar > implicit LabelList",
-    "Bar > explicit LabelList",
-    "Line > implicit LabelList",
-    "Line > explicit LabelList",
-    "Scatter > implicit LabelList",
-    "Scatter > explicit LabelList",
-    "Pie > implicit LabelList",
-    "Pie > explicit LabelList",
-    "Radar > implicit LabelList",
-    "Radar > explicit LabelList",
-    "RadialBar > implicit LabelList",
-    "RadialBar > explicit LabelList",
-    "Funnel > implicit LabelList",
-    "Funnel > explicit LabelList"
-  ]
+  "cases": {
+    "Area > implicit LabelList": "open",
+    "Area > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar > implicit LabelList": "open",
+    "Bar > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Line > implicit LabelList": "open",
+    "Line > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Scatter > implicit LabelList": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Scatter > explicit LabelList": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Pie > implicit LabelList": "open",
+    "Pie > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Radar > implicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Radar > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "RadialBar > implicit LabelList": "open",
+    "RadialBar > explicit LabelList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Funnel > implicit LabelList": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Funnel > explicit LabelList": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

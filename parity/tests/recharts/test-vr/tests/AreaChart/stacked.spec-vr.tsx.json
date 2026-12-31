@@ -1,15 +1,20 @@
 {
   "source": "test-vr/tests/AreaChart/stacked.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "data on chart root",
-    "single data array",
-    "single data array without XAxis dataKey",
-    "multiple data arrays, exclusive dataKey",
-    "multiple data arrays, repeated dataKey",
-    "multiple data arrays, repeated dataKey, without XAxis dataKey",
-    "dataKey on YAxis, multiple data arrays"
-  ]
+  "cases": {
+    "data on chart root": "open",
+    "single data array": "open",
+    "single data array without XAxis dataKey": "open",
+    "multiple data arrays, exclusive dataKey": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "multiple data arrays, repeated dataKey": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "multiple data arrays, repeated dataKey, without XAxis dataKey": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "dataKey on YAxis, multiple data arrays": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

@@ -1,17 +1,32 @@
 {
   "source": "test/state/selectors/legendSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectLegendSettings > should return undefined when called out of Recharts context",
-    "selectLegendSettings > should return {\"layout\":\"horizontal\",\"align\":\"center\",\"verticalAlign\":\"middle\",\"itemSorter\":\"value\"} when called with initial state",
-    "selectLegendSettings > should return Legend settings",
-    "selectLegendSize > should return undefined when called out of Recharts context",
-    "selectLegendSize > should return {\"width\":0,\"height\":0} when called with initial state",
-    "selectLegendSize > should return Legend size",
-    "selectLegendPayload > should return undefined when called out of Recharts context",
-    "selectLegendPayload > should return [] when called with initial state",
-    "selectLegendPayload > should return Legend payload"
-  ]
+  "cases": {
+    "selectLegendSettings > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendSettings > should return {\"layout\":\"horizontal\",\"align\":\"center\",\"verticalAlign\":\"middle\",\"itemSorter\":\"value\"} when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendSettings > should return Legend settings": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectLegendSize > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendSize > should return {\"width\":0,\"height\":0} when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendSize > should return Legend size": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectLegendPayload > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendPayload > should return [] when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectLegendPayload > should return Legend payload": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

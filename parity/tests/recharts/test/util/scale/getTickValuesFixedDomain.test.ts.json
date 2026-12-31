@@ -1,25 +1,24 @@
 {
   "source": "test/util/scale/getTickValuesFixedDomain.test.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "returns fewer ticks than requested for close values",
-    "of unequal values of positive integer",
-    "of unequal values of negative to positive integer & has odd ticks",
-    "of unequal values of negative integer",
-    "of unequal values of min is bigger than max & has odd ticks",
-    "of unequal values of min is bigger than max & has even ticks",
-    "of unequal values of float [-4.10389, 0.59414, 7]",
-    "when allowDecimals is false of unequal values of float [-0.10389, 0.59414, 7] should not produce duplicates in the output",
-    "of unequal values of float [-4.10389, 0.59414, 7] not allow decimals",
-    "of unequal values of integers [0, 14, 5]",
-    "of unequal values of integers [0, 1e+100, 6]",
-    "of unequal values of Infinity values [-Infinity, Infinity, 5]",
-    "of unequal values of Infinity values [-100, Infinity, 5]",
-    "of unequal values of Infinity values [-Infinity, 100, 5]",
-    "of equal values of positive integer",
-    "of equal values of Infinity",
-    "of equal values of -Infinity"
-  ]
+  "cases": {
+    "returns fewer ticks than requested for close values": "open",
+    "of unequal values of positive integer": "open",
+    "of unequal values of negative to positive integer & has odd ticks": "open",
+    "of unequal values of negative integer": "open",
+    "of unequal values of min is bigger than max & has odd ticks": "open",
+    "of unequal values of min is bigger than max & has even ticks": "open",
+    "of unequal values of float [-4.10389, 0.59414, 7]": "open",
+    "when allowDecimals is false of unequal values of float [-0.10389, 0.59414, 7] should not produce duplicates in the output": "open",
+    "of unequal values of float [-4.10389, 0.59414, 7] not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "of unequal values of integers [0, 14, 5]": "open",
+    "of unequal values of integers [0, 1e+100, 6]": "open",
+    "of unequal values of Infinity values [-Infinity, Infinity, 5]": "open",
+    "of unequal values of Infinity values [-100, Infinity, 5]": "open",
+    "of unequal values of Infinity values [-Infinity, 100, 5]": "open",
+    "of equal values of positive integer": "open",
+    "of equal values of Infinity": "open",
+    "of equal values of -Infinity": "open"
+  }
 }

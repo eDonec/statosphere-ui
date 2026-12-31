@@ -1,20 +1,17 @@
 {
   "source": "test-vr/tests/ResponsiveContainer.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ResponsiveContainer with hardcoded width and height",
-    "should render at 100% width and height of a fixed-size parent",
-    "should render at 50% width and height of a fixed-size parent",
-    "should respect dimensions of a flexbox parent",
-    "should respect dimensions of a grid parent",
-    "should handle mixed fixed and percentage sizing",
-    "should calculate height based on aspect ratio",
-    "should respect width in a tall container when aspect is set",
-    "aspect ratio should be overridden by maxHeight",
-    "should respect minWidth with aspect ratio",
-    "should create a square chart that overflows a wide screen",
-    "should create a square chart without width or height specified"
-  ]
+  "cases": {
+    "ResponsiveContainer with hardcoded width and height": "open",
+    "should render at 100% width and height of a fixed-size parent": "open",
+    "should render at 50% width and height of a fixed-size parent": "open",
+    "should respect dimensions of a flexbox parent": "open",
+    "should respect dimensions of a grid parent": "open",
+    "should handle mixed fixed and percentage sizing": "open",
+    "should calculate height based on aspect ratio": "open",
+    "should respect width in a tall container when aspect is set": "open",
+    "aspect ratio should be overridden by maxHeight": "open",
+    "should respect minWidth with aspect ratio": "open",
+    "should create a square chart that overflows a wide screen": "open",
+    "should create a square chart without width or height specified": "open"
+  }
 }

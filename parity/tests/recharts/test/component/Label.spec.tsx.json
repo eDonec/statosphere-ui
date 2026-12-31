@@ -1,51 +1,58 @@
 {
   "source": "test/component/Label.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Label /> > Render polar labels (position=\"center\")",
-    "<Label /> > Render polar labels (position=\"outside\")",
-    "<Label /> > Render radial labels (position=\"insideStart\")",
-    "<Label /> > Render radial labels (position=\"insideEnd\")",
-    "<Label /> > Render radial labels (position=\"end\")",
-    "<Label /> > Render cartesian labels (position=\"center\")",
-    "<Label /> > content/value/children variants > when only one option is provided > string > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > string > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > string > should not render label at all when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > number > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > number > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > number > should not render label at all when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > boolean > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > boolean > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > boolean > should not render label at all when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given content prop",
-    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given children prop",
-    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given value prop",
-    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given content prop",
-    "<Label /> > content/value/children variants > when both children + value are provided > should prefer children over value",
-    "<Label /> > content/value/children variants > when both children + content are provided > should should pass children as a prop to the content function, and render what content returned",
-    "<Label /> > content/value/children variants > when both value + content are provided > should should pass value as a prop to the content function, and render what content returned",
-    "<Label /> > content/value/children variants > when all three children + value + content are provided > should should pass children and value as props to the content function, and render what content returned",
-    "<Label /> > Render label by label = <Label />",
-    "<Label /> > Renders label by label props with animation disabled",
-    "<Label /> > Renders label by label props with animation enabled",
-    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=center",
-    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=insideEnd",
-    "<Label /> > in LineChart > with custom content function > should pass the correct props to the content function"
-  ]
+  "cases": {
+    "<Label /> > Render polar labels (position=\"center\")": "open",
+    "<Label /> > Render polar labels (position=\"outside\")": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Label /> > Render radial labels (position=\"insideStart\")": "open",
+    "<Label /> > Render radial labels (position=\"insideEnd\")": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Label /> > Render radial labels (position=\"end\")": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Label /> > Render cartesian labels (position=\"center\")": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > string > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > string > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > string > should not render label at all when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > number > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > number > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > number > should not render label at all when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > boolean > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > boolean > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > boolean > should not render label at all when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > null > should not render label at all when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > undefined > should not render label at all when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > function that returns a string > should render label when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React function component > should render label when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > React element > should render label when given content prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given children prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given value prop": "open",
+    "<Label /> > content/value/children variants > when only one option is provided > array of strings > should render label when given content prop": "open",
+    "<Label /> > content/value/children variants > when both children + value are provided > should prefer children over value": "open",
+    "<Label /> > content/value/children variants > when both children + content are provided > should should pass children as a prop to the content function, and render what content returned": "open",
+    "<Label /> > content/value/children variants > when both value + content are provided > should should pass value as a prop to the content function, and render what content returned": "open",
+    "<Label /> > content/value/children variants > when all three children + value + content are provided > should should pass children and value as props to the content function, and render what content returned": "open",
+    "<Label /> > Render label by label = <Label />": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Label /> > Renders label by label props with animation disabled": "open",
+    "<Label /> > Renders label by label props with animation enabled": "open",
+    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=center": "open",
+    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=insideEnd": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Label /> > in LineChart > with custom content function > should pass the correct props to the content function": "open"
+  }
 }

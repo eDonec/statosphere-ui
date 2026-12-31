@@ -1,35 +1,46 @@
 {
   "source": "test/chart/PieChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<PieChart /> > Renders 1 sector in simple PieChart",
-    "<PieChart /> > render 4 equal sectors in PieChart with 4 data points",
-    "<PieChart /> > Renders 6 sectors circles in simple PieChart",
-    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an element",
-    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a function",
-    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an object",
-    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a truthy boolean",
-    "<PieChart /> > Renders 6 sectors circles when add Cell to specified props of each slice",
-    "<PieChart /> > when all values are zero > selectDisplayedData",
-    "<PieChart /> > when all values are zero > selectPieLegend",
-    "<PieChart /> > when all values are zero > Renders legend when all the values are 0",
-    "<PieChart /> > Don't renders any sectors when width or height is smaller than 0",
-    "<PieChart /> > with Legend > selectDisplayedData",
-    "<PieChart /> > with Legend > selectPieLegend",
-    "<PieChart /> > with Legend > Renders 6 legend items",
-    "<PieChart /> > Renders tooltip when add a Tooltip element",
-    "<PieChart /> > mouse events > click on Sector should invoke onClick callback",
-    "<PieChart /> > mouse events > onMouseEnter Sector should invoke onMouseEnter callback",
-    "<PieChart /> > mouse events > onMouseLeave Sector should invoke onMouseLeave callback",
-    "<PieChart /> > PieChart layout context > should provide viewBox",
-    "<PieChart /> > PieChart layout context > should provide clipPathId",
-    "<PieChart /> > PieChart layout context > should provide chart width",
-    "<PieChart /> > PieChart layout context > should provide chart height",
-    "<PieChart /> > classNames can be given to label and labelLine.",
-    "<PieChart /> > PieChart sector radius rendering > renders sectors with a constant radius",
-    "<PieChart /> > PieChart sector radius rendering > renders sectors with radius based on outerRadius function",
-    "<PieChart /> > without dataKey > should default to dataKey = value"
-  ]
+  "cases": {
+    "<PieChart /> > Renders 1 sector in simple PieChart": "open",
+    "<PieChart /> > render 4 equal sectors in PieChart with 4 data points": "open",
+    "<PieChart /> > Renders 6 sectors circles in simple PieChart": "open",
+    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a truthy boolean": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PieChart /> > Renders 6 sectors circles when add Cell to specified props of each slice": "open",
+    "<PieChart /> > when all values are zero > selectDisplayedData": "open",
+    "<PieChart /> > when all values are zero > selectPieLegend": "open",
+    "<PieChart /> > when all values are zero > Renders legend when all the values are 0": "open",
+    "<PieChart /> > Don't renders any sectors when width or height is smaller than 0": "open",
+    "<PieChart /> > with Legend > selectDisplayedData": "open",
+    "<PieChart /> > with Legend > selectPieLegend": "open",
+    "<PieChart /> > with Legend > Renders 6 legend items": "open",
+    "<PieChart /> > Renders tooltip when add a Tooltip element": "open",
+    "<PieChart /> > mouse events > click on Sector should invoke onClick callback": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<PieChart /> > mouse events > onMouseEnter Sector should invoke onMouseEnter callback": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<PieChart /> > mouse events > onMouseLeave Sector should invoke onMouseLeave callback": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<PieChart /> > PieChart layout context > should provide viewBox": "open",
+    "<PieChart /> > PieChart layout context > should provide clipPathId": "open",
+    "<PieChart /> > PieChart layout context > should provide chart width": "open",
+    "<PieChart /> > PieChart layout context > should provide chart height": "open",
+    "<PieChart /> > classNames can be given to label and labelLine.": "open",
+    "<PieChart /> > PieChart sector radius rendering > renders sectors with a constant radius": "open",
+    "<PieChart /> > PieChart sector radius rendering > renders sectors with radius based on outerRadius function": "open",
+    "<PieChart /> > without dataKey > should default to dataKey = value": "open"
+  }
 }

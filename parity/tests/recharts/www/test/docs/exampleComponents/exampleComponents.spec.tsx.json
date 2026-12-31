@@ -1,272 +1,797 @@
 {
   "source": "www/test/docs/exampleComponents/exampleComponents.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Example Components > LineChart > should have at least one example",
-    "Example Components > LineChart > example SimpleLineChart > should have a non-empty name",
-    "Example Components > LineChart > example SimpleLineChart > should have a demo source code",
-    "Example Components > LineChart > example SimpleLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example TinyLineChart > should have a non-empty name",
-    "Example Components > LineChart > example TinyLineChart > should have a demo source code",
-    "Example Components > LineChart > example TinyLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example DashedLineChart > should have a non-empty name",
-    "Example Components > LineChart > example DashedLineChart > should have a demo source code",
-    "Example Components > LineChart > example DashedLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example VerticalLineChart > should have a non-empty name",
-    "Example Components > LineChart > example VerticalLineChart > should have a demo source code",
-    "Example Components > LineChart > example VerticalLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example BiaxialLineChart > should have a non-empty name",
-    "Example Components > LineChart > example BiaxialLineChart > should have a demo source code",
-    "Example Components > LineChart > example BiaxialLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have a non-empty name",
-    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have a demo source code",
-    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartConnectNulls > should have a non-empty name",
-    "Example Components > LineChart > example LineChartConnectNulls > should have a demo source code",
-    "Example Components > LineChart > example LineChartConnectNulls > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartWithXAxisPadding > should have a non-empty name",
-    "Example Components > LineChart > example LineChartWithXAxisPadding > should have a demo source code",
-    "Example Components > LineChart > example LineChartWithXAxisPadding > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartWithReferenceLines > should have a non-empty name",
-    "Example Components > LineChart > example LineChartWithReferenceLines > should have a demo source code",
-    "Example Components > LineChart > example LineChartWithReferenceLines > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example CustomizedDotLineChart > should have a non-empty name",
-    "Example Components > LineChart > example CustomizedDotLineChart > should have a demo source code",
-    "Example Components > LineChart > example CustomizedDotLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example CustomizedLabelLineChart > should have a non-empty name",
-    "Example Components > LineChart > example CustomizedLabelLineChart > should have a demo source code",
-    "Example Components > LineChart > example CustomizedLabelLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example SynchronizedLineChart > should have a non-empty name",
-    "Example Components > LineChart > example SynchronizedLineChart > should have a demo source code",
-    "Example Components > LineChart > example SynchronizedLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example HighlightAndZoomLineChart > should have a non-empty name",
-    "Example Components > LineChart > example HighlightAndZoomLineChart > should have a demo source code",
-    "Example Components > LineChart > example HighlightAndZoomLineChart > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartHasMultiSeries > should have a non-empty name",
-    "Example Components > LineChart > example LineChartHasMultiSeries > should have a demo source code",
-    "Example Components > LineChart > example LineChartHasMultiSeries > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartAxisInterval > should have a non-empty name",
-    "Example Components > LineChart > example LineChartAxisInterval > should have a demo source code",
-    "Example Components > LineChart > example LineChartAxisInterval > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have a non-empty name",
-    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have a demo source code",
-    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example CompareTwoLines > should have a non-empty name",
-    "Example Components > LineChart > example CompareTwoLines > should have a demo source code",
-    "Example Components > LineChart > example CompareTwoLines > should have an example that renders something and does not throw",
-    "Example Components > LineChart > example DynamicZIndexLineChart > should have a non-empty name",
-    "Example Components > LineChart > example DynamicZIndexLineChart > should have a demo source code",
-    "Example Components > LineChart > example DynamicZIndexLineChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > should have at least one example",
-    "Example Components > AreaChart > example SimpleAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example SimpleAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example SimpleAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example StackedAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example StackedAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example StackedAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example AreaChartConnectNulls > should have a non-empty name",
-    "Example Components > AreaChart > example AreaChartConnectNulls > should have a demo source code",
-    "Example Components > AreaChart > example AreaChartConnectNulls > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example CardinalAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example CardinalAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example CardinalAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example PercentAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example PercentAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example PercentAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example SynchronizedAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example SynchronizedAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example SynchronizedAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example TinyAreaChart > should have a non-empty name",
-    "Example Components > AreaChart > example TinyAreaChart > should have a demo source code",
-    "Example Components > AreaChart > example TinyAreaChart > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example AreaChartFillByValue > should have a non-empty name",
-    "Example Components > AreaChart > example AreaChartFillByValue > should have a demo source code",
-    "Example Components > AreaChart > example AreaChartFillByValue > should have an example that renders something and does not throw",
-    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have a non-empty name",
-    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have a demo source code",
-    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have an example that renders something and does not throw",
-    "Example Components > BarChart > should have at least one example",
-    "Example Components > BarChart > example TinyBarChart > should have a non-empty name",
-    "Example Components > BarChart > example TinyBarChart > should have a demo source code",
-    "Example Components > BarChart > example TinyBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example SimpleBarChart > should have a non-empty name",
-    "Example Components > BarChart > example SimpleBarChart > should have a demo source code",
-    "Example Components > BarChart > example SimpleBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example StackedBarChart > should have a non-empty name",
-    "Example Components > BarChart > example StackedBarChart > should have a demo source code",
-    "Example Components > BarChart > example StackedBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example MixBarChart > should have a non-empty name",
-    "Example Components > BarChart > example MixBarChart > should have a demo source code",
-    "Example Components > BarChart > example MixBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example CustomShapeBarChart > should have a non-empty name",
-    "Example Components > BarChart > example CustomShapeBarChart > should have a demo source code",
-    "Example Components > BarChart > example CustomShapeBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have a non-empty name",
-    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have a demo source code",
-    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BrushBarChart > should have a non-empty name",
-    "Example Components > BarChart > example BrushBarChart > should have a demo source code",
-    "Example Components > BarChart > example BrushBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have a non-empty name",
-    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have a demo source code",
-    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BarChartWithMinHeight > should have a non-empty name",
-    "Example Components > BarChart > example BarChartWithMinHeight > should have a demo source code",
-    "Example Components > BarChart > example BarChartWithMinHeight > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BarChartStackedBySign > should have a non-empty name",
-    "Example Components > BarChart > example BarChartStackedBySign > should have a demo source code",
-    "Example Components > BarChart > example BarChartStackedBySign > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BiaxialBarChart > should have a non-empty name",
-    "Example Components > BarChart > example BiaxialBarChart > should have a demo source code",
-    "Example Components > BarChart > example BiaxialBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BarChartHasBackground > should have a non-empty name",
-    "Example Components > BarChart > example BarChartHasBackground > should have a demo source code",
-    "Example Components > BarChart > example BarChartHasBackground > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example BarChartWithMultiXAxis > should have a non-empty name",
-    "Example Components > BarChart > example BarChartWithMultiXAxis > should have a demo source code",
-    "Example Components > BarChart > example BarChartWithMultiXAxis > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example RangedStackedBarChart > should have a non-empty name",
-    "Example Components > BarChart > example RangedStackedBarChart > should have a demo source code",
-    "Example Components > BarChart > example RangedStackedBarChart > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example PopulationPyramid > should have a non-empty name",
-    "Example Components > BarChart > example PopulationPyramid > should have a demo source code",
-    "Example Components > BarChart > example PopulationPyramid > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example TimelineExample > should have a non-empty name",
-    "Example Components > BarChart > example TimelineExample > should have a demo source code",
-    "Example Components > BarChart > example TimelineExample > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example Candlestick > should have a non-empty name",
-    "Example Components > BarChart > example Candlestick > should have a demo source code",
-    "Example Components > BarChart > example Candlestick > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example AnimatedBarWidthExample > should have a non-empty name",
-    "Example Components > BarChart > example AnimatedBarWidthExample > should have a demo source code",
-    "Example Components > BarChart > example AnimatedBarWidthExample > should have an example that renders something and does not throw",
-    "Example Components > BarChart > example Waterfall > should have a non-empty name",
-    "Example Components > BarChart > example Waterfall > should have a demo source code",
-    "Example Components > BarChart > example Waterfall > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > should have at least one example",
-    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have a non-empty name",
-    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have a demo source code",
-    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example SameDataComposedChart > should have a non-empty name",
-    "Example Components > ComposedChart > example SameDataComposedChart > should have a demo source code",
-    "Example Components > ComposedChart > example SameDataComposedChart > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example VerticalComposedChart > should have a non-empty name",
-    "Example Components > ComposedChart > example VerticalComposedChart > should have a demo source code",
-    "Example Components > ComposedChart > example VerticalComposedChart > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have a non-empty name",
-    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have a demo source code",
-    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have a non-empty name",
-    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have a demo source code",
-    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example BandedChart > should have a non-empty name",
-    "Example Components > ComposedChart > example BandedChart > should have a demo source code",
-    "Example Components > ComposedChart > example BandedChart > should have an example that renders something and does not throw",
-    "Example Components > ComposedChart > example TargetPriceChart > should have a non-empty name",
-    "Example Components > ComposedChart > example TargetPriceChart > should have a demo source code",
-    "Example Components > ComposedChart > example TargetPriceChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > should have at least one example",
-    "Example Components > ScatterChart > example SimpleScatterChart > should have a non-empty name",
-    "Example Components > ScatterChart > example SimpleScatterChart > should have a demo source code",
-    "Example Components > ScatterChart > example SimpleScatterChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example ThreeDimScatterChart > should have a non-empty name",
-    "Example Components > ScatterChart > example ThreeDimScatterChart > should have a demo source code",
-    "Example Components > ScatterChart > example ThreeDimScatterChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example JointLineScatterChart > should have a non-empty name",
-    "Example Components > ScatterChart > example JointLineScatterChart > should have a demo source code",
-    "Example Components > ScatterChart > example JointLineScatterChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example BubbleChart > should have a non-empty name",
-    "Example Components > ScatterChart > example BubbleChart > should have a demo source code",
-    "Example Components > ScatterChart > example BubbleChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example ScatterChartWithLabels > should have a non-empty name",
-    "Example Components > ScatterChart > example ScatterChartWithLabels > should have a demo source code",
-    "Example Components > ScatterChart > example ScatterChartWithLabels > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have a non-empty name",
-    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have a demo source code",
-    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example ScatterChartWithCells > should have a non-empty name",
-    "Example Components > ScatterChart > example ScatterChartWithCells > should have a demo source code",
-    "Example Components > ScatterChart > example ScatterChartWithCells > should have an example that renders something and does not throw",
-    "Example Components > ScatterChart > example ScatterChartPerformance > should have a non-empty name",
-    "Example Components > ScatterChart > example ScatterChartPerformance > should have a demo source code",
-    "Example Components > ScatterChart > example ScatterChartPerformance > should have an example that renders something and does not throw",
-    "Example Components > PieChart > should have at least one example",
-    "Example Components > PieChart > example TwoLevelPieChart > should have a non-empty name",
-    "Example Components > PieChart > example TwoLevelPieChart > should have a demo source code",
-    "Example Components > PieChart > example TwoLevelPieChart > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example StraightAnglePieChart > should have a non-empty name",
-    "Example Components > PieChart > example StraightAnglePieChart > should have a demo source code",
-    "Example Components > PieChart > example StraightAnglePieChart > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example CustomActiveShapePieChart > should have a non-empty name",
-    "Example Components > PieChart > example CustomActiveShapePieChart > should have a demo source code",
-    "Example Components > PieChart > example CustomActiveShapePieChart > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have a non-empty name",
-    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have a demo source code",
-    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieChartWithPaddingAngle > should have a non-empty name",
-    "Example Components > PieChart > example PieChartWithPaddingAngle > should have a demo source code",
-    "Example Components > PieChart > example PieChartWithPaddingAngle > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieChartWithNeedle > should have a non-empty name",
-    "Example Components > PieChart > example PieChartWithNeedle > should have a demo source code",
-    "Example Components > PieChart > example PieChartWithNeedle > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieChartInFlexbox > should have a non-empty name",
-    "Example Components > PieChart > example PieChartInFlexbox > should have a demo source code",
-    "Example Components > PieChart > example PieChartInFlexbox > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieChartInGrid > should have a non-empty name",
-    "Example Components > PieChart > example PieChartInGrid > should have a demo source code",
-    "Example Components > PieChart > example PieChartInGrid > should have an example that renders something and does not throw",
-    "Example Components > PieChart > example PieWithGradient > should have a non-empty name",
-    "Example Components > PieChart > example PieWithGradient > should have a demo source code",
-    "Example Components > PieChart > example PieWithGradient > should have an example that renders something and does not throw",
-    "Example Components > RadarChart > should have at least one example",
-    "Example Components > RadarChart > example SimpleRadarChart > should have a non-empty name",
-    "Example Components > RadarChart > example SimpleRadarChart > should have a demo source code",
-    "Example Components > RadarChart > example SimpleRadarChart > should have an example that renders something and does not throw",
-    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have a non-empty name",
-    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have a demo source code",
-    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have an example that renders something and does not throw",
-    "Example Components > RadialBarChart > should have at least one example",
-    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have a non-empty name",
-    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have a demo source code",
-    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have an example that renders something and does not throw",
-    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have a non-empty name",
-    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have a demo source code",
-    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have an example that renders something and does not throw",
-    "Example Components > TreeMap > should have at least one example",
-    "Example Components > TreeMap > example SimpleTreemap > should have a non-empty name",
-    "Example Components > TreeMap > example SimpleTreemap > should have a demo source code",
-    "Example Components > TreeMap > example SimpleTreemap > should have an example that renders something and does not throw",
-    "Example Components > TreeMap > example CustomContentTreemap > should have a non-empty name",
-    "Example Components > TreeMap > example CustomContentTreemap > should have a demo source code",
-    "Example Components > TreeMap > example CustomContentTreemap > should have an example that renders something and does not throw",
-    "Example Components > TreeMap > example NestedTreemap > should have a non-empty name",
-    "Example Components > TreeMap > example NestedTreemap > should have a demo source code",
-    "Example Components > TreeMap > example NestedTreemap > should have an example that renders something and does not throw",
-    "Example Components > Tooltip > should have at least one example",
-    "Example Components > Tooltip > example CustomContentOfTooltip > should have a non-empty name",
-    "Example Components > Tooltip > example CustomContentOfTooltip > should have a demo source code",
-    "Example Components > Tooltip > example CustomContentOfTooltip > should have an example that renders something and does not throw",
-    "Example Components > Legend > should have at least one example",
-    "Example Components > Legend > example LegendEffectOpacity > should have a non-empty name",
-    "Example Components > Legend > example LegendEffectOpacity > should have a demo source code",
-    "Example Components > Legend > example LegendEffectOpacity > should have an example that renders something and does not throw",
-    "Example Components > ResponsiveContainer > should have at least one example",
-    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have a non-empty name",
-    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have a demo source code",
-    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have an example that renders something and does not throw",
-    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have a non-empty name",
-    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have a demo source code",
-    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have an example that renders something and does not throw",
-    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have a non-empty name",
-    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have a demo source code",
-    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have an example that renders something and does not throw",
-    "Example Components > XAxis > should have at least one example",
-    "Example Components > XAxis > example MultiXAxisExample > should have a non-empty name",
-    "Example Components > XAxis > example MultiXAxisExample > should have a demo source code",
-    "Example Components > XAxis > example MultiXAxisExample > should have an example that renders something and does not throw",
-    "Example Components > should all have unique names",
-    "Example Components > should all have unique keys"
-  ]
+  "cases": {
+    "Example Components > LineChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SimpleLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SimpleLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SimpleLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example TinyLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example TinyLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example TinyLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DashedLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DashedLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DashedLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example BiaxialLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example BiaxialLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example BiaxialLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example VerticalLineChartWithSpecifiedDomain > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartConnectNulls > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartConnectNulls > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartConnectNulls > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithXAxisPadding > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithXAxisPadding > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithXAxisPadding > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithReferenceLines > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithReferenceLines > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartWithReferenceLines > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedDotLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedDotLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedDotLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedLabelLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedLabelLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CustomizedLabelLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SynchronizedLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SynchronizedLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example SynchronizedLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example HighlightAndZoomLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example HighlightAndZoomLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example HighlightAndZoomLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartHasMultiSeries > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartHasMultiSeries > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartHasMultiSeries > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartAxisInterval > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartAxisInterval > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartAxisInterval > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example LineChartNegativeValuesWithReferenceLines > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CompareTwoLines > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CompareTwoLines > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example CompareTwoLines > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DynamicZIndexLineChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DynamicZIndexLineChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > LineChart > example DynamicZIndexLineChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SimpleAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SimpleAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SimpleAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example StackedAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example StackedAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example StackedAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartConnectNulls > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartConnectNulls > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartConnectNulls > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example CardinalAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example CardinalAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example CardinalAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example PercentAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example PercentAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example PercentAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SynchronizedAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SynchronizedAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example SynchronizedAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example TinyAreaChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example TinyAreaChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example TinyAreaChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartFillByValue > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartFillByValue > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartFillByValue > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > AreaChart > example AreaChartWithCustomEvents > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TinyBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TinyBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TinyBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example SimpleBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example SimpleBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example SimpleBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example StackedBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example StackedBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example StackedBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example MixBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example MixBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example MixBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example CustomShapeBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example CustomShapeBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example CustomShapeBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PositiveAndNegativeBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BrushBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BrushBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BrushBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithCustomizedEvent > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMinHeight > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMinHeight > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMinHeight > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartStackedBySign > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartStackedBySign > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartStackedBySign > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BiaxialBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BiaxialBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BiaxialBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartHasBackground > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartHasBackground > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartHasBackground > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMultiXAxis > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMultiXAxis > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example BarChartWithMultiXAxis > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example RangedStackedBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example RangedStackedBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example RangedStackedBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PopulationPyramid > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PopulationPyramid > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example PopulationPyramid > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TimelineExample > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TimelineExample > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example TimelineExample > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Candlestick > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Candlestick > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Candlestick > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example AnimatedBarWidthExample > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example AnimatedBarWidthExample > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example AnimatedBarWidthExample > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Waterfall > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Waterfall > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > BarChart > example Waterfall > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example LineBarAreaComposedChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example SameDataComposedChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example SameDataComposedChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example SameDataComposedChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example VerticalComposedChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example VerticalComposedChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example VerticalComposedChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ComposedChartWithAxisLabels > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example ScatterAndLineOfBestFit > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example BandedChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example BandedChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example BandedChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example TargetPriceChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example TargetPriceChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ComposedChart > example TargetPriceChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example SimpleScatterChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example SimpleScatterChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example SimpleScatterChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ThreeDimScatterChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ThreeDimScatterChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ThreeDimScatterChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example JointLineScatterChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example JointLineScatterChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example JointLineScatterChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example BubbleChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example BubbleChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example BubbleChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithLabels > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithLabels > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithLabels > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example MultipleYAxesScatterChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithCells > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithCells > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartWithCells > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartPerformance > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartPerformance > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ScatterChart > example ScatterChartPerformance > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example TwoLevelPieChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example TwoLevelPieChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example TwoLevelPieChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example StraightAnglePieChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example StraightAnglePieChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example StraightAnglePieChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example CustomActiveShapePieChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example CustomActiveShapePieChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example CustomActiveShapePieChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithCustomizedLabel > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithPaddingAngle > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithPaddingAngle > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithPaddingAngle > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithNeedle > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithNeedle > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartWithNeedle > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInFlexbox > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInFlexbox > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInFlexbox > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInGrid > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInGrid > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieChartInGrid > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieWithGradient > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieWithGradient > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > PieChart > example PieWithGradient > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SimpleRadarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SimpleRadarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SimpleRadarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadarChart > example SpecifiedDomainRadarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example SimpleRadialBarChart > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > RadialBarChart > example RadialBarChartClickToFocusLegendExample > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example SimpleTreemap > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example SimpleTreemap > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example SimpleTreemap > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example CustomContentTreemap > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example CustomContentTreemap > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example CustomContentTreemap > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example NestedTreemap > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example NestedTreemap > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > TreeMap > example NestedTreemap > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Tooltip > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Tooltip > example CustomContentOfTooltip > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Tooltip > example CustomContentOfTooltip > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Tooltip > example CustomContentOfTooltip > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Legend > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Legend > example LegendEffectOpacity > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Legend > example LegendEffectOpacity > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > Legend > example LegendEffectOpacity > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example AreaResponsiveContainer > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example ComposedResponsiveContainer > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > ResponsiveContainer > example PieResponsiveContainer > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > XAxis > should have at least one example": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > XAxis > example MultiXAxisExample > should have a non-empty name": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > XAxis > example MultiXAxisExample > should have a demo source code": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > XAxis > example MultiXAxisExample > should have an example that renders something and does not throw": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > should all have unique names": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "Example Components > should all have unique keys": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

@@ -1,20 +1,41 @@
 {
   "source": "test/util/useUniqueId.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useIdFallback > should generate a random ID without prefix",
-    "useIdFallback > continues to return the same ID on rerender",
-    "useIdFallback > should return the same ID even when props change",
-    "useUniqueId (React 18+) > without prefix > should generate a random ID without prefix",
-    "useUniqueId (React 18+) > without prefix > continues to return the same ID on rerender",
-    "useUniqueId (React 18+) > without prefix > should return the same ID even when props change",
-    "useUniqueId (React 18+) > with prefix > should generate a random ID with prefix",
-    "useUniqueId (React 18+) > with prefix > should return the same ID on rerender with prefix",
-    "useUniqueId (React 18+) > with prefix > should return the same ID even when props change",
-    "useUniqueId (React 18+) > with customId > should return custom ID if provided, and ignore the prefix",
-    "useUniqueId (React 18+) > with customId > should return the same custom ID on rerender",
-    "useUniqueId (React 18+) > with customId > should return the same custom ID even when props change"
-  ]
+  "cases": {
+    "useIdFallback > should generate a random ID without prefix": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useIdFallback > continues to return the same ID on rerender": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useIdFallback > should return the same ID even when props change": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > without prefix > should generate a random ID without prefix": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > without prefix > continues to return the same ID on rerender": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > without prefix > should return the same ID even when props change": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with prefix > should generate a random ID with prefix": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with prefix > should return the same ID on rerender with prefix": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with prefix > should return the same ID even when props change": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with customId > should return custom ID if provided, and ignore the prefix": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with customId > should return the same custom ID on rerender": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useUniqueId (React 18+) > with customId > should return the same custom ID even when props change": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

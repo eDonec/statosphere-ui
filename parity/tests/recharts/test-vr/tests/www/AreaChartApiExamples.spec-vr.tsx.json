@@ -1,20 +1,27 @@
 {
   "source": "test-vr/tests/www/AreaChartApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AreaChartNavExample",
-    "AreaChartFillByValue",
-    "TinyAreaChart",
-    "SynchronizedAreaChart",
-    "PercentAreaChart",
-    "CardinalAreaChart",
-    "AreaChartConnectNulls",
-    "StackedAreaChart",
-    "SimpleAreaChart",
-    "AreaChartExample",
-    "AreaChartRangeExample",
-    "CrosshairExample"
-  ]
+  "cases": {
+    "AreaChartNavExample": "open",
+    "AreaChartFillByValue": "open",
+    "TinyAreaChart": "open",
+    "SynchronizedAreaChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "PercentAreaChart": "open",
+    "CardinalAreaChart": "open",
+    "AreaChartConnectNulls": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "StackedAreaChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "SimpleAreaChart": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AreaChartExample": "open",
+    "AreaChartRangeExample": "open",
+    "CrosshairExample": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

@@ -1,28 +1,25 @@
 {
   "source": "test/component/responsiveContainerUtils.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "calculateChartDimensions > should handle percentage width and height",
-    "calculateChartDimensions > should handle fixed width and height",
-    "calculateChartDimensions > should handle zero height correctly",
-    "calculateChartDimensions > should handle zero width correctly",
-    "calculateChartDimensions > should preserve aspect ratio when oversized",
-    "calculateChartDimensions > should preserve aspect ratio when undersized",
-    "calculateChartDimensions > should respect maxHeight when aspect ratio is used",
-    "calculateChartDimensions > should return container dimensions if width/height are 100%",
-    "calculateChartDimensions > should ignore negative aspect ratio",
-    "getInnerDivStyle > should return shrinkable object if both width and height are percentages",
-    "getInnerDivStyle > should return shrinkable object if width is percentage and height is fixed",
-    "getInnerDivStyle > should return shrinkable object if width is fixed and height is percentage",
-    "getInnerDivStyle > should return empty object if both width and height are fixed",
-    "getDefaultWidthAndHeight > should return 100% for both width and height if neither is provided",
-    "getDefaultWidthAndHeight > should return provided width and default height if only width is provided",
-    "getDefaultWidthAndHeight > should return 100% width and provided height if only height is provided but aspect is not",
-    "getDefaultWidthAndHeight > should return provided width and height if both are provided",
-    "getDefaultWidthAndHeight > should return default width and height if aspect is provided without width and height",
-    "getDefaultWidthAndHeight > should return provided width and no height if aspect is provided with width",
-    "getDefaultWidthAndHeight > should return undefined width and provided height if aspect is provided with height"
-  ]
+  "cases": {
+    "calculateChartDimensions > should handle percentage width and height": "open",
+    "calculateChartDimensions > should handle fixed width and height": "open",
+    "calculateChartDimensions > should handle zero height correctly": "open",
+    "calculateChartDimensions > should handle zero width correctly": "open",
+    "calculateChartDimensions > should preserve aspect ratio when oversized": "open",
+    "calculateChartDimensions > should preserve aspect ratio when undersized": "open",
+    "calculateChartDimensions > should respect maxHeight when aspect ratio is used": "open",
+    "calculateChartDimensions > should return container dimensions if width/height are 100%": "open",
+    "calculateChartDimensions > should ignore negative aspect ratio": "open",
+    "getInnerDivStyle > should return shrinkable object if both width and height are percentages": "open",
+    "getInnerDivStyle > should return shrinkable object if width is percentage and height is fixed": "open",
+    "getInnerDivStyle > should return shrinkable object if width is fixed and height is percentage": "open",
+    "getInnerDivStyle > should return empty object if both width and height are fixed": "open",
+    "getDefaultWidthAndHeight > should return 100% for both width and height if neither is provided": "open",
+    "getDefaultWidthAndHeight > should return provided width and default height if only width is provided": "open",
+    "getDefaultWidthAndHeight > should return 100% width and provided height if only height is provided but aspect is not": "open",
+    "getDefaultWidthAndHeight > should return provided width and height if both are provided": "open",
+    "getDefaultWidthAndHeight > should return default width and height if aspect is provided without width and height": "open",
+    "getDefaultWidthAndHeight > should return provided width and no height if aspect is provided with width": "open",
+    "getDefaultWidthAndHeight > should return undefined width and provided height if aspect is provided with height": "open"
+  }
 }

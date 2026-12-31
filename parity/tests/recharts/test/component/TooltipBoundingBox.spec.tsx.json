@@ -1,15 +1,12 @@
 {
   "source": "test/component/TooltipBoundingBox.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "TooltipBoundingBox > should render children when active prop is true",
-    "TooltipBoundingBox > should hide children when active prop is false",
-    "TooltipBoundingBox > should hide children when there is no payload",
-    "TooltipBoundingBox > should hide children when dismissed using Escape key",
-    "TooltipBoundingBox > offset prop > should accept number offset",
-    "TooltipBoundingBox > offset prop > should accept Coordinate offset with different x and y values",
-    "TooltipBoundingBox > offset prop > should accept Coordinate offset with negative values"
-  ]
+  "cases": {
+    "TooltipBoundingBox > should render children when active prop is true": "open",
+    "TooltipBoundingBox > should hide children when active prop is false": "open",
+    "TooltipBoundingBox > should hide children when there is no payload": "open",
+    "TooltipBoundingBox > should hide children when dismissed using Escape key": "open",
+    "TooltipBoundingBox > offset prop > should accept number offset": "open",
+    "TooltipBoundingBox > offset prop > should accept Coordinate offset with different x and y values": "open",
+    "TooltipBoundingBox > offset prop > should accept Coordinate offset with negative values": "open"
+  }
 }

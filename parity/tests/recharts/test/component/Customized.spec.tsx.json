@@ -1,10 +1,11 @@
 {
   "source": "test/component/Customized.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Customized /> > Render customized component by React.element",
-    "<Customized /> > Render customized component by Function"
-  ]
+  "cases": {
+    "<Customized /> > Render customized component by React.element": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Customized /> > Render customized component by Function": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

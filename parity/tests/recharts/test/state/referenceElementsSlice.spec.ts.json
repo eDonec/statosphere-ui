@@ -1,11 +1,14 @@
 {
   "source": "test/state/referenceElementsSlice.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "referenceElementsSlice > should add and remove reference dot",
-    "referenceElementsSlice > should add and remove reference area",
-    "referenceElementsSlice > should add and remove reference line"
-  ]
+  "cases": {
+    "referenceElementsSlice > should add and remove reference dot": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "referenceElementsSlice > should add and remove reference area": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "referenceElementsSlice > should add and remove reference line": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    }
+  }
 }

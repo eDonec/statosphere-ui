@@ -1,19 +1,38 @@
 {
   "source": "scripts/treeshaking.test.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "tree-shaking groups > ${componentName}",
-    "tree-shaking: bundle sizes > cartesian components bundle size",
-    "tree-shaking: bundle sizes > polar components bundle size",
-    "tree-shaking: bundle sizes > Treemap bundle size",
-    "tree-shaking: bundle sizes > SunburstChart bundle size",
-    "tree-shaking: bundle sizes > Sankey bundle size",
-    "tree-shaking: bundle sizes > chart components bundle size",
-    "tree-shaking: bundle sizes > returns bundle size report with es6 baseline, tree-shaken, minified and gzip stages",
-    "bundle size formatting > formats bytes into human readable units",
-    "bundle size formatting > calculates reduction percentage",
-    "matchComponentNamesInBundle > should return matched component names in the bundle"
-  ]
+  "cases": {
+    "tree-shaking groups > ${componentName}": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > cartesian components bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > polar components bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > Treemap bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > SunburstChart bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > Sankey bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > chart components bundle size": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "tree-shaking: bundle sizes > returns bundle size report with es6 baseline, tree-shaken, minified and gzip stages": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "bundle size formatting > formats bytes into human readable units": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "bundle size formatting > calculates reduction percentage": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "matchComponentNamesInBundle > should return matched component names in the bundle": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

@@ -1,10 +1,11 @@
 {
   "source": "test/cartesian/XAxis/XAxis.multiaxis.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis multiaxis > should render multiple axes",
-    "XAxis multiaxis > should render multiple axes with some ticks mirrored"
-  ]
+  "cases": {
+    "XAxis multiaxis > should render multiple axes": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis multiaxis > should render multiple axes with some ticks mirrored": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

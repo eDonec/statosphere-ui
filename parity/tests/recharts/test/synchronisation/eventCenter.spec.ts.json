@@ -1,9 +1,8 @@
 {
   "source": "test/synchronisation/eventCenter.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "eventCenter > should send and receive events"
-  ]
+  "cases": {
+    "eventCenter > should send and receive events": {
+      "excluded": "Synchronised charts (syncId), never used."
+    }
+  }
 }

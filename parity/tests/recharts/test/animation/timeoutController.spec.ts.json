@@ -1,15 +1,26 @@
 {
   "source": "test/animation/timeoutController.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "RequestAnimationFrameTimeoutController > should call requestAnimationFrame with a callback",
-    "RequestAnimationFrameTimeoutController > should cancel timeout",
-    "RequestAnimationFrameTimeoutController > should allow multiple timeouts to be set",
-    "RequestAnimationFrameTimeoutController > should allow setting a timeout with a delay",
-    "RequestAnimationFrameTimeoutController > should allow settings two callbacks with different delays",
-    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes",
-    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes, but after a bit of delay"
-  ]
+  "cases": {
+    "RequestAnimationFrameTimeoutController > should call requestAnimationFrame with a callback": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should cancel timeout": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should allow multiple timeouts to be set": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should allow setting a timeout with a delay": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should allow settings two callbacks with different delays": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes, but after a bit of delay": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

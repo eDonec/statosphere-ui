@@ -1,22 +1,41 @@
 {
   "source": "test-vr/tests/YAxis.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "YAxis with default width",
-    "YAxis with width={80}",
-    "YAxis with width=\"auto\"",
-    "YAxis with width=\"auto\" and long tick values",
-    "YAxis with width=\"auto\" and tick=true",
-    "YAxis with width=\"auto\" and smaller tick fontsize",
-    "YAxis with width=\"auto\" and bigger tick fontsize",
-    "YAxis with width=\"auto\" and tick textAnchor = start",
-    "YAxis with width=\"auto\" and angled ticks",
-    "YAxis with width=\"auto\" and two-line ticks",
-    "YAxis with default width and two-line ticks",
-    "YAxis with width=\"auto\" and long ticks",
-    "YAxis with width=\"auto\" and long ticks and tick object",
-    "YAxis with width=\"auto\" and long ticks and tick object and smaller font size and maxLines=1"
-  ]
+  "cases": {
+    "YAxis with default width": "open",
+    "YAxis with width={80}": "open",
+    "YAxis with width=\"auto\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and long tick values": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and tick=true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and smaller tick fontsize": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and bigger tick fontsize": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and tick textAnchor = start": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and angled ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and two-line ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with default width and two-line ticks": "open",
+    "YAxis with width=\"auto\" and long ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and long ticks and tick object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis with width=\"auto\" and long ticks and tick object and smaller font size and maxLines=1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

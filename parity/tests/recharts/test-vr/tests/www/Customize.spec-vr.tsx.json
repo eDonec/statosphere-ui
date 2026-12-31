@@ -1,13 +1,10 @@
 {
   "source": "test-vr/tests/www/Customize.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "CustomizeLabels",
-    "CustomizeBarShape",
-    "CustomizeTooltipContent",
-    "CustomizeSizeAndStroke",
-    "CustomizeLegendAndTooltipStyle"
-  ]
+  "cases": {
+    "CustomizeLabels": "open",
+    "CustomizeBarShape": "open",
+    "CustomizeTooltipContent": "open",
+    "CustomizeSizeAndStroke": "open",
+    "CustomizeLegendAndTooltipStyle": "open"
+  }
 }

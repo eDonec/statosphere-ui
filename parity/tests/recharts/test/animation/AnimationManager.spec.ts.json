@@ -1,19 +1,38 @@
 {
   "source": "test/animation/AnimationManager.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "createAnimateManager > should not start animation before calling start()",
-    "createAnimateManager > should do nothing with empty input",
-    "createAnimateManager > when given objects > should call handleChange once, without timeouts, with one style on the input",
-    "createAnimateManager > when given objects > should wait for timeout before calling handleChange with multiple styles",
-    "createAnimateManager > when given objects > should interrupt animation after calling stop()",
-    "createAnimateManager > when given objects > should wait for timeout if it is on the first item",
-    "createAnimateManager > when given objects > should unsubscribe but keep the loop running",
-    "createAnimateManager > when given objects > should allow to stop and then start again, and it should forget all state from before the stop",
-    "createAnimateManager > when given functions > should call the function immediately, with no arguments",
-    "createAnimateManager > when given functions > should call functions in the queue",
-    "createAnimateManager > when given functions > should allow to stop and then start again, and it should forget all state from before the stop"
-  ]
+  "cases": {
+    "createAnimateManager > should not start animation before calling start()": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > should do nothing with empty input": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should call handleChange once, without timeouts, with one style on the input": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should wait for timeout before calling handleChange with multiple styles": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should interrupt animation after calling stop()": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should wait for timeout if it is on the first item": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should unsubscribe but keep the loop running": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given objects > should allow to stop and then start again, and it should forget all state from before the stop": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given functions > should call the function immediately, with no arguments": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given functions > should call functions in the queue": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "createAnimateManager > when given functions > should allow to stop and then start again, and it should forget all state from before the stop": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

@@ -1,13 +1,20 @@
 {
   "source": "test/helper/trim.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "trim > should return null when passed null",
-    "trim > should return string as-is if it has no whitespace or only one space",
-    "trim > should trim starting and ending spaces",
-    "trim > should trim double spaces inside the string",
-    "trim > should trim newlines and indentation"
-  ]
+  "cases": {
+    "trim > should return null when passed null": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "trim > should return string as-is if it has no whitespace or only one space": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "trim > should trim starting and ending spaces": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "trim > should trim double spaces inside the string": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "trim > should trim newlines and indentation": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    }
+  }
 }

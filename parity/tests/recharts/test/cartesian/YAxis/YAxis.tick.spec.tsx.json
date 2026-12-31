@@ -1,20 +1,29 @@
 {
   "source": "test/cartesian/YAxis/YAxis.tick.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "YAxis tick > Render duplicated ticks of YAxis",
-    "YAxis tick > Render axis with tick for a single data point",
-    "YAxis tick > Render no ticks if type is category and data is empty",
-    "YAxis tick > custom tick components > should pass object padding to custom tick component",
-    "YAxis tick > custom tick components > should pass string padding to custom tick component",
-    "YAxis tick > custom tick components > should pass padding to function-based custom tick",
-    "YAxis tick > custom tick components > should pass default padding when no padding is specified",
-    "YAxis tick > custom tick components > should pass all TextProps and index and payload to custom tick component",
-    "YAxis tick > Render ticks of YAxis when specify ticks",
-    "YAxis tick > Should render the axis line without any ticks",
-    "YAxis tick > Should pass data, index, and event to the onClick event handler",
-    "YAxis tick > should render ticks formatted by tickFormatter"
-  ]
+  "cases": {
+    "YAxis tick > Render duplicated ticks of YAxis": "open",
+    "YAxis tick > Render axis with tick for a single data point": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis tick > Render no ticks if type is category and data is empty": "open",
+    "YAxis tick > custom tick components > should pass object padding to custom tick component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis tick > custom tick components > should pass string padding to custom tick component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis tick > custom tick components > should pass padding to function-based custom tick": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis tick > custom tick components > should pass default padding when no padding is specified": "open",
+    "YAxis tick > custom tick components > should pass all TextProps and index and payload to custom tick component": "open",
+    "YAxis tick > Render ticks of YAxis when specify ticks": "open",
+    "YAxis tick > Should render the axis line without any ticks": "open",
+    "YAxis tick > Should pass data, index, and event to the onClick event handler": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "YAxis tick > should render ticks formatted by tickFormatter": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

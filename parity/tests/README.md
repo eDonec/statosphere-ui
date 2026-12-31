@@ -30,7 +30,7 @@ npm run parity:tests -- check dialog --claims
 
 `ported` and `covered` also take a list of tests, and a `difference` that says why another behaviour is no loss for a user.
 
-A file whose `cases` is a list has one `standing` for all of them, from `src/sources.ts`: charts are excluded, and what shadcn does not use of a library is excluded there with the reason. `types` stands for a file that only asserts types.
+A file whose `cases` is a list has one `standing` for all of them, from `src/sources.ts`: what shadcn does not use of a library is excluded there with the reason. The cases of Recharts were sorted by a script, by the elements and props that a test uses, so look at the test again before you rely on a reason. `types` stands for a file that only asserts types.
 
 ## Names
 

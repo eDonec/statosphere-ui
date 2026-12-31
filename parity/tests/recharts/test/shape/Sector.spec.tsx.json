@@ -1,11 +1,8 @@
 {
   "source": "test/shape/Sector.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Sector /> > Render 1 sector in simple Sector",
-    "<Sector /> > Render 1 sector when cornerRadius > 0",
-    "<Sector /> > Don't render any sector when props is invalid"
-  ]
+  "cases": {
+    "<Sector /> > Render 1 sector in simple Sector": "open",
+    "<Sector /> > Render 1 sector when cornerRadius > 0": "open",
+    "<Sector /> > Don't render any sector when props is invalid": "open"
+  }
 }

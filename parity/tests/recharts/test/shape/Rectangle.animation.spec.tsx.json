@@ -1,32 +1,77 @@
 {
   "source": "test/shape/Rectangle.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should render the rectangle without initial animation",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should render rectangle path without initial animation",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should not add stroke-dasharray style",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should not animate anything",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should change the rectangle path immediately",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should not add stroke-dasharray style",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should render the rectangle without animation",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should render rectangle path, and do not change the path during the animation",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should not animate stroke-dasharray property",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should animate",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should animate the rectangle path",
-    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should not animate stroke-dasharray property",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should render the rectangle without animation",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should render rectangle path without initial animation",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should not add stroke-dasharray style",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should not animate anything",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should change the rectangle path immediately",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should not add stroke-dasharray style",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should render the rectangle with animation",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should render rectangle path, and do not change the path during the animation",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should animate stroke-dasharray",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate the rectangle path",
-    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate stroke-dasharray"
-  ]
+  "cases": {
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should render the rectangle without initial animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should render rectangle path without initial animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > initial render > should not add stroke-dasharray style": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should not animate anything": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should change the rectangle path immediately": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=false > when width changes > should not add stroke-dasharray style": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should render the rectangle without animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should render rectangle path, and do not change the path during the animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > initial render > should not animate stroke-dasharray property": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should animate": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should animate the rectangle path": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=false, isUpdateAnimationActive=true > when width changes > should not animate stroke-dasharray property": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should render the rectangle without animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should render rectangle path without initial animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > initial render > should not add stroke-dasharray style": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should not animate anything": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should change the rectangle path immediately": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=false > when width changes > should not add stroke-dasharray style": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should render the rectangle with animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should render rectangle path, and do not change the path during the animation": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > initial render > should animate stroke-dasharray": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate the rectangle path": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Rectangle animation > isAnimationActive=true, isUpdateAnimationActive=true > when width changes > should animate stroke-dasharray": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

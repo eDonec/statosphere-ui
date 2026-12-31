@@ -1,11 +1,14 @@
 {
   "source": "www/test/navigation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "normalizePathnameToLocale > should return the same pathname if it already includes locale",
-    "normalizePathnameToLocale > should prepend default locale if pathname does not include locale",
-    "ColorModePicker > should render on both mobile and desktop navs"
-  ]
+  "cases": {
+    "normalizePathnameToLocale > should return the same pathname if it already includes locale": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "normalizePathnameToLocale > should prepend default locale if pathname does not include locale": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "ColorModePicker > should render on both mobile and desktop navs": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

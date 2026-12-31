@@ -1,124 +1,169 @@
 {
   "source": "test/polar/PolarAngleAxis/PolarAngleAxis.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis settings",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select polar items",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis domain",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis range",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select real scale type",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select scale",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select ticks",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select nice ticks",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select applied data",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should render axis ticks",
-    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should render angle labels",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis settings",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select polar items",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis domain",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis range",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select real scale type",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select scale",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should select applied data",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should render ticks",
-    "<PolarAngleAxis /> > in RadarChart > with default axis > should render labels",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis settings",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select polar items",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select applied values",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis domain",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis range",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select real scale type",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select scale",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should not render ticks",
-    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should not render labels",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select axis settings",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select polar items",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis domain",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis range",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select real scale type",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select scale",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select ticks",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select nice ticks",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should select applied data",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should render axis ticks",
-    "<PolarAngleAxis /> > in RadarChart > with type=number > should render angle labels",
-    "<PolarAngleAxis /> > in RadarChart > renders regularly spaced ticks, even if the data is different",
-    "<PolarAngleAxis /> > in RadarChart > renders 4 ticks",
-    "<PolarAngleAxis /> > in RadarChart > Renders ticks when tick is set to be a react element",
-    "<PolarAngleAxis /> > in RadarChart > Renders ticks when tick is set to be a function",
-    "<PolarAngleAxis /> > in RadarChart > passes custom data to the tick function",
-    "<PolarAngleAxis /> > in RadarChart > renders labels and ticks on the inside with orientation=inner",
-    "<PolarAngleAxis /> > in RadarChart > does not render any line when axisLine=false",
-    "<PolarAngleAxis /> > in RadarChart > renders polygon axisLine when axisLineType=undefined",
-    "<PolarAngleAxis /> > in RadarChart > renders polygon axisLine when axisLineType=polygon",
-    "<PolarAngleAxis /> > in RadarChart > renders circle axisLine",
-    "<PolarAngleAxis /> > in RadarChart > renders labels in reverse if reversed=true",
-    "<PolarAngleAxis /> > in RadarChart > linear scale should produce niceTicks=undefined too because that is what the generator does",
-    "<PolarAngleAxis /> > in RadarChart > uses linear scale when type=number",
-    "<PolarAngleAxis /> > in RadarChart > uses band scale when type=category",
-    "<PolarAngleAxis /> > in RadarChart > uses band scale when type=undefined",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should render labels",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select axis settings",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select applied values",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select range",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select real scale type",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select polarItemsSettings",
-    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should render labels",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select axis settings",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select applied values",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select range",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select real scale type",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select polarItemsSettings",
-    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should not render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should not render axis labels",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select axis settings",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select applied values",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select range",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select real scale type",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select polarItemsSettings",
-    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select axis settings",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select range",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render labels reversed",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis settings",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select polar chart options",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis domain",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis range",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should render ticks in the angled part only",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should render labels",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should not render ticks",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should not render labels",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should select domain",
-    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should select scale",
-    "<PolarAngleAxis /> > in RadialBarChart > uses linear scale when type=number",
-    "<PolarAngleAxis /> > in RadialBarChart > uses band scale when type=category",
-    "<PolarAngleAxis /> > in RadialBarChart > uses linear scale when type=undefined",
-    "<PolarAngleAxis /> > state integration > should report its settings to Redux store, and remove it when component is removed",
-    "<PolarAngleAxis /> > state integration > should select angle axis settings",
-    "<PolarAngleAxis /> > with custom tick formatter and numerical values > should render labels with custom formatter",
-    "<PolarAngleAxis /> > with custom tick formatter and numerical values > should call the custom tick formatter function with the tick value, and index",
-    "<PolarAngleAxis /> > with custom tick formatter and category values > should select ticks",
-    "<PolarAngleAxis /> > with custom tick formatter and category values > should render labels with custom formatter",
-    "<PolarAngleAxis /> > with custom tick formatter and category values > should call the custom tick formatter function with the tick value, and index",
-    "<PolarAngleAxis /> > events > should fire event handlers when provided"
-  ]
+  "cases": {
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis settings": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select polar items": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis domain": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select angle axis range": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select scale": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select ticks": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select nice ticks": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should select applied data": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should render axis ticks": "open",
+    "<PolarAngleAxis /> > in RadarChart > when axis has a dataKey > should render angle labels": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis settings": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select polar items": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis domain": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select angle axis range": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should select applied data": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should render ticks": "open",
+    "<PolarAngleAxis /> > in RadarChart > with default axis > should render labels": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis settings": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select polar items": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select applied values": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis domain": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select angle axis range": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should not render ticks": "open",
+    "<PolarAngleAxis /> > in RadarChart > with implicit axis > should not render labels": "open",
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select axis settings": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select polar items": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select angle axis range": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select real scale type": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select nice ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should select applied data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should render axis ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > with type=number > should render angle labels": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > renders regularly spaced ticks, even if the data is different": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > renders 4 ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > Renders ticks when tick is set to be a react element": "open",
+    "<PolarAngleAxis /> > in RadarChart > Renders ticks when tick is set to be a function": "open",
+    "<PolarAngleAxis /> > in RadarChart > passes custom data to the tick function": "open",
+    "<PolarAngleAxis /> > in RadarChart > renders labels and ticks on the inside with orientation=inner": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > does not render any line when axisLine=false": "open",
+    "<PolarAngleAxis /> > in RadarChart > renders polygon axisLine when axisLineType=undefined": "open",
+    "<PolarAngleAxis /> > in RadarChart > renders polygon axisLine when axisLineType=polygon": "open",
+    "<PolarAngleAxis /> > in RadarChart > renders circle axisLine": "open",
+    "<PolarAngleAxis /> > in RadarChart > renders labels in reverse if reversed=true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > linear scale should produce niceTicks=undefined too because that is what the generator does": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadarChart > uses linear scale when type=number": "open",
+    "<PolarAngleAxis /> > in RadarChart > uses band scale when type=category": "open",
+    "<PolarAngleAxis /> > in RadarChart > uses band scale when type=undefined": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should render ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should render labels": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select axis settings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select applied values": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select range": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select polarItemsSettings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with default axis > should select ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should render ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should render labels": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select axis settings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select applied values": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select range": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select polarItemsSettings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with category axis > should select ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should not render ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should not render axis labels": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select axis settings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select applied values": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select range": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select real scale type": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select polarItemsSettings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with implicit axis > should select ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select axis settings": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select range": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with reversed axis > should render labels reversed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis settings": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select polar chart options": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select axis range": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > with custom angles > should render ticks in the angled part only": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should render ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should render labels": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should select domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with default axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should not render ticks": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should not render labels": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should select domain": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > RadialBarWithColors with implicit axis > should select scale": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > uses linear scale when type=number": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > uses band scale when type=category": "open",
+    "<PolarAngleAxis /> > in RadialBarChart > uses linear scale when type=undefined": "open",
+    "<PolarAngleAxis /> > state integration > should report its settings to Redux store, and remove it when component is removed": "open",
+    "<PolarAngleAxis /> > state integration > should select angle axis settings": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<PolarAngleAxis /> > with custom tick formatter and numerical values > should render labels with custom formatter": "open",
+    "<PolarAngleAxis /> > with custom tick formatter and numerical values > should call the custom tick formatter function with the tick value, and index": "open",
+    "<PolarAngleAxis /> > with custom tick formatter and category values > should select ticks": "open",
+    "<PolarAngleAxis /> > with custom tick formatter and category values > should render labels with custom formatter": "open",
+    "<PolarAngleAxis /> > with custom tick formatter and category values > should call the custom tick formatter function with the tick value, and index": "open",
+    "<PolarAngleAxis /> > events > should fire event handlers when provided": {
+      "excluded": "Event handlers on chart elements, never used."
+    }
+  }
 }

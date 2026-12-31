@@ -1,13 +1,20 @@
 {
   "source": "test/cartesian/Bar.truncateByDomain.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Bar stacked with truncateByDomain > wins > selectBarRectangles",
-    "Bar stacked with truncateByDomain > wins > selectChartDataWithIndexesIfNotInPanorama",
-    "Bar stacked with truncateByDomain > wins > selectDisplayedStackedData",
-    "Bar stacked with truncateByDomain > wins > selectStackGroups",
-    "Bar stacked with truncateByDomain > should render bars"
-  ]
+  "cases": {
+    "Bar stacked with truncateByDomain > wins > selectBarRectangles": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "Bar stacked with truncateByDomain > wins > selectChartDataWithIndexesIfNotInPanorama": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "Bar stacked with truncateByDomain > wins > selectDisplayedStackedData": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "Bar stacked with truncateByDomain > wins > selectStackGroups": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "Bar stacked with truncateByDomain > should render bars": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

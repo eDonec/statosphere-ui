@@ -1,11 +1,10 @@
 {
   "source": "test-vr/tests/www/CustomAxisTicks.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AxisTicksPlayground with linear scale",
-    "AxisTicksPlayground with symlog scale",
-    "CustomAxisTicks"
-  ]
+  "cases": {
+    "AxisTicksPlayground with linear scale": "open",
+    "AxisTicksPlayground with symlog scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "CustomAxisTicks": "open"
+  }
 }

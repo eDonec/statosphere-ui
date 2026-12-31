@@ -1,12 +1,17 @@
 {
   "source": "test/component/DefaultTooltipContent.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "DefaultTooltipContent > renders without crashing, finds div with default class attr",
-    "DefaultTooltipContent > does not render any name or value when tooltip formatter returns null",
-    "DefaultTooltipContent > renders the value returned by the formatter as a recharts tooltip item",
-    "DefaultTooltipContent > renders the name and value returned by the formatter as a recharts tooltip item"
-  ]
+  "cases": {
+    "DefaultTooltipContent > renders without crashing, finds div with default class attr": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "DefaultTooltipContent > does not render any name or value when tooltip formatter returns null": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "DefaultTooltipContent > renders the value returned by the formatter as a recharts tooltip item": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "DefaultTooltipContent > renders the name and value returned by the formatter as a recharts tooltip item": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    }
+  }
 }

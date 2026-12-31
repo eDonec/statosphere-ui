@@ -1,58 +1,135 @@
 {
   "source": "test/cartesian/getCartesianPosition.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTop\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"top\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"bottom\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"left\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"right\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideLeft\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideRight\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottom\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTopLeft\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTopRight\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottomLeft\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottomRight\"",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with number coordinates",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with percentage coordinates",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"center\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTop\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"top\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"bottom\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"left\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"right\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideLeft\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideRight\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottom\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTopLeft\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTopRight\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottomLeft\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottomRight\"",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position as an object with number coordinates",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position as an object with percentage coordinates",
-    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"center\"",
-    "useCartesianPosition > with negative height > should return correct attributes for position \"top\"",
-    "useCartesianPosition > with negative width > should return correct attributes for position \"left\"",
-    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"top\"",
-    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"insideLeft\"",
-    "useCartesianPosition > with parentViewBox and clamp=false > should NOT clamp attributes for position \"top\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTop\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"top\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"bottom\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"left\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"right\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideLeft\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideRight\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottom\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTopLeft\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTopRight\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottomLeft\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottomRight\"",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position as an object with number coordinates",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position as an object with percentage coordinates",
-    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"center\""
-  ]
+  "cases": {
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTop\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"top\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"bottom\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"left\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"right\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideLeft\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideRight\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottom\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTopLeft\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTopRight\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottomLeft\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottomRight\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with number coordinates": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with percentage coordinates": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"center\"": "open",
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTop\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"top\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"bottom\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"left\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"right\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottom\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTopLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTopRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottomLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideBottomRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position as an object with number coordinates": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position as an object with percentage coordinates": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"center\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > with negative height > should return correct attributes for position \"top\"": "open",
+    "useCartesianPosition > with negative width > should return correct attributes for position \"left\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"top\"": "open",
+    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"insideLeft\"": "open",
+    "useCartesianPosition > with parentViewBox and clamp=false > should NOT clamp attributes for position \"top\"": "open",
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTop\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"top\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"bottom\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"left\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"right\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottom\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTopLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTopRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottomLeft\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideBottomRight\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position as an object with number coordinates": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position as an object with percentage coordinates": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"center\"": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

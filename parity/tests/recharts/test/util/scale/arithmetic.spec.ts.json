@@ -1,18 +1,15 @@
 {
   "source": "test/util/scale/arithmetic.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "arithmetic > getDigitCount > should return 1 for value equals 0)",
-    "arithmetic > getDigitCount > should return 0 for value in [0.1, 1)",
-    "arithmetic > getDigitCount > should return -1 for value in [0,01, 0.1)",
-    "arithmetic > getDigitCount > should return -2 for value in [0.001, 0.01)",
-    "arithmetic > getDigitCount > should return 2 for value in [10, 100)",
-    "arithmetic > getDigitCount > should return correct digit count for large numbers",
-    "arithmetic > getDigitCount > should return correct digit count for small numbers",
-    "arithmetic > rangeStep > should generate correct range steps",
-    "arithmetic > rangeStep > should generate correct decimal range steps",
-    "arithmetic > rangeStep > should generate correct decimal range steps with small values"
-  ]
+  "cases": {
+    "arithmetic > getDigitCount > should return 1 for value equals 0)": "open",
+    "arithmetic > getDigitCount > should return 0 for value in [0.1, 1)": "open",
+    "arithmetic > getDigitCount > should return -1 for value in [0,01, 0.1)": "open",
+    "arithmetic > getDigitCount > should return -2 for value in [0.001, 0.01)": "open",
+    "arithmetic > getDigitCount > should return 2 for value in [10, 100)": "open",
+    "arithmetic > getDigitCount > should return correct digit count for large numbers": "open",
+    "arithmetic > getDigitCount > should return correct digit count for small numbers": "open",
+    "arithmetic > rangeStep > should generate correct range steps": "open",
+    "arithmetic > rangeStep > should generate correct decimal range steps": "open",
+    "arithmetic > rangeStep > should generate correct decimal range steps with small values": "open"
+  }
 }

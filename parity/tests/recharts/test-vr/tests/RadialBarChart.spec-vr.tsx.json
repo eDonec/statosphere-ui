@@ -1,22 +1,39 @@
 {
   "source": "test-vr/tests/RadialBarChart.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Stacked RadialBar Chart",
-    "Rings With Implicit Axes",
-    "Rings With Default Axes",
-    "Rings With Data Keys",
-    "Rings With Types",
-    "Rings With Data Keys And Types",
-    "Rings With Custom Domain",
-    "Rings With Radius Axis Vertically",
-    "Reversed Angle Axis",
-    "Reversed Radius Axis",
-    "Reversed Both Axes",
-    "Angled",
-    "Chart Reversed By Angles",
-    "Chart Reversed By Both Angles And Reverse Axis"
-  ]
+  "cases": {
+    "Stacked RadialBar Chart": "open",
+    "Rings With Implicit Axes": "open",
+    "Rings With Default Axes": "open",
+    "Rings With Data Keys": "open",
+    "Rings With Types": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Rings With Data Keys And Types": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Rings With Custom Domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Rings With Radius Axis Vertically": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Reversed Angle Axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Reversed Radius Axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Reversed Both Axes": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Angled": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Chart Reversed By Angles": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Chart Reversed By Both Angles And Reverse Axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

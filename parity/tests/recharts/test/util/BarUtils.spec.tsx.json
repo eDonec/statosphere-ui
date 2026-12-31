@@ -1,13 +1,20 @@
 {
   "source": "test/util/BarUtils.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "BarUtils > minPointSizeCallback > should return a number if number is passed",
-    "BarUtils > minPointSizeCallback > should return a number if a function is passed that returns a number",
-    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes null and returns a number",
-    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes undefined and returns a number",
-    "BarUtils > minPointSizeCallback > should throw an invariant when any other datatype is passed as value"
-  ]
+  "cases": {
+    "BarUtils > minPointSizeCallback > should return a number if number is passed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that returns a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes null and returns a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes undefined and returns a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarUtils > minPointSizeCallback > should throw an invariant when any other datatype is passed as value": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

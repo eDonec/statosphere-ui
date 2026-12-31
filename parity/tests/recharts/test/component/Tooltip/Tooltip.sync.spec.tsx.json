@@ -1,114 +1,323 @@
 {
   "source": "test/component/Tooltip/Tooltip.sync.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip synchronization > as a child of AreaChart > AreaChart shows tooltip when synchronized with AreaChart",
-    "Tooltip synchronization > as a child of AreaChart > AreaChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of AreaChart > AreaChart should select syncMethod",
-    "Tooltip synchronization > as a child of BarChart > BarChart shows tooltip when synchronized with BarChart",
-    "Tooltip synchronization > as a child of BarChart > BarChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of BarChart > BarChart should select syncMethod",
-    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart shows tooltip when synchronized with horizontal LineChart",
-    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart should select syncMethod",
-    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart shows tooltip when synchronized with vertical LineChart",
-    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart should select syncMethod",
-    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area shows tooltip when synchronized with ComposedChart with Area",
-    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area should put the syncId into redux state",
-    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area should select syncMethod",
-    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar shows tooltip when synchronized with ComposedChart with Bar",
-    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar should put the syncId into redux state",
-    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar should select syncMethod",
-    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line shows tooltip when synchronized with ComposedChart with Line",
-    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line should put the syncId into redux state",
-    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line should select syncMethod",
-    "Tooltip synchronization > as a child of PieChart > PieChart shows tooltip when synchronized with PieChart",
-    "Tooltip synchronization > as a child of PieChart > PieChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of PieChart > PieChart should select syncMethod",
-    "Tooltip synchronization > as a child of RadarChart > RadarChart shows tooltip when synchronized with RadarChart",
-    "Tooltip synchronization > as a child of RadarChart > RadarChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of RadarChart > RadarChart should select syncMethod",
-    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart shows tooltip when synchronized with RadialBarChart",
-    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart should put the syncId into redux state",
-    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart should select syncMethod",
-    "Tooltip synchronization > when syncMethod=value on the receiving chart > should synchronize the data based on the tooltip label - not value of the data",
-    "Tooltip synchronization > when syncMethod=value on the receiving chart > should select tooltip payload searcher",
-    "Tooltip synchronization > when syncMethod=value on the receiving chart > should synchronise the y-coordinate",
-    "Tooltip synchronization > selectActiveCoordinate > should return undefined for initial state",
-    "Tooltip synchronization > selectActiveCoordinate > should return coordinate after mouseMoveAction",
-    "Tooltip synchronization > selectActiveCoordinate > should return coordinate after setSyncInteraction",
-    "Tooltip synchronization > selectIsTooltipActive > should return false for initial state",
-    "Tooltip synchronization > selectIsTooltipActive > should return true after mouseMoveAction",
-    "Tooltip synchronization > selectIsTooltipActive > should return true after setSyncInteraction",
-    "Tooltip synchronization > selectActiveIndex > should return null for initial state",
-    "Tooltip synchronization > selectActiveIndex > should return index after mouseMoveAction",
-    "Tooltip synchronization > selectActiveIndex > should return index after setSyncInteraction",
-    "Tooltip synchronization > as a child of RadialBarChart > should synchronise active index for graphical items",
-    "Tooltip synchronization > as a child of RadialBarChart > should synchronise active index for tooltip",
-    "Tooltip synchronization > as a child of RadialBarChart > should synchronise tooltip coordinate",
-    "Tooltip synchronization > as a child of RadialBarChart > should show and hide synchronised tooltip",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should start with both tooltips hidden",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should show both tooltips when hovering over chart A",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should continue showing both tooltips after mouse leaves the chart A - because of the active prop!",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should show both tooltips when hovering over chart B",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should hide both tooltips after mouse leaves the chart B - because it has no active prop",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > after switching charts from B to A, it should follow the mouse and update coordinates on both charts",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > after switching charts from A to B, it should follow the mouse and update coordinates on both charts",
-    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should clear synchronisation state after switching from A to B",
-    "brush synchronization > Should synchronize the data selected by (a single) Brush",
-    "Cursor synchronization > as a child of AreaChart with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of BarChart with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of horizontal LineChart with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of vertical LineChart with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of ComposedChart with Area with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of ComposedChart with Line with syncId > should display cursor inside of the synchronized SVG",
-    "Cursor synchronization > as a child of RadarChart with syncId > should display cursor inside of the synchronized SVG",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should bound coordinates within chart container when x exceeds maxX",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should preserve coordinate properties while bounding x and y",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should not modify coordinates when they are within bounds",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should scale coordinates from small to large chart proportionally",
-    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should scale coordinates from large to small chart proportionally",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should bound coordinates when synchronizing from AreaChart to LineChart",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should bound coordinates when synchronizing from LineChart to AreaChart",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle LineChart to RadialBarChart synchronization with property preservation",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle BarChart to ComposedChart synchronization",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle ComposedChart to AreaChart synchronization",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle RadarChart to LineChart synchronization",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle RadialBarChart to BarChart synchronization with property preservation",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle AreaChart to RadarChart synchronization",
-    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle multi-chart synchronization with mixed chart types",
-    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle undefined coordinate gracefully",
-    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle zero-sized viewBox",
-    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should maintain synchronization behavior for identical chart sizes",
-    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle extreme coordinate values",
-    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should preserve original sourceViewBox when forwarding through multiple charts"
-  ]
+  "cases": {
+    "Tooltip synchronization > as a child of AreaChart > AreaChart shows tooltip when synchronized with AreaChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of AreaChart > AreaChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of AreaChart > AreaChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of BarChart > BarChart shows tooltip when synchronized with BarChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of BarChart > BarChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of BarChart > BarChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart shows tooltip when synchronized with horizontal LineChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of horizontal LineChart > horizontal LineChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart shows tooltip when synchronized with vertical LineChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of vertical LineChart > vertical LineChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area shows tooltip when synchronized with ComposedChart with Area": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Area > ComposedChart with Area should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar shows tooltip when synchronized with ComposedChart with Bar": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Bar > ComposedChart with Bar should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line shows tooltip when synchronized with ComposedChart with Line": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of ComposedChart with Line > ComposedChart with Line should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of PieChart > PieChart shows tooltip when synchronized with PieChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of PieChart > PieChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of PieChart > PieChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadarChart > RadarChart shows tooltip when synchronized with RadarChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadarChart > RadarChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadarChart > RadarChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart shows tooltip when synchronized with RadialBarChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart should put the syncId into redux state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > RadialBarChart should select syncMethod": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > when syncMethod=value on the receiving chart > should synchronize the data based on the tooltip label - not value of the data": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > when syncMethod=value on the receiving chart > should select tooltip payload searcher": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > when syncMethod=value on the receiving chart > should synchronise the y-coordinate": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveCoordinate > should return undefined for initial state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveCoordinate > should return coordinate after mouseMoveAction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveCoordinate > should return coordinate after setSyncInteraction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectIsTooltipActive > should return false for initial state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectIsTooltipActive > should return true after mouseMoveAction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectIsTooltipActive > should return true after setSyncInteraction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveIndex > should return null for initial state": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveIndex > should return index after mouseMoveAction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > selectActiveIndex > should return index after setSyncInteraction": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > should synchronise active index for graphical items": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > should synchronise active index for tooltip": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > should synchronise tooltip coordinate": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > as a child of RadialBarChart > should show and hide synchronised tooltip": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should start with both tooltips hidden": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should show both tooltips when hovering over chart A": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should continue showing both tooltips after mouse leaves the chart A - because of the active prop!": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should show both tooltips when hovering over chart B": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should hide both tooltips after mouse leaves the chart B - because it has no active prop": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > after switching charts from B to A, it should follow the mouse and update coordinates on both charts": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > after switching charts from A to B, it should follow the mouse and update coordinates on both charts": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip synchronization > in two LineCharts where first one has Tooltip active=true and the other has no active prop > should clear synchronisation state after switching from A to B": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "brush synchronization > Should synchronize the data selected by (a single) Brush": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of AreaChart with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of BarChart with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of horizontal LineChart with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of vertical LineChart with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of ComposedChart with Area with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of ComposedChart with Line with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Cursor synchronization > as a child of RadarChart with syncId > should display cursor inside of the synchronized SVG": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: LineChart to LineChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: AreaChart to AreaChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: BarChart to BarChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: ComposedChart to ComposedChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadarChart to RadarChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should bound coordinates within chart container when x exceeds maxX": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should preserve coordinate properties while bounding x and y": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should not modify coordinates when they are within bounds": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should scale coordinates from small to large chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > when using syncMethod=index with different chart dimensions: RadialBarChart to RadialBarChart > should scale coordinates from large to small chart proportionally": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should bound coordinates when synchronizing from AreaChart to LineChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should bound coordinates when synchronizing from LineChart to AreaChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle LineChart to RadialBarChart synchronization with property preservation": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle BarChart to ComposedChart synchronization": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle ComposedChart to AreaChart synchronization": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle RadarChart to LineChart synchronization": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle RadialBarChart to BarChart synchronization with property preservation": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle AreaChart to RadarChart synchronization": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > cross-chart type synchronization > should handle multi-chart synchronization with mixed chart types": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle undefined coordinate gracefully": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle zero-sized viewBox": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should maintain synchronization behavior for identical chart sizes": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should handle extreme coordinate values": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "Tooltip coordinate bounding in synchronization > edge cases for coordinate bounding > should preserve original sourceViewBox when forwarding through multiple charts": {
+      "excluded": "Synchronised charts (syncId), never used."
+    }
+  }
 }

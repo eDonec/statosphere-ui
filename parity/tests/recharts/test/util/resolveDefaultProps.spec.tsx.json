@@ -1,39 +1,98 @@
 {
   "source": "test/util/resolveDefaultProps.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "resolveDefaultProps > should return original object if all properties are already defined",
-    "resolveDefaultProps > should replace undefined with default",
-    "resolveDefaultProps > should keep null",
-    "resolveDefaultProps > should keep false",
-    "resolveDefaultProps > should keep 0",
-    "resolveDefaultProps > should keep 0 (2)",
-    "resolveDefaultProps > should keep NaN",
-    "resolveDefaultProps > should keep",
-    "resolveDefaultProps > should keep %s",
-    "resolveDefaultProps > should return an empty object if both original and defaults are empty",
-    "resolveDefaultProps > should return the default object if original is empty",
-    "resolveDefaultProps > should return the original object if defaults are empty",
-    "resolveDefaultProps > should not replace properties of nested objects",
-    "resolveDefaultProps > should not replace nested array items",
-    "resolveDefaultProps > should return original object if defaults are not defined",
-    "ES6 destructuring with default values demonstration - good behaviour > should resolve undefined to the default",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep null",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep false",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep 0",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep 0 (2)",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep NaN",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep",
-    "ES6 destructuring with default values demonstration - good behaviour > should keep %s",
-    "ES6 destructuring with default values demonstration - bad behaviour > should resolve undefined to the default",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep null",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep false",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep 0",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep 0 (2)",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep NaN",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep",
-    "ES6 destructuring with default values demonstration - bad behaviour > should keep %s"
-  ]
+  "cases": {
+    "resolveDefaultProps > should return original object if all properties are already defined": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should replace undefined with default": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep null": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep false": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep 0": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep 0 (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep NaN": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should keep %s": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should return an empty object if both original and defaults are empty": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should return the default object if original is empty": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should return the original object if defaults are empty": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should not replace properties of nested objects": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should not replace nested array items": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "resolveDefaultProps > should return original object if defaults are not defined": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should resolve undefined to the default": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep null": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep false": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep 0": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep 0 (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep NaN": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - good behaviour > should keep %s": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should resolve undefined to the default": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep null": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep false": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep 0": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep 0 (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep NaN": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "ES6 destructuring with default values demonstration - bad behaviour > should keep %s": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

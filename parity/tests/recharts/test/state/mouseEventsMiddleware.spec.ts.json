@@ -1,11 +1,8 @@
 {
   "source": "test/state/mouseEventsMiddleware.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "mouseClickMiddleware > should run immediately without requestAnimationFrame",
-    "mouseClickMiddleware > should handle multiple clicks without canceling each other",
-    "mouseMoveMiddleware > should debounce rapid mousemove events using requestAnimationFrame"
-  ]
+  "cases": {
+    "mouseClickMiddleware > should run immediately without requestAnimationFrame": "open",
+    "mouseClickMiddleware > should handle multiple clicks without canceling each other": "open",
+    "mouseMoveMiddleware > should debounce rapid mousemove events using requestAnimationFrame": "open"
+  }
 }

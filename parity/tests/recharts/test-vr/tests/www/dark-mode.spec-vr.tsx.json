@@ -1,10 +1,11 @@
 {
   "source": "test-vr/tests/www/dark-mode.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "dark mode: examples list",
-    "dark mode: Simple Line Chart"
-  ]
+  "cases": {
+    "dark mode: examples list": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "dark mode: Simple Line Chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

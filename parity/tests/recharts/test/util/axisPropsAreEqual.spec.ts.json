@@ -1,22 +1,47 @@
 {
   "source": "test/util/axisPropsAreEqual.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "axisPropsAreEqual > should return true for identical props",
-    "axisPropsAreEqual > should return false for different props",
-    "axisPropsAreEqual > should return false for different nested props",
-    "axisPropsAreEqual > should return true for same reference nested props",
-    "axisPropsAreEqual > should return true for same value, different reference, allowlisted nested props",
-    "axisPropsAreEqual > should return false for different value, different reference, allowlisted nested props",
-    "axisPropsAreEqual > should treat undefined and null as if they were equal",
-    "axisPropsAreEqual > should treat positive and negative zero as equal",
-    "axisPropsAreEqual > should treat NaN values as equal",
-    "axisPropsAreEqual > should treat two equal domain arrays as equal",
-    "axisPropsAreEqual > should treat two different domain arrays as different",
-    "axisPropsAreEqual > should treat two equal range arrays as equal",
-    "axisPropsAreEqual > should treat two different range arrays as different",
-    "axisPropsAreEqual > should treat two same categorical domains as different"
-  ]
+  "cases": {
+    "axisPropsAreEqual > should return true for identical props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should return false for different props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should return false for different nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should return true for same reference nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should return true for same value, different reference, allowlisted nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should return false for different value, different reference, allowlisted nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat undefined and null as if they were equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat positive and negative zero as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat NaN values as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat two equal domain arrays as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat two different domain arrays as different": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat two equal range arrays as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat two different range arrays as different": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "axisPropsAreEqual > should treat two same categorical domains as different": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

@@ -1,12 +1,17 @@
 {
   "source": "www/test/validate-sitemap.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "validate-sitemap URL count validation > should calculate total URLs correctly (canonical + alternates)",
-    "validate-sitemap URL count validation > should accept sitemap with exactly 1000 total URLs",
-    "validate-sitemap URL count validation > should reject sitemap with more than 1000 total URLs",
-    "validate-sitemap URL count validation > should count alternates in total URL count"
-  ]
+  "cases": {
+    "validate-sitemap URL count validation > should calculate total URLs correctly (canonical + alternates)": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "validate-sitemap URL count validation > should accept sitemap with exactly 1000 total URLs": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "validate-sitemap URL count validation > should reject sitemap with more than 1000 total URLs": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "validate-sitemap URL count validation > should count alternates in total URL count": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

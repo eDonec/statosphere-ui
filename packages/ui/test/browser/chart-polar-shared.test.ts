@@ -1,6 +1,8 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const pages = [[400, 2400], [300, 4567], [300, 1398], [200, 9800], [278, 3908], [189, 4800]] as const;
 const named = (at: number) => `Page ${"ABCDEF"[at]}`;
 const kinds = [

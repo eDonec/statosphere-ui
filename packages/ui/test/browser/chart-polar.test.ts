@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const near = (real: number, wanted: number) => expect(Math.abs(real - wanted), `${real} beside ${wanted}`).toBeLessThanOrEqual(1);
 const plot = (page: Page) => page.getByRole("application").first();
 const tip = (page: Page) => page.getByRole("status", { includeHidden: true }).first();
@@ -465,9 +467,10 @@ test.describe("Polar charts in pictures", () => {
       await page.addStyleTag({ content: "[data-slot=chart] * { clip-path: none !important; mask-image: none !important }" });
       const [cut, whole] = await pixelsOf(page, [shot, await chart.screenshot({ caret: "initial" })]);
       expect(cut!.length).toBe(whole!.length);
+      const masked = name.startsWith("Rings");
       let gone = 0;
-      cut!.forEach((value, i) => (gone += Math.abs(value - whole![i]!) > 60 ? 1 : 0));
-      expect(gone, name).toBeLessThan(50);
+      cut!.forEach((value, i) => (gone += Math.abs(value - whole![i]!) > (masked ? 60 : 12) ? 1 : 0));
+      expect(gone, name).toBeLessThan(masked ? 50 : 1);
     }
   });
 

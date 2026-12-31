@@ -1,0 +1,39 @@
+---
+title: December 2026 - Version 0.2.0
+description: Charts, without React and without Recharts.
+date: 2026-12-31T22:00:00Z
+---
+
+Version 0.2.0 has [Chart](/docs/components/chart), and [the 70 charts](/charts/area/) of shadcn/ui: area, bar, line, pie, radar and radial charts, and tooltips.
+
+The parts have the names and the props of Recharts, as far as these charts use them. The code is our own. The build draws the chart, so it is in the page before a script runs. A script comes for the tooltip, and for a chart whose data changes in the browser.
+
+### Add a chart
+
+With the CLI:
+
+```bash
+npx @statosphere/ui-cli@latest add chart
+```
+
+A chart of the gallery comes with all that it needs:
+
+```bash
+npx @statosphere/ui-cli@latest add chart-area-interactive
+```
+
+With the npm package, import from `@statosphere/ui/chart` and `@statosphere/ui/charts`.
+
+### What is different from shadcn/ui
+
+- `dataKey` is fixed when the site is built. For a chart where the visitor chooses the series, change the data.
+- The `formatter` of the tooltip gets one object in place of five arguments.
+- Gradients go into `Defs`, with an `id` from `$id()`.
+
+[The docs](/docs/components/chart#differences-from-shadcnui) show each of them.
+
+### Also with charts now
+
+- The block `dashboard-01` has its charts. `add dashboard-01 --diff` shows what changes in a copy that you have.
+- The boards of [create](/create) and the page of [Sera](/sera) have theirs.
+- The CLI, the MCP server and the [skill](/docs/skills) find the charts and add them.

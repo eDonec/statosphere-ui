@@ -133,6 +133,13 @@ When you add components with `rtl: true` set in your `components.json`, the CLI 
   other registries that are written with physical classes.
 </Callout>
 
+Two details of `rtl: true` are not right yet, and are the same in shadcn/ui:
+
+- A `Sheet` with `side="left"` or `side="right"` comes in over its last 40 pixels from the wrong direction.
+- The rail of a `Sidebar` shows the resize pointer of the other side.
+
+The npm package has neither.
+
 ## Font Recommendations
 
 For the best RTL experience, use a font that has the letters of your target language. The [Noto](https://fonts.google.com/noto) family covers many of them, and goes well with Inter and Geist.

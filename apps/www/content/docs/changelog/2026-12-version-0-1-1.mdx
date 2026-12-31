@@ -1,0 +1,53 @@
+---
+title: December 2026 - Version 0.1.1
+description: Popups, dialogs and drawers stand where they belong in sites made with the CLI.
+date: 2026-12-31T12:00:00Z
+---
+
+Version 0.1.1 of `@statosphere/ui` and `@statosphere/ui-cli` mends the sites that the CLI makes. In 0.1.0 their popups opened at the edge of the window and not at their trigger.
+
+### Update a site made with the CLI
+
+First update the CLI package. This puts Select, Popover, Dropdown Menu, Tooltip and the other popups at their trigger, and Dialog, Sheet and Drawer in their place. You do not need another `init`.
+
+```bash
+npm install @statosphere/ui-cli@^0.1.1
+```
+
+Then add the components again whose files changed in a way that you can see. Name only those that you use:
+
+```bash
+npx @statosphere/ui-cli@latest add select slider sidebar dropdown-menu context-menu field --overwrite
+```
+
+<Callout icon="warning">
+  `--overwrite` replaces the changes that you made in these files. `add select --diff` shows them first, and writes nothing.
+</Callout>
+
+- **Select:** only the chosen item has the check mark. Before, each item had it.
+- **Slider:** the thumb stands on its track in the styles `nova`, `lyra` and `mira`.
+- **Sidebar:** on a wide screen it no longer has the look of the sheet that it is on a phone.
+- **Dropdown Menu, Context Menu:** a submenu has its own width and shadow.
+- **Field:** `FieldTitle` has its own line height.
+- **Calendar, Label:** in the style `sera`, the weight of the month and the line height of a label. Add `calendar` and `label` if you use them there.
+- **Drawer, Tooltip:** with `rtl: true`, a drawer stays on the side that you name, and the arrow of a tooltip stays at its trigger. Add `drawer` and `tooltip` if you use them there.
+
+The files of other components changed too, but look the same as before.
+
+If you ran `eject`, the update does not reach your CSS file. Replace the ejected block with the content of [`tailwind.css`](https://unpkg.com/@statosphere/ui-cli@0.1.1/dist/tailwind.css) of the new version.
+
+The new `tailwind.css` also has base rules for `<dialog>` and for elements with `popover`. If you wrote such elements yourself, look at them after the update.
+
+### Components
+
+These changes are in the npm package as well:
+
+- A small `Toggle`, a small `ToggleGroupItem` and an `InputGroupButton` have the corners, the text size and the gaps of shadcn/ui. So has the icon of `SidebarMenuSkeleton`.
+- An `AccordionTrigger` shows its border on keyboard focus in the styles `nova`, `vega`, `lyra` and `sera`, and a destructive `Badge` shows a red focus ring.
+- `--destructive-foreground` has a value. The theme named it, but it was defined nowhere.
+
+### CLI
+
+- It asks for `statosphere` and its own packages by a range, such as `statosphere@^0.11.0`. pnpm waits a day before it takes a new version, and picks an older one without a word if it is asked for `@latest`.
+- Imports are right in a project whose `package.json` maps `#lib/*` to `./src/lib/*.ts` when the file is a `.tsx` file.
+- The error of a registry shows the names of its `params` but hides their values, since they can be secrets.

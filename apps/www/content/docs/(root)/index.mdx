@@ -71,7 +71,7 @@ A React component arrives in the browser twice: as HTML, and as the code that ca
 
 StatoSphere renders the HTML once, in the build. What is left for the browser is the code that reacts to someone: open this, move the focus there. A `Card` or a `Table` has none of that, so it ships no script at all. A `Dialog` ships the few lines that the `<dialog>` element does not have by itself.
 
-You can see what any component ships:
+You can see what a component ships, once one of your pages uses it:
 
 ```bash
 npx statosphere explain Dialog

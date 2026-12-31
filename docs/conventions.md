@@ -300,9 +300,9 @@ The layout of the website puts a toaster only on the pages that can call a toast
 
 Nothing that a visitor presses has `load="visible"` or `load="interact"`: a press before its script is there is lost (`docs/upstream/first-press-on-a-late-part.md`). It is fine on a drawing, and on a native control that keeps what was pressed, as a Checkbox or a Slider does.
 
-The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.4 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about ten times that. The budget stays where it is, so the next component over it is seen.
+The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.3 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about eleven times that. The budget stays where it is, so the next component over it is seen.
 
-The docs site sets the budget at 4096 B, and the `Toaster` of Sonner is over it, with 4.7 KB. The one of Toast would be, with 5.0 KB, but its script is shared and not counted. Both were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
+The docs site sets the budget at 4096 B. Three are over it: the `Toaster` of Sonner with 4757 B, that of Toast with 4574 B, and Combobox with 4494 B. Both toasters were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
 
 Two parts of the popups stay in the main script although few pages need them. Loaded on demand, the code for wrapped links took 154 B off Hover Card (3052 to 2898, gzip), and `follow` 119 B off a menu (4465 to 4346). For that the first opening depended on the network: a second file that comes late leaves the popup at the wrong place.
 
@@ -315,7 +315,7 @@ Two parts of the popups stay in the main script although few pages need them. Lo
 | Place, size and states | 388 | Hover, focus, keys, leaving the window, a touch outside | 386 |
 | Hover, focus, clicks and keys | 288 | Drawing and timers | 282 |
 
-Loading the swipe with the first toast would still leave both just over, and a first toast that says the connection is gone could then not be swiped away. On the bench page of each, shadcn's script is 1.6 times ours for Sonner and 5.4 times for Toast.
+Loading the swipe with the first toast would still leave both just over, and a first toast that says the connection is gone could then not be swiped away. On the bench page of each, shadcn's script is 1.5 times ours for Sonner and 5.1 times for Toast.
 
 ## Pictures beside the reference
 

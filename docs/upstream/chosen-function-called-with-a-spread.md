@@ -1,6 +1,6 @@
 # A function that was chosen with `typeof` is refused in a row when its call has a spread
 
-Open in the local builds 612ddb422 and 36ea952ce.
+Open in the local builds 612ddb422 and 36ea952ce, closed in the local build 70bd9a53c. Delete this report with the version that brings it.
 
 Severity: medium. It blocks a pie with its own `label` function in a site that also has a pie with changing rows and plain `label`.
 

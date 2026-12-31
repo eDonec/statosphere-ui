@@ -14,7 +14,7 @@ npx @statosphere/ui-cli init
 
 ## Size
 
-A page with all components has 86,767 B of script with gzip, where shadcn's has 271,144 B, React included in neither. 22 of the 55 that we measure have none at all. `npm run bench` measures both, and a test fails when one of ours is larger than its original.
+For every component we measure, our example page loads less script than shadcn/ui's, less script and CSS together, and less in total. React is not even counted in the first two. A test fails when one of ours is no longer smaller. Our CSS alone and our HTML alone are larger in total. [The benchmark](bench/README.md) says how sizes and speed are measured, and how to run it yourself; the figures are in [`bench/results.json`](bench/results.json).
 
 ## Browsers
 
@@ -27,7 +27,7 @@ The components need Chrome or Edge 135, Firefox 147, or Safari 26.2. An optional
 | `packages/ui` | The components, behaviours, icons and styles |
 | `packages/cli` | The command line tool and the registry builder |
 | `apps/www` | The website: documentation, examples, blocks and the registry |
-| `bench` | Sizes against shadcn's |
+| `bench` | Sizes and speed against shadcn's |
 | `parity` | What of shadcn/ui is ported, and every test case of it and of the libraries behind it |
 | `docs` | How a component is written, how tests are ported, and what is left out and why |
 

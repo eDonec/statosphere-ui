@@ -81,6 +81,22 @@ The picture of a dialog or a sheet comes later than the number on both sides, be
 
 An earlier version marked the end of the frame with a message. Chromium delivered that up to 100 ms late, and on the select more often on shadcn's side, so it made us look better than we are. No number from it was published.
 
+### With and without the graphics card
+
+A comparison of 31 December 2026, on the slowed processor: medians in milliseconds of 8 pages a side, ours / shadcn's. The machine was busy, so read it for what the card changes and not for who is faster.
+
+| | Drawn by the processor | Drawn by the card |
+| --- | --- | --- |
+| Dialog, first opening | 50 / 83 | 45 / 86 |
+| Dialog, later closing | 84 / 94 | 38 / 25 |
+| Sheet, first opening | 53 / 104 | 57 / 125 |
+| Sheet, later closing | 113 / 101 | 49 / 34 |
+| Dropdown menu, first opening | 69 / 141 | 61 / 141 |
+| Dropdown menu, later closing | 41 / 32 | 39 / 31 |
+| Select, first opening | 24 / 94 | 23 / 94 |
+
+Without the card, the blurred background behind a dialog or a sheet takes most of the time of closing it, and hides the difference between the two sides.
+
 ### What is not covered
 
 - Loading and hydration. The clock runs only on a page that is ready.

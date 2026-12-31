@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { type ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@statosphere/ui/chart";
-import { Cell, Label, LabelList, Pie, PieChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, RadialBar, RadialBarChart } from "@statosphere/ui/charts";
+import { Cell, Label, LabelList, Pie, PieChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, RadialBar, RadialBarChart, Sector } from "@statosphere/ui/charts";
 
 const browsers = [
   { browser: "chrome", visitors: 40, fill: "rgb(255, 0, 0)" },
@@ -323,3 +324,54 @@ export const Squeezed = () => (
     </div>
   </div>
 );
+
+export function PickedSlice() {
+  let picked = $state("chrome");
+  const active = $derived(browsers.findIndex((one) => one.browser === picked));
+  return (
+    <div>
+      <Select value={picked} onValueChange={(value) => (picked = value ?? "chrome")}>
+        <SelectTrigger aria-label="Browser">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {browsers.map((one) => (
+            <SelectItem key={one.browser} value={one.browser}>
+              {one.browser}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <ChartContainer config={config} class="size-[250px]">
+        <PieChart>
+          <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+          <Pie
+            data={browsers}
+            dataKey="visitors"
+            nameKey="browser"
+            innerRadius={60}
+            activeIndex={active}
+            shape={({ isActive, outerRadius, ...props }) =>
+              isActive ? (
+                <g data-look="picked">
+                  <Sector {...props} outerRadius={outerRadius + 10} />
+                  <Sector {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
+                </g>
+              ) : (
+                <g data-look="plain">
+                  <Sector {...props} outerRadius={outerRadius} />
+                </g>
+              )
+            }
+          >
+            <Label>
+              <text data-testid="total" x="0" y="0" text-anchor="middle" dominant-baseline="middle">
+                {browsers[active]?.visitors}
+              </text>
+            </Label>
+          </Pie>
+        </PieChart>
+      </ChartContainer>
+    </div>
+  );
+}

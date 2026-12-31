@@ -27,7 +27,7 @@
     clip-path: inset(-100% 100% -100% -100%);
   }
   to {
-    clip-path: inset(-100% -100% -100% -100%);
+    clip-path: inset(-100% 0% -100% -100%);
   }
 }
 
@@ -36,7 +36,7 @@
     clip-path: inset(-100% -100% -100% 100%);
   }
   to {
-    clip-path: inset(-100% -100% -100% -100%);
+    clip-path: inset(-100% -100% -100% 0%);
   }
 }
 
@@ -134,6 +134,16 @@
 @utility chart-morph {
   @media (prefers-reduced-motion: no-preference) {
     transition: d 1500ms ease;
+  }
+}
+
+@utility chart-move {
+  @supports (d: path("M0,0")) {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 1500ms ease,
+        top 1500ms ease;
+    }
   }
 }
 

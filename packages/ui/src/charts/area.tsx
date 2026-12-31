@@ -25,7 +25,7 @@ export function Area({ dataKey, name = dataKey, type = "linear", stackId, fill =
   return (
     <ChartSeries.Provider value={{ at }}>
       {draws && <Shape at={at} keys={keysOf(parts.series)} type={type} fill={fill} opacity={fillOpacity} stroke={stroke} width={strokeWidth} />}
-      {draws && <Dots at={at} keys={keysOf(parts.series)} shown={dot !== false} look={{ r: 3, fill, stroke, strokeWidth, ...(typeof dot === "object" && dot) }} />}
+      {draws && <Dots covered at={at} keys={keysOf(parts.series)} shown={dot !== false} look={{ r: 3, fill, stroke, strokeWidth, ...(typeof dot === "object" && dot) }} />}
       {children}
     </ChartSeries.Provider>
   );

@@ -53,14 +53,14 @@ function Stroke({ at, keys, type, stroke, width, opacity, dashes }: { at: number
   );
 }
 
-export function Dots({ at, keys, shown, look, draw }: { at: number; keys: Key[]; shown: boolean; look: Dotted; draw?: Draw }) {
+export function Dots({ at, keys, shown, look, draw, covered = false }: { at: number; keys: Key[]; shown: boolean; look: Dotted; draw?: Draw; covered?: boolean }) {
   const { data } = $use(ChartData);
   const { scale, mirrored } = $use(ChartParts);
   const spans = $derived(layout(data, keys, scale).spans[at]!);
   const key = keys[at]!.dataKey;
   const alone = $derived(data.length === 1);
   return (
-    <div class="chart-layer recharts-line-dots z-4" hidden={!shown && !alone} aria-hidden="true">
+    <div class={`chart-layer recharts-line-dots z-4 ${covered ? (mirrored ? "chart-unveil-back" : "chart-unveil") : ""}`} hidden={!shown && !alone} aria-hidden="true">
       {data.map((row, i) => (
         <Place key={i} left={percent(along(i, data.length, 0, mirrored))} top={percent(spans[i]?.[1] ?? 0)} empty={!spans[i]} look={look} draw={draw} index={i} value={Number(row[key])} row={row} />
       ))}
@@ -70,11 +70,11 @@ export function Dots({ at, keys, shown, look, draw }: { at: number; keys: Key[];
 
 function Place({ left, top, empty, look, draw, index, value, row }: { key?: number; left: string; top: string; empty: boolean; look: Dotted; draw?: Draw; index: number; value: number; row: Row }) {
   return draw ? (
-    <svg class="absolute size-px overflow-visible chart-wait-line" style={{ left, top }} hidden={empty}>
+    <svg class="absolute size-px overflow-visible chart-move" style={{ left, top }} hidden={empty}>
       {draw({ cx: 0, cy: 0, index, value, payload: row })}
     </svg>
   ) : (
-    <svg class="absolute size-px overflow-visible chart-wait-line" style={{ left, top }} hidden={empty}>
+    <svg class="absolute size-px overflow-visible chart-move" style={{ left, top }} hidden={empty}>
       <Dot class="recharts-line-dot" {...look} />
     </svg>
   );

@@ -305,6 +305,13 @@ When the data of a pie change in the browser, give them to `PieChart`. Data on `
 </PieChart>
 ```
 
+### Pie, radar and radial charts
+
+- `isActive` is true only for the part that `activeIndex` names. In Recharts it is also true for the part under the pointer or the one that the keyboard has reached.
+- Stacked radial bars show their true shares. Recharts draws the stacked chart of shadcn/ui as 45 to 55, although its numbers are 31 to 69.
+- The slices of a pie cannot each have a gradient of their own.
+- `PolarAngleAxis` writes labels only. It draws no line along the axis and no ticks.
+
 ### Dates
 
 `new Date("2024-04-01")` is midnight in UTC. The build writes the labels of the axis, so a build machine west of Greenwich would write the day before. Name the time zone:

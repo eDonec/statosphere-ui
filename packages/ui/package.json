@@ -1,13 +1,17 @@
 {
   "name": "@statosphere/ui",
   "version": "0.0.0",
-  "description": "The components of shadcn/ui, ported to StatoSphere.",
+  "description": "The components of shadcn/ui, ported to StatoSphere: plain HTML and CSS, and a small script only where one is needed.",
+  "keywords": ["statosphere", "components", "ui", "tailwind", "shadcn", "accessibility", "html"],
+  "homepage": "https://github.com/eDonec/statosphere-ui/tree/master/packages/ui#readme",
+  "bugs": "https://github.com/eDonec/statosphere-ui/issues",
   "license": "MIT",
   "type": "module",
   "statosphere": true,
   "sideEffects": ["**/*.css"],
   "repository": { "type": "git", "url": "git+https://github.com/eDonec/statosphere-ui.git", "directory": "packages/ui" },
-  "files": ["src"],
+  "publishConfig": { "access": "public" },
+  "files": ["src", "LICENSE", "THIRD-PARTY-LICENSES.txt", "README.md"],
   "exports": {
     "./styles/*": "./src/styles/*",
     "./lib/highlight-code": "./src/lib/highlight-code.tsx",
@@ -30,7 +34,7 @@
     "@tabler/icons": "^3.31.0",
     "html-validate": "^11.30.0",
     "lucide": "0.474.0",
-    "remixicon": "^4.7.0",
+    "remixicon": "4.8.0",
     "shiki": "^4.8.2"
   }
 }

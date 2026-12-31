@@ -182,3 +182,22 @@ export function Icon({ lucide: a, tabler: b, hugeicons: c, phosphor: d, remixico
 `,
 );
 if (missing > 0) process.exitCode = 1;
+
+const sources: Record<string, string> = {
+  lucide: "https://lucide.dev",
+  "@tabler/icons": "https://tabler.io/icons",
+  "@hugeicons/core-free-icons": "https://hugeicons.com",
+  "@phosphor-icons/core": "https://phosphoricons.com",
+  remixicon: "https://remixicon.com",
+};
+const licences = Object.entries(sources).map(([name, address]) => {
+  const dir = packageDir(name);
+  const { version, license } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as { version: string; license: string };
+  const file = readdirSync(dir).find((entry) => /^licen[cs]e(?:$|\.)/i.test(entry));
+  const text = file ? readFileSync(join(dir, file), "utf8").replace(/\r/g, "").trim() : `The package has no file of its licence. Its package.json says: ${license}`;
+  return `${name} ${version}, ${license}\n${address}\n\n${text}\n`;
+});
+writeFileSync(
+  new URL("../THIRD-PARTY-LICENSES.txt", import.meta.url),
+  [`The icons in src/icons of @statosphere/ui, and the check marks of its checkbox, are drawings of these five sets.\nThey were turned from SVG files into StatoSphere components: the paths are theirs, the elements around them are not.\n`, ...licences].join(`\n${"-".repeat(72)}\n\n`),
+);

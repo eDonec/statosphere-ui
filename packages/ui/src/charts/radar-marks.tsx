@@ -10,8 +10,8 @@ export function WebMarks({ cursor }: { cursor: boolean }) {
     <svg class="polar-room polar-origin polar-turn pointer-events-none z-12">
       {cursor && <line class="recharts-tooltip-cursor polar-spoke" x2="1" stroke="var(--border)" style={`--i:${lengthOf(inner)};--o:${lengthOf(outer)}`} />}
       {dots.map(({ r, fill, opacity }, i) => (
-        <g class="polar-spot" style={`--d:var(--p${i});visibility:var(--s${i}, inherit)`}>
-          <circle class="recharts-dot recharts-active-dot forced-color-adjust-none" r={r} fill={fill} opacity={opacity} />
+        <g class="polar-spot" style={`--d:calc(var(--r) * var(--v${1 + 2 * i}) + var(--v${2 + 2 * i}) * 1px)`}>
+          <circle class="recharts-dot recharts-active-dot forced-color-adjust-none" style={`r:calc(var(--v${1 + 2 * i}) * 0px + ${r}px)`} fill={fill} opacity={opacity} />
         </g>
       ))}
     </svg>

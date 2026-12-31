@@ -2,11 +2,12 @@ import type { Children } from "statosphere";
 import { type Zone, angleOf, zoneAt } from "../lib/chart/zone";
 import { ChartPoint } from "./point";
 
-export interface TipSpot {
-  look: string;
-  at?: number;
+export interface TipPlace {
+  values: readonly (number | null)[];
   zone?: Zone;
 }
+
+export const TipPlaces = $context<{ count: number; places: readonly TipPlace[] }>();
 
 export interface TipProps {
   cursor: boolean;
@@ -19,54 +20,55 @@ type Way = "across" | "upright" | "pie" | "radar" | "radial";
 
 const LAYER = { across: "chart-tip relative col-start-2 row-start-3", upright: "chart-tip relative col-start-2 row-start-3", pie: "polar-tip relative", radar: "polar-tip relative", radial: "polar-tip relative" } as const;
 
-export function Tip({ spots, way, label, defaultIndex, offset, marks, children }: { spots: readonly TipSpot[]; way: Way; label?: string; defaultIndex?: number; offset: number; marks?: Children; children: Children }) {
-  const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+export function Tip({ half = 0, mirrored = false, base, way, label, defaultIndex, offset, marks, children }: { half?: number; mirrored?: boolean; base?: string; way: Way; label?: string; defaultIndex?: number; offset: number; marks?: Children; children: Children }) {
+  const { count, places } = $use(TipPlaces);
   const round = way === "pie" || way === "radar" || way === "radial";
 
+  const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+
   let index = $state(given);
-  let shown = $state(given >= 0);
-  let row = $state(Math.max(0, given));
+  let row = $state(given);
   let pointed = $state("");
   const area = $ref<HTMLDivElement>();
-  const at = $derived(Math.max(0, Math.min(index, spots.length - 1)));
-  const open = $derived(shown && spots.length > 0);
+  const clamp = (at: number): number => Math.max(0, Math.min(at, count - 1));
+  const at = $derived(clamp(index));
+  const open = $derived(index >= 0 && count > 0);
 
   const show = (at: number) => {
     index = row = at;
     pointed = "";
-    shown = true;
+  };
+
+  const hide = () => {
+    index = -1;
   };
 
   const point = (event: PointerEvent) => {
     const box = area.getBoundingClientRect();
-    let hit = -1;
+    const frame = way === "radar" || way === "radial" ? area.closest(".recharts-wrapper")!.getBoundingClientRect() : box;
+    const right = event.clientX - frame.left;
+    const down = event.clientY - frame.top;
     if (round) {
-      const frame = way === "pie" ? box : area.closest(".recharts-wrapper")!.getBoundingClientRect();
-      const [x, y] = [event.clientX - frame.left - frame.width / 2, event.clientY - frame.top - frame.height / 2];
-      if (way === "pie" || x || y) hit = zoneAt(spots.map(({ zone }) => zone!), x, y, Math.min(box.width, box.height) / 2);
-      if (hit >= 0) pointed = way === "radar" ? `--d:${Math.hypot(x, y)}px` : way === "radial" ? `--turn:${angleOf(x, y)}` : "--p:0";
+      const x = right - frame.width / 2;
+      const y = down - frame.height / 2;
+      index = zoneAt(places, x, y, Math.min(box.width, box.height) / 2);
+      pointed = way === "radar" ? `--d:${Math.hypot(x, y)}px` : way === "radial" ? `--turn:${angleOf(x, y)}` : " ";
     } else {
-      const right = (event.clientX - box.left) / box.width;
-      const down = (event.clientY - box.top) / box.height;
-      const share = way === "upright" ? down : right;
-      hit = spots.reduce((best, { at }, i) => (Math.abs(at! - share) < Math.abs(spots[best]!.at! - share) ? i : best), 0);
-      pointed = way === "upright" ? `--x:${Math.max(0, right) * 100}cqw` : `--y:${Math.max(0, down) * 100}cqh`;
+      const along = way === "upright" ? down / box.height : right / box.width;
+      index = clamp(Math.round((mirrored ? 1 - along : along) * (count - 1 + 2 * half) - half));
+      pointed = way === "upright" ? `--x:${right}px` : `--y:${down}px`;
     }
-    shown = hit >= 0;
-    if (shown) index = hit;
   };
 
   const press = (event: KeyboardEvent) => {
-    const now = Math.max(0, Math.min(row, spots.length - 1));
-    const next = now + ({ ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0) * (spots[0]?.at! > spots.at(-1)?.at! ? -1 : 1);
-    if (event.key === "Escape") shown = false;
-    else if (event.key === "Enter") {
-      const closes = shown;
-      show(now);
-      shown = !closes;
-    } else if (next !== now) {
+    const now = clamp(row);
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (event.key === "Escape" || (event.key === "Enter" && open)) hide();
+    else if (event.key === "Enter") show(now);
+    else if (by) {
+      const next = mirrored ? now - by : now + by;
       event.preventDefault();
-      if (spots[next]) show(next);
+      if (next === clamp(next)) show(next);
     }
   };
 
@@ -74,35 +76,37 @@ export function Tip({ spots, way, label, defaultIndex, offset, marks, children }
     <div
       ref={area}
       class={`recharts-tooltip-layer min-h-0 touch-pan-y outline-none ${LAYER[way]}`}
+      style={`--off:${offset}px`}
       role="application"
       tabindex={0}
       aria-label={label}
       onPointerDown={point}
       onPointerMove={point}
       onPointerLeave={(event) => {
-        if (event.pointerType !== "touch") shown = false;
+        if (event.pointerType !== "touch") hide();
       }}
       onKeyDown={press}
       onFocus={() => {
-        if (area.matches(":focus-visible")) show(Math.max(0, Math.min(row, spots.length - 1)));
+        if (area.matches(":focus-visible")) show(clamp(row));
       }}
-      onBlur={() => (shown = false)}
+      onBlur={hide}
     >
-      <div class={round ? "polar-looks contents" : "contents"} style={spots[at]?.look}>
-        {marks && (
-          <div hidden={!open} class="contents" aria-hidden="true">
-            {marks}
+      <div class={round ? "polar-looks contents" : "contents"} hidden={!open} style={`--at:${at};--of:${count};${places[at]?.values.map((value, i) => `--v${i}:${value};`).join("") ?? ""}`}>
+        <div class="contents" style={base}>
+          {marks && (
+            <div class="contents" aria-hidden="true">
+              {marks}
+            </div>
+          )}
+          <div
+            class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${round ? "polar-turn polar-pane" : ""}`}
+            style={pointed}
+            role="status"
+            aria-atomic="true"
+            aria-live={pointed ? "off" : "polite"}
+          >
+            <ChartPoint.Provider value={{ index: at }}>{children}</ChartPoint.Provider>
           </div>
-        )}
-        <div
-          hidden={!open}
-          class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${round ? "polar-turn polar-pane" : ""}`}
-          style={`--off:${offset}px;${pointed}`}
-          role="status"
-          aria-atomic="true"
-          aria-live={pointed ? "off" : "polite"}
-        >
-          <ChartPoint.Provider value={{ index: at }}>{children}</ChartPoint.Provider>
         </div>
       </div>
     </div>

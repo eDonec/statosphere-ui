@@ -49,10 +49,11 @@ function Bars({ at, keys, column, columns, cells, radius, fill, opacity, stroke,
   const { data } = $use(ChartData);
   const { upright, mirrored, scale, series } = $use(ChartParts);
   const look = { radius, fill, fillOpacity: opacity, stroke, strokeWidth: width };
-  const boxes = $derived(boxesOf(data, layout(data, keys, scale).spans[at]!, look, cells, upright, false));
+  const spans = $derived(layout(data, keys, scale).spans[at]!);
+  const boxes = $derived(boxesOf(data, spans, look, cells, upright, false));
   const kind = `recharts-bar-rectangle ${upright ? "chart-bar-side" : "chart-bar"} ${series[at]!.size === undefined ? "" : "chart-bar-sized"}`;
   return (
-    <div class="chart-layer recharts-bar z-3" style={`--points:${data.length};--columns:${columns};--column:${column};${barStyle(series[at]!)}`} aria-hidden="true">
+    <div class={`chart-layer recharts-bar z-3 ${spans.some(Boolean) ? "chart-known" : ""}`} style={`--points:${data.length};--columns:${columns};--column:${column};${barStyle(series[at]!)}`} aria-hidden="true">
       {boxes.map(({ i, ...box }) => (
         <svg key={i} class={kind} style={`--at:${mirrored ? data.length - 1 - i : i}`}>
           <rect class={`recharts-rectangle ${box.class}`} x={box.x} y={box.y} width={box.width} height={box.height} style={lookOf(box)} fill={box.fill} />

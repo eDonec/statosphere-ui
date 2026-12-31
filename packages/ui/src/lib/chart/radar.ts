@@ -1,6 +1,6 @@
 import type { Row } from "./layout";
 import { amount } from "./place";
-import { between, lengthOf, polygon, spokes } from "./polar";
+import { type Reach, between, polygon, spokes } from "./polar";
 import { type Room, sizeOf } from "./room";
 import { niceTicks } from "./ticks";
 
@@ -15,7 +15,7 @@ export const shareOn = (marks: readonly number[], value: number): number => {
   return high === low ? 0 : (value - low) / (high - low);
 };
 
-export function webOf(data: readonly Row[], key: string, keys: readonly string[], room: Room): { path: string; points: { angle: number; far: string; empty: boolean }[] } {
+export function webOf(data: readonly Row[], key: string, keys: readonly string[], room: Room): { path: string; points: { angle: number; reach: Reach; empty: boolean }[] } {
   const marks = marksOf(data, keys);
   const angles = spokes(data.length, room.wedge);
   const reaches = data.map((row) => {
@@ -28,6 +28,6 @@ export function webOf(data: readonly Row[], key: string, keys: readonly string[]
       full.map(({ size }) => size),
       full.map(({ angle }) => angle),
     ),
-    points: reaches.map((one, i) => ({ angle: angles[i]!, far: lengthOf(one ?? room.inner), empty: one === null })),
+    points: reaches.map((one, i) => ({ angle: angles[i]!, reach: one ?? room.inner, empty: one === null })),
   };
 }

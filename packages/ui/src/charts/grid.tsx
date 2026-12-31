@@ -1,4 +1,4 @@
-import { type Row, layout, percent } from "../lib/chart/layout";
+import { type Row, along, layout, percent } from "../lib/chart/layout";
 import { textWidth } from "../lib/chart/text-width";
 import { ChartData, ChartParts, ChartPass, halfOf, keysOf } from "./parts";
 
@@ -62,10 +62,7 @@ const edged = (rules: Rule[]): Rule[] => [
 ];
 
 const bands = (data: readonly Row[], key: string | undefined, half: number, mirrored: boolean): Rule[] =>
-  data.map((row, at) => {
-    const place = (at + half) / Math.max(1, data.length - 1 + 2 * half);
-    return { at, rest: data.length - 1 - at, place: mirrored ? 1 - place : place, text: String((key === undefined ? at : row[key]) ?? ""), edge: false };
-  });
+  data.map((row, at) => ({ at, rest: data.length - 1 - at, place: along(at, data.length, half, mirrored), text: String((key === undefined ? at : row[key]) ?? ""), edge: false }));
 
 const levels = ({ ticks, marks }: { ticks: number[]; marks: number[] }, turned: boolean): Rule[] => ticks.map((tick, at) => ({ at, rest: ticks.length - 1 - at, place: turned ? 1 - marks[at]! : marks[at]!, text: String(tick), edge: false }));
 

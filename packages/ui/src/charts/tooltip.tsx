@@ -1,5 +1,5 @@
 import type { Children } from "statosphere";
-import { layout, percent } from "../lib/chart/layout";
+import { along, layout, percent } from "../lib/chart/layout";
 import { PolarTip } from "./polar-tip";
 import { ChartPoint } from "./point";
 import { ChartData, ChartNames, ChartParts, ChartPass, halfOf, keysOf, nameOf } from "./parts";
@@ -53,7 +53,7 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   const at = $derived(Math.max(0, Math.min(index, data.length - 1)));
   const open = $derived(shown && index >= 0 && data.length > 0);
   const gaps = $derived(Math.max(1, data.length - 1 + 2 * half));
-  const share = $derived(data.length === 1 ? 0.5 : mirrored ? 1 - (at + half) / gaps : (at + half) / gaps);
+  const share = $derived(along(at, data.length, half, mirrored));
   const across = $derived(level < 0 ? middle : `calc(${level} * 100${upright ? "cqw" : "cqh"})`);
   const points = $derived(dots.length ? layout(data, keys, scale).spans.map((spans) => spans[at]?.[1]) : []);
 
@@ -70,8 +70,8 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
     const box = area.getBoundingClientRect();
     const right = (event.clientX - box.left) / box.width;
     const down = (event.clientY - box.top) / box.height;
-    const along = mirrored ? 1 - (upright ? down : right) : upright ? down : right;
-    index = Math.max(0, Math.min(data.length - 1, half ? Math.floor(along * data.length) : Math.round(along * gaps)));
+    const share = mirrored ? 1 - (upright ? down : right) : upright ? down : right;
+    index = Math.max(0, Math.min(data.length - 1, half ? Math.floor(share * data.length) : Math.round(share * gaps)));
     level = Math.max(0, upright ? right : down);
     shown = true;
   };

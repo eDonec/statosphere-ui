@@ -1,4 +1,4 @@
-import { layout, placeOn, percent } from "../lib/chart/layout";
+import { along, layout, placeOn, percent } from "../lib/chart/layout";
 import { Dot } from "./marks";
 import { ChartData, ChartParts, ChartPass, type Dotted, halfOf, keysOf } from "./parts";
 
@@ -19,11 +19,10 @@ function Mark({ x, y, class: look, ...rest }: ReferenceDotProps) {
   const half = halfOf(kind);
   const keys = keysOf(series);
   const at = $derived(data.findIndex((row, i) => (labelKey ? row[labelKey] === x : i === x)));
-  const along = $derived((at + half) / Math.max(1, data.length - 1 + 2 * half));
   const level = $derived(placeOn(layout(data, keys, scale).domain, y));
   return (
     <div class="chart-layer recharts-reference-dot z-6" hidden={at < 0 || level < 0 || level > 1} aria-hidden="true">
-      <svg class="absolute size-px overflow-visible" style={{ left: percent(mirrored ? 1 - along : along), top: percent(scale.flip ? 1 - level : level) }}>
+      <svg class="absolute size-px overflow-visible" style={{ left: percent(along(at, data.length, half, mirrored)), top: percent(scale.flip ? 1 - level : level) }}>
         <Dot class={`recharts-reference-dot-dot ${look ?? ""}`} {...rest} />
       </svg>
     </div>

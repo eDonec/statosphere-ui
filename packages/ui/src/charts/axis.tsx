@@ -1,4 +1,4 @@
-import { type Bound, type Row, layout, percent } from "../lib/chart/layout";
+import { type Bound, type Row, along, layout, percent } from "../lib/chart/layout";
 import { textWidth } from "../lib/chart/text-width";
 import { ChartData, ChartParts, ChartPass, type Parts, halfOf, keysOf } from "./parts";
 
@@ -29,6 +29,10 @@ export type YAxisProps = AxisProps & { width?: number; orientation?: "left" | "r
 type Format = (value: never, index: number) => string | undefined;
 
 const AxisGiven = $context<{ tickFormatter?: Format }>();
+
+const fit = (fits: boolean): void => {
+  if (!fits) throw new Error('In a chart with layout="vertical" the XAxis has type="number" and the YAxis type="category". Without that layout it is the other way round.');
+};
 
 function register(parts: Parts, category: boolean, { dataKey, reversed = false, tickCount, domain, ticks }: AxisProps): void {
   if (category) {
@@ -64,6 +68,7 @@ export function XAxis({ dataKey, type = "category", hide = false, height = 30, o
   const parts = $use(ChartParts);
   const category = type === "category";
   if (!draws) {
+    fit(category !== parts.upright);
     register(parts, category, { dataKey, ...rest });
     if (!hide) parts[orientation === "top" ? "above" : "below"] += height;
   }
@@ -79,6 +84,7 @@ export function YAxis({ dataKey, type = "number", hide = false, width = 60, orie
   const parts = $use(ChartParts);
   const category = type === "category";
   if (!draws) {
+    fit(category === parts.upright);
     register(parts, category, { dataKey, ...rest });
     if (!hide) parts[orientation] += width;
   }
@@ -101,13 +107,13 @@ function Across({ category, dataKey, offset, gap, line, axis, both, far, look }:
   const labels = $derived(measure ? amounts(measure.ticks, tickFormatter) : categories(data, dataKey, tickFormatter));
   const widths = $derived(labels.map(textWidth));
   const gaps = $derived(Math.max(1, labels.length - 1 + 2 * half));
-  const places = $derived(labels.map((_, at) => (measure ? 1 - measure.marks[at]! : mirrored ? 1 - (at + half) / gaps : (at + half) / gaps)));
+  const places = $derived(labels.map((_, at) => (measure ? 1 - measure.marks[at]! : along(at, labels.length, half, mirrored))));
   const last = $derived(labels.length - 1);
   return (
     <div class={`chart-layer recharts-cartesian-axis recharts-xAxis ${colour} ${look ?? ""}`} style={{ "--gaps": gaps, "--half": half, "--wide": `${Math.max(0, ...widths)}ch`, "--usual": `${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch`, "--last": `${widths.at(-1) ?? 0}ch`, "--gap": `${gap}px`, "--offset": `${offset}px`, "--line": `${line}px`, "--edge": mirrored ? "var(--from)" : "var(--till)", "--start": mirrored ? "var(--till)" : "var(--from)" }} aria-hidden="true">
       {axis && <span class={`absolute inset-x-0 h-px bg-current ${far ? "top-0 -translate-y-1/2" : "top-full -translate-y-1/2"}`} />}
       {labels.map((label, at) => (
-        <span key={at} class={`recharts-cartesian-axis-tick chart-tick-x ${both ? "chart-spaced-both" : "chart-spaced-x"} ${far ? "chart-tick-far" : ""}`} style={{ "--at": at, "--rest": last - at, left: percent(places[at] ?? 0), "--x": places[at] ?? 0 }}>
+        <span key={at} hidden={!label} class={`recharts-cartesian-axis-tick chart-tick-x ${both ? "chart-spaced-both" : "chart-spaced-x"} ${far ? "chart-tick-far" : ""}`} style={{ "--at": at, "--rest": last - at, left: percent(places[at] ?? 0), "--x": places[at] ?? 0 }}>
           <span class={`recharts-cartesian-axis-tick-value ${at === last || (both && at === 0) ? "chart-kept-x" : ""}`}>{label}</span>
         </span>
       ))}
@@ -124,13 +130,13 @@ function Along({ category, dataKey, offset, gap, line, axis, far, look }: TickPr
   const measure = $derived(category ? null : layout(data, keys, scale));
   const labels = $derived(measure ? amounts(measure.ticks, tickFormatter) : categories(data, dataKey, tickFormatter));
   const gaps = $derived(Math.max(1, labels.length - 1 + 2 * half));
-  const places = $derived(labels.map((_, at) => (measure ? measure.marks[at]! : mirrored ? 1 - (at + half) / gaps : (at + half) / gaps)));
+  const places = $derived(labels.map((_, at) => (measure ? measure.marks[at]! : along(at, labels.length, half, mirrored))));
   const last = $derived(labels.length - 1);
   return (
     <div class={`chart-layer recharts-cartesian-axis recharts-yAxis ${colour} ${look ?? ""}`} style={{ "--gaps": gaps, "--half": half, "--need": `${LINE_HEIGHT + gap}px`, "--push": `max(0px, ${LINE_HEIGHT / 2}px - var(${category && !mirrored ? "--under" : "--over"}) - ${half} * 100cqh / ${gaps})`, "--offset": `${offset}px`, "--line": `${line}px` }} aria-hidden="true">
       {axis && <span class={`absolute inset-y-0 w-px -translate-x-1/2 bg-current ${far ? "left-full" : "left-0"}`} />}
       {labels.map((label, at) => (
-        <span key={at} class={`recharts-cartesian-axis-tick chart-tick-y chart-spaced-y ${far ? "chart-tick-far" : ""}`} style={{ "--rest": last - at, top: percent(places[at] ?? 0) }}>
+        <span key={at} hidden={!label} class={`recharts-cartesian-axis-tick chart-tick-y chart-spaced-y ${far ? "chart-tick-far" : ""}`} style={{ "--rest": last - at, top: percent(places[at] ?? 0) }}>
           <span class="recharts-cartesian-axis-tick-value" style={{ translate: at !== last ? "0 -50%" : category && !mirrored ? "0 calc(-50% - var(--push))" : "0 calc(-50% + var(--push))" }}>{label}</span>
         </span>
       ))}

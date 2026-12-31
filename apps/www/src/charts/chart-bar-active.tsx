@@ -85,7 +85,7 @@ export default function ChartBarActive() {
                 <Rectangle
                   {...props}
                   fillOpacity={index === ACTIVE_INDEX ? 0.8 : undefined}
-                  stroke={index === ACTIVE_INDEX ? props.payload.fill : undefined}
+                  stroke={index === ACTIVE_INDEX ? String(props.payload.fill) : undefined}
                   strokeDasharray={index === ACTIVE_INDEX ? 4 : undefined}
                   strokeDashoffset={index === ACTIVE_INDEX ? 4 : undefined}
                 />

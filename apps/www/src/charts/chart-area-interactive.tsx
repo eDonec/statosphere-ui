@@ -152,7 +152,15 @@ export default function ChartAreaInteractive() {
             Showing total visitors for the last 3 months
           </CardDescription>
         </div>
-        <Select value={timeRange} onValueChange={(value) => (timeRange = value ?? "90d")}>
+        <Select
+          value={timeRange}
+          onValueChange={(value) => (timeRange = value ?? "90d")}
+          items={[
+            { value: "90d", label: "Last 3 months" },
+            { value: "30d", label: "Last 30 days" },
+            { value: "7d", label: "Last 7 days" },
+          ]}
+        >
           <SelectTrigger
             class="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
             aria-label="Select a value"

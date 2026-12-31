@@ -91,8 +91,8 @@ export default function ChartLineDotsColors() {
                     r={5}
                     cx={props.cx}
                     cy={props.cy}
-                    fill={payload.fill}
-                    stroke={payload.fill}
+                    fill={String(payload.fill)}
+                    stroke={String(payload.fill)}
                   />
                 )
               }}

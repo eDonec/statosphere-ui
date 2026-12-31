@@ -155,6 +155,12 @@ const probes: Probe[] = [
     see: (on) => press(on, "Next").then(() => on.locator("li:visible").allTextContents()),
     closed: ["4"],
   },
+  {
+    report: "optional-function-beside-a-live-list",
+    files: ([list = "", fixed = "", live = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li b").allTextContents(),
+    closed: ["0", "1"],
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

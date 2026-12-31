@@ -1,80 +1,79 @@
 import type { Children } from "statosphere";
-import { along, percent } from "../lib/chart/place";
+import { type Zone, angleOf, zoneAt } from "../lib/chart/zone";
 import { ChartPoint } from "./point";
-import { ChartData, ChartNames, ChartParts, halfOf, nameOf } from "./parts";
+
+export interface TipSpot {
+  look: string;
+  at?: number;
+  zone?: Zone;
+}
 
 export interface TipProps {
   cursor: boolean;
   defaultIndex?: number;
   offset: number;
-  ends?: readonly (readonly (number | null)[])[];
   children: Children;
 }
 
-export function Tip({ cursor, defaultIndex, offset, ends = [], children }: TipProps) {
-  const parts = $use(ChartParts);
-  const { names } = $use(ChartNames);
-  const { kind, upright, mirrored, series, margin, above, left: beside } = parts;
-  const { data } = $use(ChartData);
-  const half = halfOf(kind);
-  const middle = upright ? `calc((var(--chart-width) - ${margin.left + beside}px) / 2)` : `calc((var(--chart-height) + ${margin.bottom - above}px) / 2)`;
-  const dots = series.flatMap(({ dot, color }, at) => (dot ? { at, size: (dot.r ?? 4) * 2, fill: dot.fill ?? color, opacity: dot.fillOpacity ?? dot.opacity } : []));
-  const label = nameOf(parts, names);
+type Way = "across" | "upright" | "pie" | "radar" | "radial";
 
+const LAYER = { across: "chart-tip relative col-start-2 row-start-3", upright: "chart-tip relative col-start-2 row-start-3", pie: "polar-tip relative", radar: "polar-tip relative", radial: "polar-tip relative" } as const;
+
+export function Tip({ spots, way, label, defaultIndex, offset, marks, children }: { spots: readonly TipSpot[]; way: Way; label?: string; defaultIndex?: number; offset: number; marks?: Children; children: Children }) {
   const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+  const round = way === "pie" || way === "radar" || way === "radial";
 
   let index = $state(given);
   let shown = $state(given >= 0);
-  let level = $state(-1);
   let row = $state(Math.max(0, given));
+  let pointed = $state("");
   const area = $ref<HTMLDivElement>();
-  const pane = $ref<HTMLDivElement>();
-  const at = $derived(Math.max(0, Math.min(index, data.length - 1)));
-  const open = $derived(shown && index >= 0 && data.length > 0);
-  const gaps = $derived(Math.max(1, data.length - 1 + 2 * half));
-  const share = $derived(along(at, data.length, half, mirrored));
-  const across = $derived(level < 0 ? middle : `calc(${level} * 100${upright ? "cqw" : "cqh"})`);
+  const at = $derived(Math.max(0, Math.min(index, spots.length - 1)));
+  const open = $derived(shown && spots.length > 0);
 
-  $effect(() => {
-    if (!open) {
-      pane.style.transitionDuration = "0s";
-      return;
-    }
-    pane.getBoundingClientRect();
-    pane.style.transitionDuration = "";
-  });
-
-  const point = (event: PointerEvent) => {
-    const box = area.getBoundingClientRect();
-    const right = (event.clientX - box.left) / box.width;
-    const down = (event.clientY - box.top) / box.height;
-    const share = mirrored ? 1 - (upright ? down : right) : upright ? down : right;
-    index = Math.max(0, Math.min(data.length - 1, half ? Math.floor(share * data.length) : Math.round(share * gaps)));
-    level = Math.max(0, upright ? right : down);
+  const show = (at: number) => {
+    index = row = at;
+    pointed = "";
     shown = true;
   };
 
+  const point = (event: PointerEvent) => {
+    const box = area.getBoundingClientRect();
+    let hit = -1;
+    if (round) {
+      const frame = way === "pie" ? box : area.closest(".recharts-wrapper")!.getBoundingClientRect();
+      const [x, y] = [event.clientX - frame.left - frame.width / 2, event.clientY - frame.top - frame.height / 2];
+      if (way === "pie" || x || y) hit = zoneAt(spots.map(({ zone }) => zone!), x, y, Math.min(box.width, box.height) / 2);
+      if (hit >= 0) pointed = way === "radar" ? `--d:${Math.hypot(x, y)}px` : way === "radial" ? `--turn:${angleOf(x, y)}` : "--p:0";
+    } else {
+      const right = (event.clientX - box.left) / box.width;
+      const down = (event.clientY - box.top) / box.height;
+      const share = way === "upright" ? down : right;
+      hit = spots.reduce((best, { at }, i) => (Math.abs(at! - share) < Math.abs(spots[best]!.at! - share) ? i : best), 0);
+      pointed = way === "upright" ? `--x:${Math.max(0, right) * 100}cqw` : `--y:${Math.max(0, down) * 100}cqh`;
+    }
+    shown = hit >= 0;
+    if (shown) index = hit;
+  };
+
   const press = (event: KeyboardEvent) => {
-    row = Math.max(0, Math.min(row, data.length - 1));
-    const step = { ArrowLeft: mirrored ? 1 : -1, ArrowRight: mirrored ? -1 : 1 }[event.key];
+    const now = Math.max(0, Math.min(row, spots.length - 1));
+    const next = now + ({ ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0) * (spots[0]?.at! > spots.at(-1)?.at! ? -1 : 1);
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {
-      index = row;
-      level = -1;
-      shown = !shown;
-    } else if (step) {
+      const closes = shown;
+      show(now);
+      shown = !closes;
+    } else if (next !== now) {
       event.preventDefault();
-      if (row + step < 0 || row + step >= data.length) return;
-      index = row += step;
-      level = -1;
-      shown = true;
+      if (spots[next]) show(next);
     }
   };
 
   return (
     <div
       ref={area}
-      class="recharts-tooltip-layer chart-tip relative col-start-2 row-start-3 min-h-0 touch-pan-y outline-none"
+      class={`recharts-tooltip-layer min-h-0 touch-pan-y outline-none ${LAYER[way]}`}
       role="application"
       tabindex={0}
       aria-label={label}
@@ -85,32 +84,26 @@ export function Tip({ cursor, defaultIndex, offset, ends = [], children }: TipPr
       }}
       onKeyDown={press}
       onFocus={() => {
-        if (!area.matches(":focus-visible")) return;
-        index = row = Math.min(row, data.length - 1);
-        level = -1;
-        shown = true;
+        if (area.matches(":focus-visible")) show(Math.max(0, Math.min(row, spots.length - 1)));
       }}
       onBlur={() => (shown = false)}
     >
-      {cursor && (
-        <span
+      <div class={round ? "polar-looks contents" : "contents"} style={spots[at]?.look}>
+        {marks && (
+          <div hidden={!open} class="contents" aria-hidden="true">
+            {marks}
+          </div>
+        )}
+        <div
           hidden={!open}
-          class={`recharts-tooltip-cursor pointer-events-none absolute forced-colors:bg-[Highlight]! ${half ? "z-2 bg-muted" : "z-11 w-px bg-border"} ${upright ? "inset-x-[0.5px] -translate-y-1/2" : half ? "inset-y-[0.5px] -translate-x-1/2" : "inset-y-0 -translate-x-1/2"}`}
-          style={{ top: upright ? percent(share) : undefined, height: upright ? percent(1 / gaps) : undefined, left: upright ? undefined : percent(share), width: !upright && half ? percent(1 / gaps) : undefined }}
-        />
-      )}
-      {dots.map(({ at: line, size, fill, opacity }) => (
-        <span hidden={!open || (ends[line]?.[at] ?? null) === null} class="recharts-active-dot pointer-events-none absolute z-12 -translate-1/2 rounded-full forced-color-adjust-none" style={{ left: percent(share), top: percent(ends[line]?.[at] ?? 0), width: `${size}px`, height: `${size}px`, background: fill, opacity }} />
-      ))}
-      <div
-        ref={pane}
-        class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${open ? "" : "invisible"}`}
-        style={{ "--off": `${offset}px`, "--x": upright ? across : `calc(${share} * 100cqw)`, "--y": upright ? `calc(${share} * 100cqh)` : across }}
-        role="status"
-        aria-atomic="true"
-        aria-live={level < 0 ? "polite" : "off"}
-      >
-        <ChartPoint.Provider value={{ index: at }}>{children}</ChartPoint.Provider>
+          class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${round ? "polar-turn polar-pane" : ""}`}
+          style={`--off:${offset}px;${pointed}`}
+          role="status"
+          aria-atomic="true"
+          aria-live={pointed ? "off" : "polite"}
+        >
+          <ChartPoint.Provider value={{ index: at }}>{children}</ChartPoint.Provider>
+        </div>
       </div>
     </div>
   );

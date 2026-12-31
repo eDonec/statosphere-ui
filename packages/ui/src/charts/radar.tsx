@@ -1,10 +1,10 @@
-import { MARK, direction } from "../lib/chart/polar";
+import { MARK } from "../lib/chart/polar";
 import { webOf } from "../lib/chart/radar";
 import { type Room, scaled } from "../lib/chart/room";
-import { Dot } from "./marks";
 import { ChartData, ChartParts, ChartPass, type Dotted } from "./parts";
 import { Layer } from "./polar";
 import { PolarChart } from "./polar-parts";
+import { RadarDots } from "./radar-dots";
 
 export interface RadarProps {
   dataKey: string;
@@ -34,20 +34,13 @@ function Web({ dataKey, fill, opacity, stroke, width, dots, look }: { dataKey: s
   const { inner, outer, wedge } = $use(PolarChart);
   const room: Room = { inner, outer, wedge };
   const keys = series.map((one) => one.dataKey);
-  const web = $derived(webOf(data, dataKey, keys, room));
-  const spots = $derived(dots ? web.points : []);
+  const path = $derived(webOf(data, dataKey, keys, room).path);
   return (
     <Layer class={`recharts-radar polar-opens z-1 ${look ?? ""}`}>
       <svg class={MARK}>
-        <path class={`recharts-polygon ${scaled(room) ? "polar-scaled" : "polar-grown"} chart-morph`} style="--grown:var(--open)" d={web.path} fill={fill} fill-opacity={opacity} stroke={stroke} stroke-width={width} />
+        <path class={`recharts-polygon ${scaled(room) ? "polar-scaled" : "polar-grown"} chart-morph`} style="--grown:var(--open)" d={path} fill={fill} fill-opacity={opacity} stroke={stroke} stroke-width={width} />
       </svg>
-      {spots.map((point, i) => (
-        <svg key={i} class={`${MARK} recharts-radar-dots`} style="--moves:var(--open)">
-          <g class="polar-spot" style={`--d:${point.far};${direction(point.angle)}`} visibility={point.empty ? "hidden" : undefined}>
-            <Dot class="recharts-radar-dot" {...dots} />
-          </g>
-        </svg>
-      ))}
+      {dots && <RadarDots dataKey={dataKey} dots={dots} />}
     </Layer>
   );
 }

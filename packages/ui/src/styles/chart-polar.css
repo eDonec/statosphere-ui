@@ -203,6 +203,10 @@
   }
 }
 
+@utility polar-looks {
+  --r: 50cqmin;
+}
+
 @utility polar-tip {
   grid-area: 2 / 1;
   container-type: size;

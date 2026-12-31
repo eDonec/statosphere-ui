@@ -6,7 +6,7 @@ They are StatoSphere source code. A StatoSphere site compiles them. They cannot 
 
 ## Set it up
 
-You need StatoSphere 0.11.0 or later and Tailwind CSS 4. A new site can start with Tailwind:
+You need StatoSphere 0.12.0 or later and Tailwind CSS 4. A new site can start with Tailwind:
 
 ```sh
 npx create-stato-site@latest my-site --style tailwind

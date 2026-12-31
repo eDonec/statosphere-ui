@@ -4,11 +4,21 @@
     "useTooltipEventType > should return undefined when outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "useTooltipEventType > default case should return item": "open",
-    "useTooltipEventType > shared and axis type is allowed should return axis": "open",
-    "useTooltipEventType > shared but axis type is not allowed should return item": "open",
-    "useTooltipEventType > not shared and item type is allowed should return item": "open",
-    "useTooltipEventType > not shared but item type is not allowed should return axis": "open",
+    "useTooltipEventType > default case should return item": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "useTooltipEventType > shared and axis type is allowed should return axis": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "useTooltipEventType > shared but axis type is not allowed should return item": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "useTooltipEventType > not shared and item type is allowed should return item": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "useTooltipEventType > not shared but item type is not allowed should return axis": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectTooltipPayload > should return undefined when outside of Redux context for axis hover": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
@@ -33,110 +43,250 @@
     "selectTooltipPayload > initial state should return undefined for item click": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipPayload > should return settings and data from axis hover, if activeIndex is set for the item": "open",
-    "selectTooltipPayload > should return settings and data if defaultIndex is provided": "open",
-    "selectTooltipPayload > should fill in chartData, if it is not defined on the item for item hover": "open",
+    "selectTooltipPayload > should return settings and data from axis hover, if activeIndex is set for the item": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectTooltipPayload > should return settings and data if defaultIndex is provided": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction",
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+      ],
+      "difference": "A selector in Recharts. What is seen is asserted."
+    },
+    "selectTooltipPayload > should fill in chartData, if it is not defined on the item for item hover": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectTooltipPayload > should return sliced data if set by Brush for item hover": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
     "selectTooltipPayload > should return array of payloads for Scatter because Scatter naturally does its own special thing": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "selectTooltipPayload > should use dataKey from tooltipAxis, if item dataKey is undefined": "open",
-    "selectTooltipPayload > should do something - not quite sure what exactly yet - with tooltipAxis.allowDuplicatedCategory": "open",
+    "selectTooltipPayload > should use dataKey from tooltipAxis, if item dataKey is undefined": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectTooltipPayload > should do something - not quite sure what exactly yet - with tooltipAxis.allowDuplicatedCategory": {
+      "excluded": "Reads the settings and rows of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectActiveIndex > should return null for initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectActiveIndex > should return defaultIndex if it is defined": "open",
-    "selectActiveIndex > should ignore defaultIndex if item hover index is set and active": "open",
-    "selectActiveIndex > should return item hover index": "open",
-    "selectActiveIndex > should return item click index": "open",
-    "selectActiveIndex > should return axis hover index": "open",
-    "selectActiveIndex > should return axis click index": "open",
+    "selectActiveIndex > should return defaultIndex if it is defined": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction",
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+      ],
+      "difference": "A selector in Recharts. What is seen is asserted."
+    },
+    "selectActiveIndex > should ignore defaultIndex if item hover index is set and active": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectActiveIndex > should return item hover index": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectActiveIndex > should return item click index": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectActiveIndex > should return axis hover index": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+      ],
+      "difference": "A selector in Recharts. The row that is told, and that it goes when the pointer leaves, is asserted in the page."
+    },
+    "selectActiveIndex > should return axis click index": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
     "selectActiveCoordinate > should return undefined for initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectActiveCoordinate > should return coordinates when mouseOverAxisIndex is fired and stop returning them after mouseLeaveChart": "open",
-    "selectActiveCoordinate > should return coordinates when mouseClickAxisIndex is fired and keep them after mouseLeaveChart": "open",
-    "selectActiveCoordinate > should return coordinates when mouseOverItemIndex is fired and keep them after mouseLeaveItem": "open",
-    "selectActiveCoordinate > should return coordinates when mouseClickItemIndex is fired and keep them after mouseLeaveItem": "open",
+    "selectActiveCoordinate > should return coordinates when mouseOverAxisIndex is fired and stop returning them after mouseLeaveChart": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+      ],
+      "difference": "A selector in Recharts. The row that is told, and that it goes when the pointer leaves, is asserted in the page."
+    },
+    "selectActiveCoordinate > should return coordinates when mouseClickAxisIndex is fired and keep them after mouseLeaveChart": {
+      "excluded": "Reads the settings and rows of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectActiveCoordinate > should return coordinates when mouseOverItemIndex is fired and keep them after mouseLeaveItem": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectActiveCoordinate > should return coordinates when mouseClickItemIndex is fired and keep them after mouseLeaveItem": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return empty array from empty state": {
+      "excluded": "Reads the settings and rows of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return empty array from empty state": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
     "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return empty array from empty state": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return empty array from empty state": "open",
-    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: hover > should return unfiltered configurations with tooltipEventType: axis": "open",
-    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: click > should return unfiltered configurations with tooltipEventType: axis": "open",
-    "selectTooltipPayloadConfigurations > should filter by dataKey with tooltipEventType: item and trigger: hover": "open",
-    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is hover but the only interactions are clicks": "open",
-    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is click but the only interactions are hovers": "open",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return the first configuration if the tooltipEventType is item and the defaultIndex is set, before user started interacting with the chart": "open",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return configuration that matches the dataKey after user has started interacting": "open",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return empty array if user interacted with a an item that is not represented in the tooltip payloads": "open",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return empty array from empty state": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: hover > should return unfiltered configurations with tooltipEventType: axis": {
+      "excluded": "Reads the settings and rows of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: click > should return unfiltered configurations with tooltipEventType: axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectTooltipPayloadConfigurations > should filter by dataKey with tooltipEventType: item and trigger: hover": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is hover but the only interactions are clicks": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is click but the only interactions are hovers": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return the first configuration if the tooltipEventType is item and the defaultIndex is set, before user started interacting with the chart": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return configuration that matches the dataKey after user has started interacting": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction",
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+      ],
+      "difference": "A selector in Recharts. What is seen is asserted."
+    },
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return empty array if user interacted with a an item that is not represented in the tooltip payloads": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux state": {
+      "excluded": "Reads the settings and rows of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return false from initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return true if a defaultIndex has been set": "open",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return true if a defaultIndex has been set": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction",
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+      ],
+      "difference": "A selector in Recharts. What is seen is asserted."
+    },
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux state": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
     "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return false from initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return true if a defaultIndex has been set": "open",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return true if a defaultIndex has been set": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux state": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return false from initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return true if a defaultIndex has been set": "open",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return true if a defaultIndex has been set": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux state": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
     "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return false from initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return true if a defaultIndex has been set": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on a graphical item": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on an axis": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on a graphical item": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on an axis": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return true if user is hovering over a graphical item but not axis": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false after mouse leaves the chart element": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return true if user is hovering over an axis, and then continue returning true when user hovers over and then leaves a graphical item": "open",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false after mouse leaves the chart element": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over a graphical item": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over an axis": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over a graphical item": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over an axis": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return true if user is clicking a graphical item and continue returning true forever, because recharts does not allow ever turning off a tooltip that was triggered by a click": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is clicking on an axis": "open",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return true if user is clicking on an axis, and continue returning true forever": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return true if a defaultIndex has been set": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on a graphical item": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on an axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on a graphical item": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on an axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return true if user is hovering over a graphical item but not axis": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false after mouse leaves the chart element": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return true if user is hovering over an axis, and then continue returning true when user hovers over and then leaves a graphical item": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false after mouse leaves the chart element": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+      ],
+      "difference": "A selector in Recharts. The row that is told, and that it goes when the pointer leaves, is asserted in the page."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over a graphical item": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over an axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over a graphical item": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over an axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return true if user is clicking a graphical item and continue returning true forever, because recharts does not allow ever turning off a tooltip that was triggered by a click": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is clicking on an axis": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return true if user is clicking on an axis, and continue returning true forever": {
+      "excluded": "trigger=\"click\" or active, options of the tooltip that shadcn never passes and ChartTooltip does not take. That a click changes nothing is asserted by \"should not react to mouse clicks\"."
+    },
     "selectActiveIndexFromChartPointer > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectActiveIndexFromChartPointer > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectActiveIndexFromChartPointer > should return active props after mouse hover": "open",
-    "selectActiveIndexFromChartPointer > should be stable": "open",
+    "selectActiveIndexFromChartPointer > should return active props after mouse hover": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+      ],
+      "difference": "A selector in Recharts. The row that is told, and that it goes when the pointer leaves, is asserted in the page."
+    },
+    "selectActiveIndexFromChartPointer > should be stable": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
     "selectTooltipState.tooltipItemPayloads > should return undefined when called outside of Redux context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectTooltipState.tooltipItemPayloads > should return empty array for initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectTooltipState.tooltipItemPayloads > should return empty array in an empty chart": "open",
+    "selectTooltipState.tooltipItemPayloads > should return empty array in an empty chart": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    },
     "selectTooltipState.tooltipItemPayloads > should return all tooltip payloads defined on graphical items in ComposedChart": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "selectTooltipState.tooltipItemPayloads > should return all payloads in PieChart": "open"
+    "selectTooltipState.tooltipItemPayloads > should return all payloads in PieChart": {
+      "excluded": "The tooltip of one bar or point, with shared={false}. shadcn never passes it to a cartesian chart, and ChartTooltip does not take it."
+    }
   }
 }

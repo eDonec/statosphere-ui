@@ -1,7 +1,11 @@
 {
   "source": "test/animation/JavascriptAnimate.progress.spec.tsx",
   "cases": {
-    "JavascriptAnimate progress > should call the function child with the current time": "open",
-    "JavascriptAnimate progress > when easing changes in the middle of the animation > should update the child with the new time and unfortunately it jumps in the middle": "open"
+    "JavascriptAnimate progress > should call the function child with the current time": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate progress > when easing changes in the middle of the animation > should update the child with the new time and unfortunately it jumps in the middle": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
   }
 }

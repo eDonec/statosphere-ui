@@ -133,3 +133,13 @@ export function More() {
     </div>
   );
 }
+
+export const Empty = () => (
+  <ChartContainer config={config} class="h-40 w-80">
+    <BarChart data={[]}>
+      <XAxis dataKey="x" />
+      <ChartTooltip content={<ChartTooltipContent />} />
+      <Bar dataKey="y" fill="var(--color-y)" />
+    </BarChart>
+  </ChartContainer>
+);

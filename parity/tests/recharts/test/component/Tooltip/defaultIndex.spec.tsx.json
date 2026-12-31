@@ -1,9 +1,15 @@
 {
   "source": "test/component/Tooltip/defaultIndex.spec.tsx",
   "cases": {
-    "defaultIndex > in BarChart > should select tooltip payload": "open",
-    "defaultIndex > in BarChart > should update the payload after mouse hover": "open",
-    "defaultIndex > in BarChart > should render tooltip before user interaction": "open",
+    "defaultIndex > in BarChart > should select tooltip payload": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "defaultIndex > in BarChart > should update the payload after mouse hover": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+    },
+    "defaultIndex > in BarChart > should render tooltip before user interaction": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
     "defaultIndex > in LineChart with multiple XAxes > should select tooltip axis ticks": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

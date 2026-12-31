@@ -1,14 +1,26 @@
 {
   "source": "test/chart/ComposedChart.spec.tsx",
   "cases": {
-    "<ComposedChart /> > Render 1 line, 1 area, 1bar in the ComposedChart": "open",
+    "<ComposedChart /> > Render 1 line, 1 area, 1bar in the ComposedChart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<ComposedChart /> > Render 1 bar, 1 dot when data has only one element": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<ComposedChart /> > MouseEnter ComposedChart should show tooltip, active dot, and cursor": "open",
-    "<ComposedChart /> > ComposedChart layout context > should provide viewBox": "open",
-    "<ComposedChart /> > ComposedChart layout context > should provide clipPathId": "open",
-    "<ComposedChart /> > ComposedChart layout context > should provide width": "open",
-    "<ComposedChart /> > ComposedChart layout context > should provide height": "open"
+    "<ComposedChart /> > MouseEnter ComposedChart should show tooltip, active dot, and cursor": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<ComposedChart /> > ComposedChart layout context > should provide viewBox": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<ComposedChart /> > ComposedChart layout context > should provide clipPathId": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<ComposedChart /> > ComposedChart layout context > should provide width": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<ComposedChart /> > ComposedChart layout context > should provide height": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    }
   }
 }

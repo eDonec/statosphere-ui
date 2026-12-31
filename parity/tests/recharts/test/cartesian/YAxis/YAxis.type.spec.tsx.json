@@ -1,13 +1,35 @@
 {
   "source": "test/cartesian/YAxis/YAxis.type.spec.tsx",
   "cases": {
-    "YAxis type > in vertical chart > with default type > should default to \"number\" type": "open",
-    "YAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"": "open",
-    "YAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"": "open",
-    "YAxis type > in vertical chart > with type=\"auto\" > should infer type as \"category\"": "open",
-    "YAxis type > in horizontal chart > with default type > should default to \"number\" type": "open",
-    "YAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"": "open",
-    "YAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"": "open",
-    "YAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"number\"": "open"
+    "YAxis type > in vertical chart > with default type > should default to \"number\" type": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "YAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "YAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip of a chart with bars across > follows the rows downwards",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "YAxis type > in vertical chart > with type=\"auto\" > should infer type as \"category\"": {
+      "excluded": "type=\"auto\", which shadcn never sets. The axis takes \"number\" or \"category\", and one that does not fit the layout is refused."
+    },
+    "YAxis type > in horizontal chart > with default type > should default to \"number\" type": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "YAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "YAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "YAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"number\"": {
+      "excluded": "type=\"auto\", which shadcn never sets. The axis takes \"number\" or \"category\", and one that does not fit the layout is refused."
+    }
   }
 }

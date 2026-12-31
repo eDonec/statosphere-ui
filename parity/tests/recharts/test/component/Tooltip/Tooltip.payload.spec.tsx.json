@@ -1,15 +1,39 @@
 {
   "source": "test/component/Tooltip/Tooltip.payload.spec.tsx",
   "cases": {
-    "Tooltip payload > as a child of AreaChart > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of AreaChart with XAxis > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of BarChart > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of LineChart > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of LineChart with data on graphical item > should render expected tooltip payload": "open",
+    "Tooltip payload > as a child of AreaChart > should render expected tooltip payload": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Mouse over the chart renders content"
+      ]
+    },
+    "Tooltip payload > as a child of AreaChart with XAxis > should render expected tooltip payload": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Mouse over the chart renders content"
+      ]
+    },
+    "Tooltip payload > as a child of BarChart > should render expected tooltip payload": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons"
+      ]
+    },
+    "Tooltip payload > as a child of LineChart > should render expected tooltip payload": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Mouse over the chart renders content",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Mouse over the chart renders content"
+      ]
+    },
+    "Tooltip payload > as a child of LineChart with data on graphical item > should render expected tooltip payload": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "Tooltip payload > as a child of vertical LineChart > should render expected tooltip payload": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip payload > as a child of ComposedChart > should render expected tooltip payload": "open",
+    "Tooltip payload > as a child of ComposedChart > should render expected tooltip payload": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Tooltip payload > as a child of FunnelChart > should render expected tooltip payload": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },

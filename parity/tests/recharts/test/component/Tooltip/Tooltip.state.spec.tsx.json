@@ -4,7 +4,11 @@
     "Tooltip state integration > with explicit settings > should publish its settings to Redux store": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip state integration > with default settings > should publish its settings to Redux store": "open",
-    "Tooltip state integration > with implicit settings > should read initial settings from Redux store": "open"
+    "Tooltip state integration > with default settings > should publish its settings to Redux store": {
+      "excluded": "Reads the settings of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "Tooltip state integration > with implicit settings > should read initial settings from Redux store": {
+      "excluded": "Reads the settings of the tooltip from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    }
   }
 }

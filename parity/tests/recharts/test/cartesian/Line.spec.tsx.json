@@ -7,12 +7,18 @@
     "<Line /> > Does not fall into infinite loop if strokeDasharray is 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Line /> > Can be rendered in custom component": "open",
+    "<Line /> > Can be rendered in custom component": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders chart when wrapped in a custom component"
+    },
     "<Line /> > Does not throw when dot is null": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Line /> > Does not render clip dot when clipDot is false": "open",
-    "<Line /> > Does render clip dot when clipDot is true": "open",
+    "<Line /> > Does not render clip dot when clipDot is false": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "<Line /> > Does render clip dot when clipDot is true": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
     "<Line /> > with explicit ID prop > should pass id prop to an element in the DOM": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -28,9 +34,15 @@
     "<Line /> > should report its ErrorBars to state in vertical chart": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "<Line /> > activeDot > Renders active dot when activeDot=true": "open",
-    "<Line /> > activeDot > Renders no active dot when activeDot=false": "open",
-    "<Line /> > activeDot > passes props to activeDot function": "open",
+    "<Line /> > activeDot > Renders active dot when activeDot=true": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display activeDot"
+    },
+    "<Line /> > activeDot > Renders no active dot when activeDot=false": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "<Line /> > activeDot > passes props to activeDot function": {
+      "excluded": "A function as activeDot. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
     "<Line /> > events > should fire onClick event when clicking on the line": {
       "excluded": "Event handlers on chart elements, never used."
     },

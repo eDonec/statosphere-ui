@@ -1,10 +1,45 @@
 {
   "source": "test-vr/tests/www/GettingStarted.spec-vr.tsx",
   "cases": {
-    "GettingStarted Step1": "open",
-    "GettingStarted Step2": "open",
-    "GettingStarted Step3": "open",
-    "GettingStarted Step4": "open",
-    "GettingStarted Step5": "open"
+    "GettingStarted Step1": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "GettingStarted Step2": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "GettingStarted Step3": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "GettingStarted Step4": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "GettingStarted Step5": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    }
   }
 }

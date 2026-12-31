@@ -1,24 +1,45 @@
 {
   "source": "test/cartesian/Bar.animation.spec.tsx",
   "cases": {
-    "Bar animation > with isAnimationActive=false > should render without animation": "open",
+    "Bar animation > with isAnimationActive=false > should render without animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
     "Bar animation > with isAnimationActive=false > should not call animation start or end callbacks": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "Bar animation > initial animation with simple props > should first render with no bars at all": "open",
+    "Bar animation > initial animation with simple props > should first render with no bars at all": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > bars grow from the line of zero"
+    },
     "Bar animation > initial animation with simple props > should call onAnimationStart callback when the animation begins": {
       "excluded": "Event handlers on chart elements, never used."
     },
     "Bar animation > initial animation with simple props > should call onAnimationEnd callback when the animation ends": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "Bar animation > initial animation with simple props > should animate bars": "open",
-    "Bar animation > when changing dataKey prop > interaction after initial animation completes > should animate bar heights": "open",
-    "Bar animation > when changing dataKey prop > interaction in the middle of the initial animation > should animate the bar heights from the intermediate state": "open",
-    "Bar animation > when the Bar has a key prop to force re-animation > should re-run the initial animation from the beginning": "open",
-    "Bar animation > tests that change data array > interaction after initial animation completes > should animate from 2 to 10 bars": "open",
-    "Bar animation > tests that change data array > interaction in the middle of the initial animation > should animate from 2 to 10 bars from the intermediate state": "open",
-    "Bar animation > when the bar element hides during the animation > should not crash when the bar hides during the animation": "open",
-    "Bar animation > when the bar element hides during the animation > should restart the animation from the beginning when the bar appears again": "open"
+    "Bar animation > initial animation with simple props > should animate bars": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > bars grow from the line of zero"
+    },
+    "Bar animation > when changing dataKey prop > interaction after initial animation completes > should animate bar heights": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > new values move the bars from where they are"
+    },
+    "Bar animation > when changing dataKey prop > interaction in the middle of the initial animation > should animate the bar heights from the intermediate state": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Bar animation > when the Bar has a key prop to force re-animation > should re-run the initial animation from the beginning": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Bar animation > tests that change data array > interaction after initial animation completes > should animate from 2 to 10 bars": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > labels of bars wait for the end, and new rows grow beside the old ones"
+    },
+    "Bar animation > tests that change data array > interaction in the middle of the initial animation > should animate from 2 to 10 bars from the intermediate state": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Bar animation > when the bar element hides during the animation > should not crash when the bar hides during the animation": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Bar animation > when the bar element hides during the animation > should restart the animation from the beginning when the bar appears again": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    }
   }
 }

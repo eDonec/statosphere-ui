@@ -1,11 +1,18 @@
 {
   "source": "test/cartesian/XAxis/XAxis.datatypes.spec.tsx",
   "cases": {
-    "XAxis with different data types > string data > should render string data correctly": "open",
-    "XAxis with different data types > number data > should render number data correctly": "open",
+    "XAxis with different data types > string data > should render string data correctly": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render string data correctly"
+    },
+    "XAxis with different data types > number data > should render number data correctly": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
     "XAxis with different data types > number data with time scale > should render number data with time scale correctly": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "XAxis with different data types > Date data > should render Date data correctly": "open"
+    "XAxis with different data types > Date data > should render Date data correctly": {
+      "excluded": "Objects of Date as categories, written by Date.toString(). The rows of a chart hold text and numbers here, because they travel to the browser as JSON. Charts of shadcn hold dates as text."
+    }
   }
 }

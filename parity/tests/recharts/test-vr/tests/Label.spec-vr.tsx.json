@@ -10,7 +10,9 @@
     "ReferenceArea > Label": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "ReferenceDot > Label": "open",
+    "ReferenceDot > Label": {
+      "excluded": "The Label of a cartesian chart, or one with value, a function or a list as content. shadcn uses Label only in the middle of a pie or on a radius axis, where it takes children or content as JSX, and those are asserted with the polar charts."
+    },
     "ReferenceLine > Label": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },

@@ -1,26 +1,68 @@
 {
   "source": "test/hooks/useActiveTooltipDataPoints.spec.tsx",
   "cases": {
-    "useActiveTooltipDataPoints > when called outside of a chart > should return undefined": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined before any interactions": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return data point after mouse hover": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should again return undefined after mouse leave": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined after click": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return data point before any interactions": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return new data point after mouse hover": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return undefined after mouse leave": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return the defaultIndex data point after click": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined before any interactions": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return data point after hover": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should continue returning the same payload after mouse leave": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined after click": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined before any interactions": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return data point after click": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should continue returning the same payload after mouse leave": "open",
-    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined after hover": "open",
-    "useActiveTooltipDataPoints > as a child of ScatterChart > should deduplicate the data points and return only one element": "open",
-    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items sharing the same data > should return one deduplicated data point": "open",
-    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items each with their own data > should return one data point for each graphical item": "open",
-    "useActiveTooltipDataPoints > when activeDot is defined as inline object > should render and show tooltip without infinite loop": "open"
+    "useActiveTooltipDataPoints > when called outside of a chart > should return undefined": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined before any interactions": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return data point after mouse hover": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should again return undefined after mouse leave": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined after click": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return data point before any interactions": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return new data point after mouse hover": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return undefined after mouse leave": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return the defaultIndex data point after click": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined before any interactions": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return data point after hover": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should continue returning the same payload after mouse leave": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined after click": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined before any interactions": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return data point after click": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should continue returning the same payload after mouse leave": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined after hover": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of ScatterChart > should deduplicate the data points and return only one element": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items sharing the same data > should return one deduplicated data point": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items each with their own data > should return one data point for each graphical item": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "useActiveTooltipDataPoints > when activeDot is defined as inline object > should render and show tooltip without infinite loop": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    }
   }
 }

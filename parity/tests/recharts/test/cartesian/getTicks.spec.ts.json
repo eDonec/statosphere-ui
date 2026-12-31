@@ -1,10 +1,18 @@
 {
   "source": "test/cartesian/getTicks.spec.ts",
   "cases": {
-    "getTicks > ticks are always shown if there is space > preserveEnd": "open",
-    "getTicks > ticks are always shown if there is space > preserveStart": "open",
-    "getTicks > ticks are shown if there is space when displayed at an angle > preserveEnd": "open",
-    "getTicks > ticks are shown if there is space when displayed at an angle > preserveStart": "open",
+    "getTicks > ticks are always shown if there is space > preserveEnd": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > ticks are always shown if there is space"
+    },
+    "getTicks > ticks are always shown if there is space > preserveStart": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
+    "getTicks > ticks are shown if there is space when displayed at an angle > preserveEnd": {
+      "excluded": "Labels at an angle. No chart of shadcn turns them, and the axis takes no angle."
+    },
+    "getTicks > ticks are shown if there is space when displayed at an angle > preserveStart": {
+      "excluded": "Labels at an angle. No chart of shadcn turns them, and the axis takes no angle."
+    },
     "getTicks > The interval is respected > interval 7 works": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -17,16 +25,24 @@
     "getTicks > The interval is respected > interval 0 works": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getTicks > The interval is respected > interval preserveStartEnd works": "open",
-    "getTicks > The interval is respected > interval preserveStart works": "open",
-    "getTicks > The interval is respected > interval preserveEnd works": "open",
+    "getTicks > The interval is respected > interval preserveStartEnd works": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd"
+    },
+    "getTicks > The interval is respected > interval preserveStart works": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
+    "getTicks > The interval is respected > interval preserveEnd works": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks end with interval = preserveEnd"
+    },
     "getTicks > The interval is respected > interval equidistantPreserveStart works": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "getTicks > The interval is respected > interval -1 works": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getTicks > The interval is respected > interval undefined works": "open",
+    "getTicks > The interval is respected > interval undefined works": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
     "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 20": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

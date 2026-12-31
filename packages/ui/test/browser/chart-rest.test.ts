@@ -145,3 +145,15 @@ test.describe("ResponsiveContainer", () => {
     expect(before[0]![0]).toBe(Math.floor((400 / 6) * 0.8));
   });
 });
+
+test("a chart without rows opens no tooltip", async ({ page, visit }) => {
+  await visit("chart-rest/Empty");
+  const pane = page.getByRole("status", { includeHidden: true });
+  const { x, y, width, height } = (await page.getByRole("application").boundingBox())!;
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await expect(pane).toBeHidden();
+  await page.getByRole("application").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(pane).toBeHidden();
+  await expect(page.locator(".recharts-tooltip-cursor")).toBeHidden();
+});

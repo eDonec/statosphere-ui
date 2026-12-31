@@ -1,47 +1,131 @@
 {
   "source": "test/hooks/useAxisDomain.spec.tsx",
   "cases": {
-    "axis domain hooks > in simple chart > should select XAxis categorical domain": "open",
-    "axis domain hooks > in simple chart > should select YAxis numerical domain": "open",
-    "axis domain hooks > in simple chart > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > in simple chart > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with explicit axis IDs > should select XAxis categorical domain with explicit ID": "open",
-    "axis domain hooks > with explicit axis IDs > should select YAxis numerical domain with explicit ID": "open",
-    "axis domain hooks > with explicit axis IDs > should return default XAxis domain when called without ID": "open",
-    "axis domain hooks > with explicit axis IDs > should return default YAxis domain when called without ID": "open",
-    "axis domain hooks > with explicit axis IDs > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with explicit axis IDs > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with explicit XAxis with dataKey > should select XAxis categorical domain with dataKey": "open",
-    "axis domain hooks > with explicit XAxis with dataKey > should select YAxis numerical domain": "open",
-    "axis domain hooks > with explicit XAxis with dataKey > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with explicit XAxis with dataKey > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should select XAxis numerical domain with dataKey": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should select YAxis numerical domain": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with numerical type axis > should select XAxis numerical domain with dataKey": "open",
-    "axis domain hooks > with numerical type axis > should select YAxis numerical domain": "open",
-    "axis domain hooks > with numerical type axis > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with numerical type axis > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with numerical type axis but categorical dataKey > should select XAxis categorical domain with dataKey": "open",
-    "axis domain hooks > with numerical type axis but categorical dataKey > should select YAxis numerical domain": "open",
-    "axis domain hooks > with numerical type axis but categorical dataKey > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with numerical type axis but categorical dataKey > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > in vertical chart > should select XAxis numerical domain": "open",
-    "axis domain hooks > in vertical chart > should select YAxis categorical domain": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should select XAxis numerical domain with dataKey": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should select YAxis numerical domain": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should select XAxis numerical domain with dataKey": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should select YAxis numerical domain": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should return default domain when passed an invalid xAxisId": "open",
-    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should return default domain when passed an invalid yAxisId": "open",
-    "axis domain hooks > with custom domain > should select XAxis categorical domain with explicit domain": "open",
-    "axis domain hooks > with custom domain > should select YAxis numerical domain": "open",
-    "axis domain hooks > with data filtered by a brush, when used outside the brush panorama > should select XAxis categorical domain with brush applied": "open",
-    "axis domain hooks > with data filtered by a brush, when used outside the brush panorama > should select YAxis numerical domain with brush applied": "open",
-    "axis domain hooks > with data filtered by a brush, when used inside the brush panorama > should select XAxis categorical domain with brush applied": "open",
-    "axis domain hooks > with data filtered by a brush, when used inside the brush panorama > should select YAxis numerical domain with brush applied": "open"
+    "axis domain hooks > in simple chart > should select XAxis categorical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > in simple chart > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > in simple chart > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > in simple chart > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should select XAxis categorical domain with explicit ID": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should select YAxis numerical domain with explicit ID": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should return default XAxis domain when called without ID": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should return default YAxis domain when called without ID": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit axis IDs > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with dataKey > should select XAxis categorical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with dataKey > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with dataKey > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with dataKey > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should select XAxis numerical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis > should select XAxis numerical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis but categorical dataKey > should select XAxis categorical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis but categorical dataKey > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis but categorical dataKey > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with numerical type axis but categorical dataKey > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > in vertical chart > should select XAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > in vertical chart > should select YAxis categorical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should select XAxis numerical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey with duplicates, with allowDuplicatedCategory=false > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should select XAxis numerical domain with dataKey": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should return default domain when passed an invalid xAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with explicit XAxis with numerical dataKey without duplicates > should return default domain when passed an invalid yAxisId": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with custom domain > should select XAxis categorical domain with explicit domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with custom domain > should select YAxis numerical domain": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with data filtered by a brush, when used outside the brush panorama > should select XAxis categorical domain with brush applied": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with data filtered by a brush, when used outside the brush panorama > should select YAxis numerical domain with brush applied": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with data filtered by a brush, when used inside the brush panorama > should select XAxis categorical domain with brush applied": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis domain hooks > with data filtered by a brush, when used inside the brush panorama > should select YAxis numerical domain with brush applied": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    }
   }
 }

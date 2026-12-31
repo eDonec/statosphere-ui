@@ -1,10 +1,14 @@
 {
   "source": "test-vr/tests/www/CustomAxisTicks.spec-vr.tsx",
   "cases": {
-    "AxisTicksPlayground with linear scale": "open",
+    "AxisTicksPlayground with linear scale": {
+      "excluded": "A number axis below a line, with a scale and niceTicks to choose. No chart of shadcn has one, and the build refuses the axis."
+    },
     "AxisTicksPlayground with symlog scale": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "CustomAxisTicks": "open"
+    "CustomAxisTicks": {
+      "excluded": "A number axis below a line, with a scale and niceTicks to choose. No chart of shadcn has one, and the build refuses the axis."
+    }
   }
 }

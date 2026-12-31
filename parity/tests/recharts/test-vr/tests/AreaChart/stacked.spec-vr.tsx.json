@@ -1,9 +1,27 @@
 {
   "source": "test-vr/tests/AreaChart/stacked.spec-vr.tsx",
   "cases": {
-    "data on chart root": "open",
-    "single data array": "open",
-    "single data array without XAxis dataKey": "open",
+    "data on chart root": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "single data array": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "single data array without XAxis dataKey": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
     "multiple data arrays, exclusive dataKey": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

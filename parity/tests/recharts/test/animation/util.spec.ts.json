@@ -1,16 +1,38 @@
 {
   "source": "test/animation/util.spec.ts",
   "cases": {
-    "getDashCase > should convert camelCase to dash-case": "open",
-    "getTransitionVal > should return correct transition string for multiple props": "open",
-    "getTransitionVal > should handle empty props array": "open",
-    "getTransitionVal > should handle numeric and string duration": "open",
-    "getIntersectionKeys > should return keys present in both objects": "open",
-    "getIntersectionKeys > should return empty array if no intersection": "open",
-    "getIntersectionKeys > should return all keys if objects have same keys": "open",
-    "getIntersectionKeys > should handle empty objects": "open",
-    "mapObject > should map values using provided function": "open",
-    "mapObject > should do nothing on an empty object": "open",
-    "mapObject > should allow mapping keys to undefined": "open"
+    "getDashCase > should convert camelCase to dash-case": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should return correct transition string for multiple props": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should handle empty props array": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should handle numeric and string duration": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return keys present in both objects": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return empty array if no intersection": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return all keys if objects have same keys": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should handle empty objects": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should map values using provided function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should do nothing on an empty object": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should allow mapping keys to undefined": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
   }
 }

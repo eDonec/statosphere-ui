@@ -1,20 +1,102 @@
 {
   "source": "test/chart/AreaChart.stacked.spec.tsx",
   "cases": {
-    "AreaChart stacked > with single data array > should select displayed data": "open",
-    "AreaChart stacked > with single data array > should select stack groups for all areas": "open",
-    "AreaChart stacked > with single data array > should select data stacks for the first area": "open",
-    "AreaChart stacked > with single data array > should select data stacks for the second area": "open",
-    "AreaChart stacked > with single data array > should select points for the first area": "open",
-    "AreaChart stacked > with single data array > should select points for the second area": "open",
-    "AreaChart stacked > with single data array > should render three stacked areas": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select displayed data": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select stack groups for all areas": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the first area": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the second area": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the first area": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the second area": "open",
-    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should render three stacked areas": "open",
+    "AreaChart stacked > with single data array > should select displayed data": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should select stack groups for all areas": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should select data stacks for the first area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should select data stacks for the second area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should select points for the first area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should select points for the second area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array > should render three stacked areas": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > renders a stacked chart when stackId is a number"
+      ]
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select displayed data": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select stack groups for all areas": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the first area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the second area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the first area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the second area": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the paths are asserted."
+    },
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should render three stacked areas": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > renders a stacked chart when stackId is a number"
+      ]
+    },
     "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select displayed data": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

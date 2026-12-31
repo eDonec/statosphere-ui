@@ -22,7 +22,12 @@
     "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectDisplayedStackedData": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > getStackedData": "open",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > getStackedData": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart.test.ts > Chart > a stacked bar stands on the one below"
+      ]
+    },
     "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should render bars": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
@@ -44,7 +49,12 @@
     "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectDisplayedStackedData": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > getStackedData": "open",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > getStackedData": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart.test.ts > Chart > a stacked bar stands on the one below"
+      ]
+    },
     "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should render bars": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
@@ -66,6 +76,11 @@
     "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectDisplayedStackedData": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > getStackedData": "open"
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > getStackedData": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart.test.ts > Chart > a stacked bar stands on the one below"
+      ]
+    }
   }
 }

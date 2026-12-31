@@ -7,7 +7,11 @@
     "selectArea > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectArea > when in Area chart > should return points and baseline and inRange, and stay stable after re-render": "open",
-    "selectArea > after re-render with different dataKey > should select one more time": "open"
+    "selectArea > when in Area chart > should return points and baseline and inRange, and stay stable after re-render": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectArea > after re-render with different dataKey > should select one more time": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
   }
 }

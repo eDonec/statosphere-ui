@@ -1,21 +1,41 @@
 {
   "source": "test/animation/CSSTransitionAnimate.timing.spec.tsx",
   "cases": {
-    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call children function with animated style": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call children function with animated style": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
     "CSSTransitionAnimate timing > with animation steps as strings > test using vi fake timers > should call onAnimationEnd at the end of the animation": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call children function with animated style": "open",
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call children function with animated style": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
     "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should call onAnimationStart and onAnimationEnd": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should add items to the animation queue on start, and call stop on unmount": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation if canBegin is false, and render with starting state": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should go straight to final state when isActive is false, and do not pass any transition": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via rerender": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via button click": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should rerender with the final state when isActive is false": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation on rerender if canBegin is false": "open",
-    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should start animation on rerender if canBegin changes from false to true": "open"
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should add items to the animation queue on start, and call stop on unmount": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation if canBegin is false, and render with starting state": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should go straight to final state when isActive is false, and do not pass any transition": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via rerender": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should restart animation when isActive changes to true via button click": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should rerender with the final state when isActive is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should not start animation on rerender if canBegin is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "CSSTransitionAnimate timing > with animation steps as strings > test using MockTimeoutController > should start animation on rerender if canBegin changes from false to true": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
   }
 }

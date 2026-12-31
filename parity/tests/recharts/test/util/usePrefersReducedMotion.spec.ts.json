@@ -1,9 +1,19 @@
 {
   "source": "test/util/usePrefersReducedMotion.spec.ts",
   "cases": {
-    "prefers-reduced-motion query is not supported": "open",
-    "prefers-reduced-motion query is supported and matches": "open",
-    "prefers-reduced-motion query is supported and does not match": "open",
-    "in SSR should return false": "open"
+    "prefers-reduced-motion query is not supported": {
+      "excluded": "What the hook answers where there is no matchMedia. The stylesheet asks the media query itself, so no script does."
+    },
+    "prefers-reduced-motion query is supported and matches": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "A hook in Recharts, a media query in the stylesheet here. It is asserted in the page, both ways."
+    },
+    "prefers-reduced-motion query is supported and does not match": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "A hook in Recharts, a media query in the stylesheet here. It is asserted in the page, both ways."
+    },
+    "in SSR should return false": {
+      "excluded": "What the hook answers where there is no matchMedia. The stylesheet asks the media query itself, so no script does."
+    }
   }
 }

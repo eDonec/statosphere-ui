@@ -1,13 +1,27 @@
 {
   "source": "test/component/Tooltip/Tooltip.visibility.spec.tsx",
   "cases": {
-    "Tooltip visibility > as a child of AreaChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of AreaChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of AreaChart > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of AreaChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of AreaChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of AreaChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of AreaChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of AreaChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of AreaChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of AreaChart > Mouse over element .recharts-wrapper renders content": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Mouse over the chart renders content"
+    },
+    "Tooltip visibility > as a child of AreaChart > Should move when the mouse moves": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Should move when the mouse moves"
+    },
+    "Tooltip visibility > as a child of AreaChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should show the tooltip on touch, and keep it when the finger leaves"
+    },
+    "Tooltip visibility > as a child of AreaChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "Tooltip visibility > as a child of AreaChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of AreaChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -20,17 +34,39 @@
     "Tooltip visibility > as a child of AreaChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of AreaChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of BarChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of BarChart > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of BarChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of BarChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of BarChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of BarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of AreaChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should render the Tooltip only while in the chart"
+    },
+    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should ignore invalid defaultIndex value"
+    },
+    "Tooltip visibility > as a child of AreaChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should show the last item when defaultIndex is same or larger than the data.length"
+    },
+    "Tooltip visibility > as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of BarChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of BarChart > Mouse over element .recharts-wrapper renders content": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content"
+    },
+    "Tooltip visibility > as a child of BarChart > Should move when the mouse moves": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+    },
+    "Tooltip visibility > as a child of BarChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should show the tooltip on touch, and keep it when the finger leaves"
+    },
+    "Tooltip visibility > as a child of BarChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "Tooltip visibility > as a child of BarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of BarChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -43,17 +79,39 @@
     "Tooltip visibility > as a child of BarChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of BarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of BarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+    },
+    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should ignore invalid defaultIndex value"
+    },
+    "Tooltip visibility > as a child of BarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should show the last item when defaultIndex is same or larger than the data.length"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > Mouse over element .recharts-wrapper renders content": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Mouse over the chart renders content"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > Should move when the mouse moves": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > Should move when the mouse moves"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should show the tooltip on touch, and keep it when the finger leaves"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of horizontal LineChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -66,10 +124,18 @@
     "Tooltip visibility > as a child of horizontal LineChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of horizontal LineChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
+    "Tooltip visibility > as a child of horizontal LineChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should render the Tooltip only while in the chart"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should ignore invalid defaultIndex value"
+    },
+    "Tooltip visibility > as a child of horizontal LineChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should show the last item when defaultIndex is same or larger than the data.length"
+    },
     "Tooltip visibility > as a child of vertical LineChart > Without an event, the tooltip wrapper is rendered but not visible": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -115,13 +181,27 @@
     "Tooltip visibility > as a child of vertical LineChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of ComposedChart with Area > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of ComposedChart with Area > Without an event, the tooltip wrapper is rendered but not visible": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > No content is rendered without an explicit event": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > Mouse over element .recharts-wrapper renders content": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > Should move when the mouse moves": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > should move tooltip onTouchMove with active tooltip index 0": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > should render customized tooltip when content is set to be a react element": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Tooltip visibility > as a child of ComposedChart with Area > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -134,17 +214,39 @@
     "Tooltip visibility > as a child of ComposedChart with Area > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of ComposedChart with Area > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of ComposedChart with Area > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Area > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > Without an event, the tooltip wrapper is rendered but not visible": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > No content is rendered without an explicit event": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > Mouse over element .recharts-wrapper renders content": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > Should move when the mouse moves": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > should move tooltip onTouchMove with active tooltip index 0": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > should render customized tooltip when content is set to be a react element": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Tooltip visibility > as a child of ComposedChart with Bar > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -157,17 +259,39 @@
     "Tooltip visibility > as a child of ComposedChart with Bar > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of ComposedChart with Bar > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of ComposedChart with Bar > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Bar > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > Without an event, the tooltip wrapper is rendered but not visible": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > No content is rendered without an explicit event": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > Mouse over element .recharts-wrapper renders content": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > Should move when the mouse moves": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > should move tooltip onTouchMove with active tooltip index 0": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > should render customized tooltip when content is set to be a react element": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Tooltip visibility > as a child of ComposedChart with Line > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -180,10 +304,18 @@
     "Tooltip visibility > as a child of ComposedChart with Line > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of ComposedChart with Line > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
+    "Tooltip visibility > as a child of ComposedChart with Line > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Tooltip visibility > as a child of ComposedChart with Line > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Tooltip visibility > as a child of FunnelChart > Without an event, the tooltip wrapper is rendered but not visible": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -585,16 +717,28 @@
     "Tooltip visibility > defaultIndex can be updated by parent control": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "Active element visibility > as a child of AreaChart > should display activeDot": "open",
-    "Active element visibility > as a child of horizontal LineChart > should display activeDot": "open",
+    "Active element visibility > as a child of AreaChart > should display activeDot": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+    },
+    "Active element visibility > as a child of horizontal LineChart > should display activeDot": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display activeDot"
+    },
     "Active element visibility > as a child of vertical LineChart > should display activeDot": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Active element visibility > as a child of ComposedChart with Area > should display activeDot": "open",
-    "Active element visibility > as a child of ComposedChart with Line > should display activeDot": "open",
+    "Active element visibility > as a child of ComposedChart with Area > should display activeDot": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Active element visibility > as a child of ComposedChart with Line > should display activeDot": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Active element visibility > as a child of RadarChart > should display activeDot": "open",
-    "Active element visibility > as a child of BarChart > should not display activeDot": "open",
-    "Active element visibility > as a child of ComposedChart with Bar > should not display activeDot": "open",
+    "Active element visibility > as a child of BarChart > should not display activeDot": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should not display activeDot"
+    },
+    "Active element visibility > as a child of ComposedChart with Bar > should not display activeDot": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Active element visibility > as a child of PieChart > should not display activeDot": "open",
     "Active element visibility > as a child of RadialBarChart > should not display activeDot": "open",
     "Active element visibility > as a child of Sankey > should not display activeDot": {
@@ -609,22 +753,42 @@
     "Active element visibility > as a child of Treemap > should not display activeDot": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "Cursor visibility > as a child of AreaChart > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of AreaChart > should not display cursor when cursor=false": "open",
-    "Cursor visibility > as a child of BarChart > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of BarChart > should not display cursor when cursor=false": "open",
-    "Cursor visibility > as a child of horizontal LineChart > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of horizontal LineChart > should not display cursor when cursor=false": "open",
+    "Cursor visibility > as a child of AreaChart > should display cursor inside of the SVG": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart"
+    },
+    "Cursor visibility > as a child of AreaChart > should not display cursor when cursor=false": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "Cursor visibility > as a child of BarChart > should display cursor inside of the SVG": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart"
+    },
+    "Cursor visibility > as a child of BarChart > should not display cursor when cursor=false": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
+    "Cursor visibility > as a child of horizontal LineChart > should display cursor inside of the SVG": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+    },
+    "Cursor visibility > as a child of horizontal LineChart > should not display cursor when cursor=false": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+    },
     "Cursor visibility > as a child of vertical LineChart > should display cursor inside of the SVG": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Cursor visibility > as a child of vertical LineChart > should not display cursor when cursor=false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Cursor visibility > as a child of ComposedChart with Area > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of ComposedChart with Area > should not display cursor when cursor=false": "open",
-    "Cursor visibility > as a child of ComposedChart with Line > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of ComposedChart with Line > should not display cursor when cursor=false": "open",
+    "Cursor visibility > as a child of ComposedChart with Area > should display cursor inside of the SVG": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Cursor visibility > as a child of ComposedChart with Area > should not display cursor when cursor=false": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Cursor visibility > as a child of ComposedChart with Line > should display cursor inside of the SVG": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "Cursor visibility > as a child of ComposedChart with Line > should not display cursor when cursor=false": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "Cursor visibility > as a child of RadarChart > should display cursor inside of the SVG": "open",
     "Cursor visibility > as a child of RadarChart > should not display cursor when cursor=false": "open"
   }

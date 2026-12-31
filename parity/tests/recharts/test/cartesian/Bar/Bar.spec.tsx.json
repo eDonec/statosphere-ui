@@ -1,22 +1,54 @@
 {
   "source": "test/cartesian/Bar/Bar.spec.tsx",
   "cases": {
-    "<Bar /> as a child of ComposedChart > should render rectangles in horizontal Bar": "open",
-    "<Bar /> as a child of ComposedChart > should render rectangles when wrapped in custom Component": "open",
-    "<Bar /> as a child of ComposedChart > should render rectangles in vertical Bar": "open",
-    "<Bar /> as a child of ComposedChart > Don't render any rectangle when data is empty": "open",
-    "<Bar /> as a child of ComposedChart > with explicit ID prop > should pass id prop to an element in the DOM": "open",
-    "<Bar /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars wider in horizontal chart": "open",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars narrower in horizontal chart": "open",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars taller in vertical chart": "open",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars shorter in vertical chart": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": "open",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set in vertical chart": "open",
+    "<Bar /> as a child of ComposedChart > should render rectangles in horizontal Bar": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > should render rectangles when wrapped in custom Component": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > should render rectangles in vertical Bar": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > Don't render any rectangle when data is empty": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > with explicit ID prop > should pass id prop to an element in the DOM": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > barSize > should make bars wider in horizontal chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > barSize > should make bars narrower in horizontal chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > barSize > should make bars taller in vertical chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > barSize > should make bars shorter in vertical chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set in vertical chart": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<Bar /> as a child of ComposedChart > With background > Will create a background Rectangle with the passed in props": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -26,14 +58,30 @@
     "<Bar /> as a child of ComposedChart > With background > should pass props to the custom background function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Bar /> as a child of ComposedChart > label > as boolean > should draw default labels when label = true": "open",
-    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels while animating": "open",
-    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels when label = false": "open",
-    "<Bar /> as a child of ComposedChart > label > as svg properties object > should draw labels and add extra props from the object": "open",
-    "<Bar /> as a child of ComposedChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": "open",
-    "<Bar /> as a child of ComposedChart > label > as function > should pass props to the label function": "open",
-    "<Bar /> as a child of ComposedChart > label > as function > should render what the label function returned": "open",
-    "<Bar /> as a child of ComposedChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": "open",
+    "<Bar /> as a child of ComposedChart > label > as boolean > should draw default labels when label = true": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels while animating": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels when label = false": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as svg properties object > should draw labels and add extra props from the object": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as function > should pass props to the label function": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as function > should render what the label function returned": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of ComposedChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": {
+      "excluded": "A function or an element as label. No area, bar or line of shadcn has one: LabelList takes the place, the look and a formatter for the text."
+    },
     "<Bar /> as a child of ComposedChart > minPointSize > should pass props to the minPointSize function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -52,23 +100,57 @@
     "<Bar /> as a child of ComposedChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Bar /> as a child of ComposedChart > state integration > should report default props to redux state": "open",
-    "<Bar /> as a child of BarChart > should render rectangles in horizontal Bar": "open",
-    "<Bar /> as a child of BarChart > should render rectangles when wrapped in custom Component": "open",
-    "<Bar /> as a child of BarChart > should render rectangles in vertical Bar": "open",
-    "<Bar /> as a child of BarChart > Don't render any rectangle when data is empty": "open",
-    "<Bar /> as a child of BarChart > with explicit ID prop > should pass id prop to an element in the DOM": "open",
-    "<Bar /> as a child of BarChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
-    "<Bar /> as a child of BarChart > barSize > should make bars wider in horizontal chart": "open",
-    "<Bar /> as a child of BarChart > barSize > should make bars narrower in horizontal chart": "open",
-    "<Bar /> as a child of BarChart > barSize > should make bars taller in vertical chart": "open",
-    "<Bar /> as a child of BarChart > barSize > should make bars shorter in vertical chart": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": "open",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set in vertical chart": "open",
+    "<Bar /> as a child of ComposedChart > state integration > should report default props to redux state": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Bar /> as a child of BarChart > should render rectangles in horizontal Bar": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should render rectangles in horizontal Bar"
+    },
+    "<Bar /> as a child of BarChart > should render rectangles when wrapped in custom Component": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should render rectangles when wrapped in custom Component"
+    },
+    "<Bar /> as a child of BarChart > should render rectangles in vertical Bar": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should render rectangles in vertical Bar"
+    },
+    "<Bar /> as a child of BarChart > Don't render any rectangle when data is empty": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > Don't render any rectangle when data is empty"
+    },
+    "<Bar /> as a child of BarChart > with explicit ID prop > should pass id prop to an element in the DOM": {
+      "excluded": "Asserts an id that React makes up or passes on for a clip path. There is no clip path with an id here."
+    },
+    "<Bar /> as a child of BarChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": {
+      "excluded": "Asserts an id that React makes up or passes on for a clip path. There is no clip path with an id here."
+    },
+    "<Bar /> as a child of BarChart > barSize > should make bars wider in horizontal chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should make bars wider in horizontal chart"
+    },
+    "<Bar /> as a child of BarChart > barSize > should make bars narrower in horizontal chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should make bars narrower in horizontal chart"
+    },
+    "<Bar /> as a child of BarChart > barSize > should make bars taller in vertical chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should make bars taller in vertical chart"
+    },
+    "<Bar /> as a child of BarChart > barSize > should make bars shorter in vertical chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should make bars shorter in vertical chart"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should do nothing if bars are already smaller than the maxBarSize"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should change all bars width when bars are larger than the maxBarSize"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should do nothing if barSize is set"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should do nothing in vertical chart if all bars are smaller than the maxBarSize"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should change all bars height in vertical chart if all bars are larger than the maxBarSize"
+    },
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set in vertical chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should do nothing if barSize is set in vertical chart"
+    },
     "<Bar /> as a child of BarChart > With background > Will create a background Rectangle with the passed in props": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -78,14 +160,35 @@
     "<Bar /> as a child of BarChart > With background > should pass props to the custom background function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Bar /> as a child of BarChart > label > as boolean > should draw default labels when label = true": "open",
-    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels while animating": "open",
-    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels when label = false": "open",
-    "<Bar /> as a child of BarChart > label > as svg properties object > should draw labels and add extra props from the object": "open",
-    "<Bar /> as a child of BarChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": "open",
-    "<Bar /> as a child of BarChart > label > as function > should pass props to the label function": "open",
-    "<Bar /> as a child of BarChart > label > as function > should render what the label function returned": "open",
-    "<Bar /> as a child of BarChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": "open",
+    "<Bar /> as a child of BarChart > label > as boolean > should draw default labels when label = true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+      ],
+      "difference": "shadcn puts LabelList into the part in place of label."
+    },
+    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels while animating": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > labels of bars wait for the end, and new rows grow beside the old ones"
+    },
+    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels when label = false": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should render rectangles in horizontal Bar",
+      "difference": "Without LabelList a bar has no label."
+    },
+    "<Bar /> as a child of BarChart > label > as svg properties object > should draw labels and add extra props from the object": {
+      "excluded": "The label prop with an object or a function. No bar chart of shadcn has it: LabelList takes the look of the text, its place and a formatter."
+    },
+    "<Bar /> as a child of BarChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": {
+      "excluded": "The label prop with an object or a function. No bar chart of shadcn has it: LabelList takes the look of the text, its place and a formatter."
+    },
+    "<Bar /> as a child of BarChart > label > as function > should pass props to the label function": {
+      "excluded": "The label prop with an object or a function. No bar chart of shadcn has it: LabelList takes the look of the text, its place and a formatter."
+    },
+    "<Bar /> as a child of BarChart > label > as function > should render what the label function returned": {
+      "excluded": "The label prop with an object or a function. No bar chart of shadcn has it: LabelList takes the look of the text, its place and a formatter."
+    },
+    "<Bar /> as a child of BarChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": {
+      "excluded": "A function or an element as label. No area, bar or line of shadcn has one: LabelList takes the place, the look and a formatter for the text."
+    },
     "<Bar /> as a child of BarChart > minPointSize > should pass props to the minPointSize function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -104,7 +207,9 @@
     "<Bar /> as a child of BarChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Bar /> as a child of BarChart > state integration > should report default props to redux state": "open",
+    "<Bar /> as a child of BarChart > state integration > should report default props to redux state": {
+      "excluded": "Reads the settings of the bars from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "<Bar /> as a child of ComposedChart > legendType > should render legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },

@@ -1,7 +1,11 @@
 {
   "source": "test-vr/tests/www/ZIndex.spec-vr.tsx",
   "cases": {
-    "ZIndex PrahaMetro": "open",
-    "ShadowDomExample": "open"
+    "ZIndex PrahaMetro": {
+      "excluded": "Lines on two number axes with turned labels, or a chart inside a shadow root. No chart of shadcn has either."
+    },
+    "ShadowDomExample": {
+      "excluded": "Lines on two number axes with turned labels, or a chart inside a shadow root. No chart of shadcn has either."
+    }
   }
 }

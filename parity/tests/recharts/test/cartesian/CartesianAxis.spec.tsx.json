@@ -1,25 +1,67 @@
 {
   "source": "test/cartesian/CartesianAxis.spec.tsx",
   "cases": {
-    "<CartesianAxis /> > Renders 5 ticks in simple CartesianAxis": "open",
-    "<CartesianAxis /> > Renders no ticks in simple CartesianAxis": "open",
-    "<CartesianAxis /> > Renders ticks when interval=\"preserveStartEnd\"": "open",
-    "<CartesianAxis /> > gets font states from its ComputedStyle": "open",
-    "<CartesianAxis /> > Renders ticks when interval=\"preserveStart\"": "open",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation top": "open",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation left": "open",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation right": "open",
-    "<CartesianAxis /> > Renders label when label is a function": "open",
-    "<CartesianAxis /> > Renders label when label is a react element": "open",
-    "<CartesianAxis /> > Render customized ticks when tick is set to be a ReactElement": "open",
+    "<CartesianAxis /> > Renders 5 ticks in simple CartesianAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+      ]
+    },
+    "<CartesianAxis /> > Renders no ticks in simple CartesianAxis": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Render no ticks if type is category and data is empty"
+    },
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStartEnd\"": {
+      "covered": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd"
+    },
+    "<CartesianAxis /> > gets font states from its ComputedStyle": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStart\"": {
+      "excluded": "interval=\"preserveStart\". No chart of shadcn has it: the axis takes \"preserveEnd\" and \"preserveStartEnd\"."
+    },
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation top": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis stands on the other side",
+      "difference": "The side is asserted by the room that the axis takes there."
+    },
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation left": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+      ]
+    },
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation right": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis stands on the other side",
+      "difference": "The side is asserted by the room that the axis takes there."
+    },
+    "<CartesianAxis /> > Renders label when label is a function": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Renders label when label is a react element": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a ReactElement": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
     "<CartesianAxis /> > Render customized ticks when ticks is an array of strings and interval is 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianAxis /> > Render customized ticks when tick is set to be a function": "open",
-    "<CartesianAxis /> > Renders no ticks when tick is set to false": "open",
-    "<CartesianAxis /> > Renders additional classname when passed via tick options": "open",
-    "<CartesianAxis /> > Renders with merged className when customized tick is provided": "open",
-    "<CartesianAxis /> > Respects user-provided textAnchor prop on horizontal axis": "open",
-    "<CartesianAxis /> > Uses default textAnchor when not provided": "open"
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a function": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Renders no ticks when tick is set to false": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Renders additional classname when passed via tick options": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Renders with merged className when customized tick is provided": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Respects user-provided textAnchor prop on horizontal axis": {
+      "excluded": "The bare axis outside a chart, or its label, tick, font and textAnchor props. shadcn uses XAxis and YAxis inside a chart with a tickFormatter, and passes none of these."
+    },
+    "<CartesianAxis /> > Uses default textAnchor when not provided": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+    }
   }
 }

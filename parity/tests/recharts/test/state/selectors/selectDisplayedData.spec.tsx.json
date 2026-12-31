@@ -7,7 +7,9 @@
     "selectDisplayedData > should return [] when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectDisplayedData > should return empty in an empty chart": "open",
+    "selectDisplayedData > should return empty in an empty chart": {
+      "excluded": "Reads the rows of the chart or the points of a part from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectDisplayedData > should return the original data if there is no axis with matching ID": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -29,8 +31,12 @@
     "selectDisplayedData > should gather data from all graphical items that match the axis ID": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectDisplayedData > should return data defined in the chart root": "open",
-    "selectDisplayedData > should return data defined in the chart root regardless of the axis ID match": "open",
+    "selectDisplayedData > should return data defined in the chart root": {
+      "excluded": "Reads the rows of the chart or the points of a part from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectDisplayedData > should return data defined in the chart root regardless of the axis ID match": {
+      "excluded": "Reads the rows of the chart or the points of a part from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectDisplayedData > should slice chart root data by dataStartIndex and dataEndIndex": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     }

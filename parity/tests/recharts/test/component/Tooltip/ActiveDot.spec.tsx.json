@@ -1,21 +1,39 @@
 {
   "source": "test/component/Tooltip/ActiveDot.spec.tsx",
   "cases": {
-    "ActiveDot > as a child of AreaChart > should render default activeDot and give it props": "open",
-    "ActiveDot > as a child of AreaChart > should clone custom Dot element and inject extra sneaky props": "open",
-    "ActiveDot > as a child of AreaChart > should render custom Dot component, give it props, and render what it returned": "open",
-    "ActiveDot > as a child of LineChart > should render default activeDot and give it props": "open",
-    "ActiveDot > as a child of LineChart > should clone custom Dot element and inject extra sneaky props": "open",
-    "ActiveDot > as a child of LineChart > should render custom Dot component, give it props, and render what it returned": "open",
+    "ActiveDot > as a child of AreaChart > should render default activeDot and give it props": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+    },
+    "ActiveDot > as a child of AreaChart > should clone custom Dot element and inject extra sneaky props": {
+      "excluded": "An element as activeDot, which Recharts clones. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "ActiveDot > as a child of AreaChart > should render custom Dot component, give it props, and render what it returned": {
+      "excluded": "A component as activeDot. No chart of shadcn has one: activeDot takes true, false or the look of the circle, which \"own content, no cursor, and dots of their own\" asserts."
+    },
+    "ActiveDot > as a child of LineChart > should render default activeDot and give it props": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display activeDot"
+    },
+    "ActiveDot > as a child of LineChart > should clone custom Dot element and inject extra sneaky props": {
+      "excluded": "An element as activeDot, which Recharts clones. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "ActiveDot > as a child of LineChart > should render custom Dot component, give it props, and render what it returned": {
+      "excluded": "A component as activeDot. No chart of shadcn has one: activeDot takes true, false or the look of the circle, which \"own content, no cursor, and dots of their own\" asserts."
+    },
     "ActiveDot > LineChart domain visibility guard > should suppress active dot and tooltip when all data is outside the visible domain (allowDataOverflow=true)": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "ActiveDot > LineChart domain visibility guard > should suppress active dot and tooltip when all data is outside the visible domain (allowDataOverflow=false)": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "ActiveDot > as a child of ComposedChart with Line > should render default activeDot and give it props": "open",
-    "ActiveDot > as a child of ComposedChart with Line > should clone custom Dot element and inject extra sneaky props": "open",
-    "ActiveDot > as a child of ComposedChart with Line > should render custom Dot component, give it props, and render what it returned": "open",
+    "ActiveDot > as a child of ComposedChart with Line > should render default activeDot and give it props": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "ActiveDot > as a child of ComposedChart with Line > should clone custom Dot element and inject extra sneaky props": {
+      "excluded": "An element as activeDot, which Recharts clones. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "ActiveDot > as a child of ComposedChart with Line > should render custom Dot component, give it props, and render what it returned": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "ActiveDot > as a child of RadarChart > should render default activeDot and give it props": "open",
     "ActiveDot > as a child of RadarChart > should clone custom Dot element and inject extra sneaky props": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."

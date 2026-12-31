@@ -4,6 +4,8 @@
     "<LabelList /> > Render labels in ScatterChart": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "<LabelList /> > Render labels in BarChart with an offset": "open"
+    "<LabelList /> > Render labels in BarChart with an offset": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > Render labels in BarChart with an offset"
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "test/state/selectors/combiners/combineDisplayedStackedData.spec.ts",
   "cases": {
-    "combineDisplayedStackedData > should return empty array when no cartesian items are provided": "open",
-    "combineDisplayedStackedData > should stack data points by stack identifier": "open",
-    "combineDisplayedStackedData > should ignore stackIds because another selected down the road handles that": "open"
+    "combineDisplayedStackedData > should return empty array when no cartesian items are provided": {
+      "excluded": "Calls combineDisplayedStackedData, a function inside Recharts, by itself. There is no such function here. Stacks are worked out from the rows in one step, which \"getStackedData\" asserts."
+    },
+    "combineDisplayedStackedData > should stack data points by stack identifier": {
+      "excluded": "Calls combineDisplayedStackedData, a function inside Recharts, by itself. There is no such function here. Stacks are worked out from the rows in one step, which \"getStackedData\" asserts."
+    },
+    "combineDisplayedStackedData > should ignore stackIds because another selected down the road handles that": {
+      "excluded": "Calls combineDisplayedStackedData, a function inside Recharts, by itself. There is no such function here. Stacks are worked out from the rows in one step, which \"getStackedData\" asserts."
+    }
   }
 }

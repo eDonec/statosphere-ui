@@ -4,11 +4,21 @@
     "<YAxis /> > Should render 3 y-CartesianAxis in AreaChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > Area with range > should render YAxis ticks": "open",
-    "<YAxis /> > Area with range > should select numerical domain": "open",
-    "<YAxis /> > Area with range > should select final domain": "open",
-    "<YAxis /> > Should render 5 ticks": "open",
-    "<YAxis /> > Should render 5 ticks when domain={[ 0, 10000 ]}": "open",
+    "<YAxis /> > Area with range > should render YAxis ticks": {
+      "excluded": "An Area from one value to another, given as pairs. No chart of shadcn has one: a part reads one number of each row. Ticks below and above zero are asserted by \"should render ticks from domain auto, auto\"."
+    },
+    "<YAxis /> > Area with range > should select numerical domain": {
+      "excluded": "An Area from one value to another, given as pairs. No chart of shadcn has one: a part reads one number of each row. Ticks below and above zero are asserted by \"should render ticks from domain auto, auto\"."
+    },
+    "<YAxis /> > Area with range > should select final domain": {
+      "excluded": "An Area from one value to another, given as pairs. No chart of shadcn has one: a part reads one number of each row. Ticks below and above zero are asserted by \"should render ticks from domain auto, auto\"."
+    },
+    "<YAxis /> > Should render 5 ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+    },
+    "<YAxis /> > Should render 5 ticks when domain={[ 0, 10000 ]}": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks when domain={[ 0, 10000 ]}"
+    },
     "<YAxis /> > Should render 5 ticks when domain={[ 0, 'dataMax' ]}": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -30,24 +40,42 @@
     "<YAxis /> > Renders no ticks when domain={[0, 1000]} and dataKey is \"noExist\", and allowDataOverflow=false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > Renders no ticks when dataKey is \"noExist\"": "open",
+    "<YAxis /> > Renders no ticks when dataKey is \"noExist\"": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Renders no ticks when dataKey is \"noExist\""
+    },
     "<YAxis /> > Should render 0 ticks when domain={[ 0, 'dataMax + 100' ]} and dataKey is \"noExist\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<YAxis /> > Should render 0 ticks when domain={[ 0, 'dataMax - 100' ]} and dataKey is \"noExist\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > Should render 0 ticks when domain={[ 'auto', 'auto' ]} and dataKey is \"noExist\"": "open",
-    "<YAxis /> > in simple AreaChart > should select numerical domain": "open",
-    "<YAxis /> > in simple AreaChart > should select domain": "open",
-    "<YAxis /> > in simple AreaChart > should render ticks": "open",
+    "<YAxis /> > Should render 0 ticks when domain={[ 'auto', 'auto' ]} and dataKey is \"noExist\"": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 0 ticks when domain={[ 'auto', 'auto' ]} and dataKey is \"noExist\""
+    },
+    "<YAxis /> > in simple AreaChart > should select numerical domain": {
+      "excluded": "Reads the domain of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "<YAxis /> > in simple AreaChart > should select domain": {
+      "excluded": "Reads the domain of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "<YAxis /> > in simple AreaChart > should render ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks"
+    },
     "<YAxis /> > Should pass data, index, and event to the onClick event handler": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<YAxis /> > Renders axis based on specified domain when data overflow is allowed": "open",
-    "<YAxis /> > Render ticks reversed": "open",
-    "<YAxis /> > Should skip rendering ticks with empty text": "open",
-    "<YAxis /> > Should render the YAxis line without any ticks": "open",
+    "<YAxis /> > Renders axis based on specified domain when data overflow is allowed": {
+      "excluded": "allowDataOverflow, which shadcn never sets. A domain narrower than the data gives way to them, which \"should shrink down, but respect the data domain, if the provided domain is smaller than the data\" asserts."
+    },
+    "<YAxis /> > Render ticks reversed": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Render ticks reversed"
+    },
+    "<YAxis /> > Should skip rendering ticks with empty text": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should skip rendering ticks with empty text"
+    },
+    "<YAxis /> > Should render the YAxis line without any ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render the axis line without any ticks"
+    },
     "<YAxis /> > should not render anything when attempting to render outside of Chart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -69,8 +97,12 @@
     "<YAxis /> > includeHidden > should include hidden data domain when includeHidden=true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > should render all labels in an example": "open",
-    "<YAxis /> > should render all labels in another example": "open",
+    "<YAxis /> > should render all labels in an example": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render all labels in an example"
+    },
+    "<YAxis /> > should render all labels in another example": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render all labels in another example"
+    },
     "<YAxis /> > state integration > should publish its configuration to redux store": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -80,8 +112,12 @@
     "<YAxis /> > state integration > should remove old ID configuration when the ID changes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > in stacked BarChart > should render sum of stacked values with stackOffset = undefined": "open",
-    "<YAxis /> > in stacked BarChart > should render sum of stacked values with stackOffset = none": "open",
+    "<YAxis /> > in stacked BarChart > should render sum of stacked values with stackOffset = undefined": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render sum of stacked values"
+    },
+    "<YAxis /> > in stacked BarChart > should render sum of stacked values with stackOffset = none": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render sum of stacked values"
+    },
     "<YAxis /> > in stacked BarChart > should ignore domain of hidden items when includeHidden=undefined": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -94,7 +130,9 @@
     "<YAxis /> > in stacked BarChart > should render positive and negative ticks with stackOffset = \"sign\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > in stacked BarChart > should render ticks between 0 and 1 with stackOffset = \"expand\"": "open",
+    "<YAxis /> > in stacked BarChart > should render ticks between 0 and 1 with stackOffset = \"expand\"": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks between 0 and 1 with stackOffset = \"expand\""
+    },
     "<YAxis /> > in stacked BarChart > should render ticks with stackOffset = \"wiggle\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -104,12 +142,24 @@
     "<YAxis /> > in stacked BarChart > should ignore negative values with stackOffset = \"positive\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<YAxis /> > with reference elements > should render usual domain when without reference elements": "open",
-    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=discard": "open",
-    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=hidden": "open",
-    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=visible": "open",
-    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=undefined": "open",
-    "<YAxis /> > with reference elements > ReferenceDot > should extend domain when ifOverflow=extendDomain": "open",
+    "<YAxis /> > with reference elements > should render usual domain when without reference elements": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render usual domain when without reference elements"
+    },
+    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=discard": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > a reference dot outside should not extend domain"
+    },
+    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=hidden": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > a reference dot outside should not extend domain"
+    },
+    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=visible": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > a reference dot outside should not extend domain"
+    },
+    "<YAxis /> > with reference elements > ReferenceDot > should not extend domain when ifOverflow=undefined": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > a reference dot outside should not extend domain"
+    },
+    "<YAxis /> > with reference elements > ReferenceDot > should extend domain when ifOverflow=extendDomain": {
+      "excluded": "ifOverflow=\"extendDomain\", which shadcn never sets. ReferenceDot does not take it."
+    },
     "<YAxis /> > with reference elements > ReferenceArea > should not extend domain when ifOverflow=discard": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
@@ -158,8 +208,17 @@
     "<YAxis /> > with reference elements > ReferenceLine with segment > should extend domain when ifOverflow=extendDomain": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "<YAxis /> > should render the axis when wrapped in a custom component": "open",
-    "<YAxis /> > should render the y-axis with given width in the prop": "open",
-    "<YAxis /> > should render y-axis with dynamically calculated width": "open"
+    "<YAxis /> > should render the axis when wrapped in a custom component": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders chart when wrapped in a custom component",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+      ]
+    },
+    "<YAxis /> > should render the y-axis with given width in the prop": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop"
+    },
+    "<YAxis /> > should render y-axis with dynamically calculated width": {
+      "excluded": "width=\"auto\", for which Recharts measures the labels in the browser. No chart of shadcn has it. The axis takes a number of pixels."
+    }
   }
 }

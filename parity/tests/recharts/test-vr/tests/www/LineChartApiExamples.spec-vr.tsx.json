@@ -4,7 +4,13 @@
     "LineChartNegativeValuesWithReferenceLines": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "LineChartAxisInterval": "open",
+    "LineChartAxisInterval": {
+      "covered": [
+        "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks end with interval = preserveEnd",
+        "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "LineChartHasMultiSeries": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -41,11 +47,29 @@
     "DashedLineChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "TinyLineChart": "open",
-    "LineChartExample": "open",
+    "TinyLineChart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > no dots when dot is false"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "LineChartExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > no dots when dot is false"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "SimpleLineChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "LineChartNavExample": "open"
+    "LineChartNavExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > no dots when dot is false"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    }
   }
 }

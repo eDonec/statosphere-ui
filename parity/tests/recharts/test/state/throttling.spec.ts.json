@@ -1,16 +1,32 @@
 {
   "source": "test/state/throttling.spec.ts",
   "cases": {
-    "Throttling Middleware > mouseMoveMiddleware > should use RAF by default": "open",
-    "Throttling Middleware > mouseMoveMiddleware > should use setTimeout when throttleDelay is a number": "open",
-    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents does not include mousemove": "open",
+    "Throttling Middleware > mouseMoveMiddleware > should use RAF by default": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > mouseMoveMiddleware > should use setTimeout when throttleDelay is a number": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents does not include mousemove": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
     "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents is empty": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "Throttling Middleware > mouseMoveMiddleware > should throttle mousemove events (not debounce) when throttleDelay is a number": "open",
-    "Throttling Middleware > keyboardEventsMiddleware > should throttle keydown events (not debounce) when throttleDelay is a number": "open",
-    "Throttling Middleware > externalEventsMiddleware > should execute first event immediately (leading edge) when throttleDelay is a number": "open",
-    "Throttling Middleware > externalEventsMiddleware > should throttle click event (leading + trailing) when configured": "open",
-    "Throttling Middleware > externalEventsMiddleware > should NOT throttle click event when not in allowlist": "open"
+    "Throttling Middleware > mouseMoveMiddleware > should throttle mousemove events (not debounce) when throttleDelay is a number": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > keyboardEventsMiddleware > should throttle keydown events (not debounce) when throttleDelay is a number": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > externalEventsMiddleware > should execute first event immediately (leading edge) when throttleDelay is a number": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > externalEventsMiddleware > should throttle click event (leading + trailing) when configured": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "Throttling Middleware > externalEventsMiddleware > should NOT throttle click event when not in allowlist": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    }
   }
 }

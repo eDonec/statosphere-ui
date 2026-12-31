@@ -114,6 +114,25 @@ test.describe("Chart animation", () => {
     await expect(labels).toHaveText(["200", "100", "300", "250", "400", "280"]);
   });
 
+  test("the tooltip glides to the next row and opens in its place", async ({ page, visit }) => {
+    await visit("chart-rest/Kinds");
+    await finish(page);
+    const chart = page.locator("[data-slot=chart]").nth(1);
+    const area = (await chart.getByRole("application").boundingBox())!;
+    const pane = chart.getByRole("status", { includeHidden: true });
+    const gliding = () => pane.evaluate((one) => one.getAnimations().filter((animation) => (animation as CSSTransition).transitionProperty === "translate").length);
+    await page.mouse.move(area.x + area.width * 0.25, area.y + 20);
+    await expect(pane).toBeVisible();
+    expect(await gliding()).toBe(0);
+    const from = (await pane.boundingBox())!.x;
+    await page.mouse.move(area.x + area.width * 0.42, area.y + 20);
+    await expect.poll(gliding).toBe(1);
+    await hold(page, 0);
+    expect((await pane.boundingBox())!.x).toBeCloseTo(from, 0);
+    await finish(page);
+    expect((await pane.boundingBox())!.x - from).toBeCloseTo(area.width / 6, 0);
+  });
+
   test("nothing moves with reduced motion or on paper", async ({ page, visit }) => {
     const moving = () => page.evaluate(() => document.getAnimations().length);
     await page.emulateMedia({ reducedMotion: "reduce" });

@@ -1,64 +1,159 @@
 {
   "source": "test/util/scale/getNiceTickValues.spec.ts",
   "cases": {
-    "getNiceTickValues > getValidInterval > should return correct interval": "open",
-    "getNiceTickValues > getAdaptiveStep > should return 0 when roughStep is less than 0": "open",
-    "getNiceTickValues > getAdaptiveStep > should return correct step": "open",
-    "getNiceTickValues > getAdaptiveStep > should return bigger step for bigger numbers": "open",
-    "getNiceTickValues > getAdaptiveStep > should return smaller step for small numbers": "open",
-    "getNiceTickValues > getAdaptiveStep > should return correct step without decimals": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false (2)": "open",
-    "getNiceTickValues > getTickOfSingleValue > should generate 3 ticks for single value with decimal between 0 and 1": "open",
-    "getNiceTickValues > calculateStep > should return zeros for non-finite calculations": "open",
-    "getNiceTickValues > calculateStep > should calculate step correctly": "open",
-    "getNiceTickValues > calculateStep > should contains 0 when min <= 0 and max >= 0": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and odd tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and odd tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count": "open",
+    "getNiceTickValues > getValidInterval > should return correct interval": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getAdaptiveStep > should return 0 when roughStep is less than 0": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getAdaptiveStep > should return correct step": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getAdaptiveStep > should return bigger step for bigger numbers": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getAdaptiveStep > should return smaller step for small numbers": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getAdaptiveStep > should return correct step without decimals": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getTickOfSingleValue > should generate ticks for single value"
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value"
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false": {
+      "excluded": "allowDecimals={false}, which shadcn never sets. The axis does not take it."
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals"
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate ticks for single value with decimals and allowDecimals false (2)": {
+      "excluded": "allowDecimals={false}, which shadcn never sets. The axis does not take it."
+    },
+    "getNiceTickValues > getTickOfSingleValue > should generate 3 ticks for single value with decimal between 0 and 1": {
+      "covered": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getTickOfSingleValue > should generate ticks for single decimal value"
+    },
+    "getNiceTickValues > calculateStep > should return zeros for non-finite calculations": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > calculateStep > should calculate step correctly": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > calculateStep > should contains 0 when min <= 0 and max >= 0": {
+      "excluded": "Calls a step on the way to the ticks (getValidInterval, getAdaptiveStep or calculateStep), a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and odd tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative integer and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and odd tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with all zeros and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count"
+    },
     "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and odd tick count not allow decimals": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive pure decimal and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count"
+    },
     "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and odd tick count not allow decimals": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive unpure decimal and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count"
+    },
     "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and odd tick count not allow decimals": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and odd tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and even tick count": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with -Infinity values": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of positive integer": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative to positive integer & has odd ticks": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative integer": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has odd ticks": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has even ticks": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [39.9156, 42.5401, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [0.3885416666666666, 0.04444444444444451, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative pure decimal and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and odd tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and odd tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and even tick count": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with negative unpure decimal and even tick count"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with -Infinity values": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of positive integer": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of positive integer"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative to positive integer & has odd ticks": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative to positive integer & has odd ticks"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative integer": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with unequal values of negative integer"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has odd ticks": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "Recharts turns the ticks round when the ends are given the wrong way round. An axis is turned with reversed, as in shadcn, and that is asserted."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with min is bigger than max & has even ticks": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "Recharts turns the ticks round when the ends are given the wrong way round. An axis is turned with reversed, as in shadcn, and that is asserted."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [39.9156, 42.5401, 5]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with float [39.9156, 42.5401, 5]"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [0.3885416666666666, 0.04444444444444451, 5]": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "Recharts turns the ticks round when the ends are given the wrong way round. An axis is turned with reversed, as in shadcn, and that is asserted."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7]"
+    },
     "getNiceTickValues > getNiceTickValues > should return correct ticks with float [-4.10389, 0.59414, 7] not allow decimals": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 14, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1e+100, 6]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, Infinity, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, 100, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-100, Infinity, 5]": "open",
-    "getNiceTickValues > getNiceTickValues > should return correct ticks with very small values [0, 0.000013202017268238587, 5]": "open",
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 14, 5]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 14, 5]"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1, 5]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1, 5]"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1e+100, 6]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with integers [0, 1e+100, 6]"
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, Infinity, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-Infinity, 100, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with Infinity values [-100, Infinity, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "getNiceTickValues > getNiceTickValues > should return correct ticks with very small values [0, 0.000013202017268238587, 5]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with very small values [0, 0.000013202017268238587, 5]"
+    },
     "getNiceTickValues > getSnap125Step > should return 0 when roughStep is less than 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

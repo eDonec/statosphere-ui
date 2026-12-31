@@ -129,7 +129,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     group.until = performance.now() + timeout;
   });
 
-  const enter = (trigger: HTMLElement, event: PointerEvent): void => {
+  const enter = (trigger: HTMLElement, event?: PointerEvent): void => {
     clearTimeout(leaving);
     leaving = undefined;
     if (blocked || wait || (isOpen() && source === trigger)) return;
@@ -137,8 +137,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     const run = (): void => {
       if (!isOpen()) hovered = performance.now();
       if (id && hovered) popup.dataset.hovered = "";
-      show(trigger, [event.clientX, event.clientY]);
-      follow(event);
+      show(trigger, event && [event.clientX, event.clientY]);
+      if (event) follow(event);
     };
     if (delay) wait = setTimeout(run, delay);
     else run();
@@ -237,6 +237,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     hide();
   };
   meet(popup, signal, bind, ["data-popup"]);
+  const under = partsOf("data-popup", popup.id).find((trigger) => trigger.matches(":hover") && !trigger.querySelector(`:is(${layers}):hover`));
+  if (under && matchMedia("(hover:hover)").matches) enter(under);
   whileOpen(popup, signal, (signal) => {
     document.addEventListener("pointermove", travel, { signal });
     document.documentElement.addEventListener("pointerleave", () => leave(), { signal });

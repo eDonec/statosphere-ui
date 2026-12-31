@@ -217,7 +217,10 @@ export class RegistryNotConfiguredError extends RegistryError {
     super(message, {
       code: RegistryErrorCode.NOT_CONFIGURED,
       context: { registryName },
-      suggestion: 'Add the registry configuration under "registries" in your components.json or package.json file.',
+      suggestion:
+        registryName === "@shadcn"
+          ? "The components of StatoSphere UI are in the registry @statosphere, which is built in. Those of @shadcn are for React."
+          : 'Add the registry configuration under "registries" in your components.json or package.json file.',
     });
     this.registryName = registryName;
     this.name = "RegistryNotConfiguredError";

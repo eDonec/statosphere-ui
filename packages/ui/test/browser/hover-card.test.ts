@@ -28,6 +28,21 @@ test.describe("Hover Card", () => {
     await expect(card(page)).toBeHidden();
   });
 
+  test("opens under a pointer that came to its link before the script", async ({ page }) => {
+    let arrive = (): void => {};
+    const here = new Promise<void>((done) => (arrive = done));
+    await page.route("**/*.js", async (route) => {
+      await here;
+      await route.continue();
+    });
+    await page.goto("/hover-card/Basic/", { waitUntil: "commit" });
+    await link(page).hover();
+    arrive();
+    await expect(card(page)).toBeVisible();
+    await page.mouse.move(1000, 650);
+    await expect(card(page)).toBeHidden();
+  });
+
   test("a pointer on its way to the card may cross the gap, and one that turns away or stops closes it", async ({ page, visit }) => {
     await visit("hover-card/Basic");
     const paths = await page.evaluate(async () => {

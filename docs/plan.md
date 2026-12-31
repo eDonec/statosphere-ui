@@ -54,3 +54,12 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 - Shared files (conventions, styles pipeline, docs engine, `package.json`) have one owner. Others ask for a change.
 - A fault or a missing ability of StatoSphere is not worked around. It goes to `docs/upstream/<slug>.md` with the smallest code that shows it, what was expected and what happened. The framework is fixed, a new version is published and the code is then written the straight way.
 - An item is `done` when its check passes, not when someone says so.
+
+## For the next version
+
+Where a press still opens later than in Base UI 1.6.0:
+
+- `DropdownMenuSubTrigger`, `ContextMenuSubTrigger` and `MenubarSubTrigger` with `openOnHover={false}` open at the click (`menu.ts`), those of Base UI at `mousedown`. A test in `shared.test.ts` has `preventDefault()` in `onClick` keep the submenu closed: decide first what a page is to call instead.
+- The buttons of Menu, Select and Combobox open at `pointerdown` for a mouse only, so with a pen they open at the click. Base UI opens them at `mousedown`, which a pen sends too. `pointerdown` is no answer for a pen: it may start a scroll, and then no `mousedown` follows. Chromium lets a test press with a pen, see `combobox.test.ts`.
+
+Closing a menu, a Dialog or a Sheet takes Chromium more passes than that of shadcn/ui: `upstream/chromium-passes-while-closing.md`.

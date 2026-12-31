@@ -304,18 +304,24 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     listen(part, "focus", warm);
   }
   const touched = (event: PointerEvent): void => {
+    pressed = 0;
     const touch = event.pointerType === "touch";
     popup.toggleAttribute("data-touch", touch);
     if ("modal" in popup.dataset) popup.dataset.modal = touch ? "touch" : "";
   };
-  listen(input, "pointerdown", (event) => {
-    touched(event);
-    pressed = 0;
-  });
-  listen(input, "click", (event) => {
-    if (quiet || event.defaultPrevented) return;
-    if (inside || popup.dataset.touch === undefined) show();
-    else setTimeout(() => signal.aborted || show(), 100);
+  listen(input, "pointerdown", touched);
+  listen(input, "mousedown", (event) => {
+    if (quiet || event.button || event.defaultPrevented) return;
+    if (inside) return show();
+    if (popup.dataset.touch !== undefined) {
+      setTimeout(() => signal.aborted || show(), 100);
+      return;
+    }
+    pressed = event.timeStamp;
+    document.addEventListener("pointerup", release, { signal, once: true });
+    const closed = !isOpen();
+    show();
+    if (first && closed && isOpen()) event.preventDefault();
   });
   listen(input, "focusout", (event) => {
     const to = event.relatedTarget as Node | null;

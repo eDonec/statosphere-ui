@@ -47,6 +47,8 @@ function splitClass(token: string): ClassName {
   };
 }
 
+const MERGED_AWAY = "[line-height:inherit]";
+
 const isLineHeight = (name: string) => name.startsWith("leading-");
 
 function isBeaten(look: string, own: string) {
@@ -99,7 +101,11 @@ export function writeLooks(code: string, styleMap: StyleMap) {
   const looksOf = (text: Text) =>
     tokensOf(textOf(text)).flatMap((token) => {
       const [, variants, name] = NAME.exec(token) ?? [];
-      return name && !KEPT_MARKER.test(name) ? tokensOf(styleMap[name] ?? "").map((look) => `${variants}${look}`) : [];
+      return name && !KEPT_MARKER.test(name)
+        ? tokensOf(styleMap[name] ?? "")
+            .filter((look) => look !== MERGED_AWAY)
+            .map((look) => `${variants}${look}`)
+        : [];
     });
   const ownOf = (text: Text) =>
     tokensOf(textOf(text)).filter((token) => {

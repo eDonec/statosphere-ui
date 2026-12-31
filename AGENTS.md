@@ -32,6 +32,7 @@ shadcn/ui for StatoSphere: the same components, looks and names, as HTML and CSS
 | --- | --- |
 | `npm run check`, `npm run build` | Types and the website |
 | `npm run test:browser -- dialog` | Builds the cases and runs the browser tests of one component. `ENGINES=chromium,firefox,webkit` for all three |
+| `npm run test:styles` | Builds a page per example, and tests that the styles of what it imports are all it needs |
 | `npm run bench`, `npm run test:bench` | Sizes, and the test that ours are smaller |
 | `npm run pictures -- button-demo` | An example beside shadcn's, with the differences of the accessibility tree |
 | `npm run parity -- ui/dialog` | What of the reference is still missing |

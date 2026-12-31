@@ -785,7 +785,7 @@
 @utility cn-field-title {
   @layer components {
     &:where(.style-rhea *) {
-      @apply gap-2 leading-snug text-sm font-medium group-data-[disabled=true]/field:opacity-50;
+      @apply gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50;
     }
   }
 }
@@ -1251,7 +1251,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-rhea *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([cmdk-group-heading])]:px-2 [&_:is([cmdk-group-heading])]:py-1.5 [&_:is([cmdk-group-heading])]:text-xs [&_:is([cmdk-group-heading])]:font-medium;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([data-slot=command-group-heading])]:px-2 [&_:is([data-slot=command-group-heading])]:py-1.5 [&_:is([data-slot=command-group-heading])]:text-xs [&_:is([data-slot=command-group-heading])]:font-medium;
     }
   }
 }

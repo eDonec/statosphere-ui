@@ -26,6 +26,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run test:unit
+      - run: npm run test:styles
 
   pages:
     runs-on: ubuntu-latest
@@ -130,7 +131,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/reference.ts ui
+      - run: npm ci --prefix bench/shadcn --ignore-scripts
       - run: npm run test:bench
 
   cli-look:

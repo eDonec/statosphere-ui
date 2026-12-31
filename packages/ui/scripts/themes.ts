@@ -33,7 +33,11 @@ mkdirSync(scratch, { recursive: true });
 mkdirSync(to, { recursive: true });
 const write = (name: string, ...parts: string[]) => writeFileSync(new URL(name, to), `${parts.join("\n\n")}\n`);
 
-const { THEMES } = (await load("registry/themes.ts")) as { THEMES: { name: string }[] };
+type Values = Record<string, string>;
+const { THEMES: given } = (await load("registry/themes.ts")) as { THEMES: { name: string; cssVars: { light: Values; dark: Values } }[] };
+const standing = (values: Values, color: string): Values =>
+  Object.fromEntries(Object.entries(values).flatMap((entry) => (entry[0] === "destructive" ? [entry, ["destructive-foreground", color]] : [entry])));
+const THEMES = given.map((theme) => ({ ...theme, cssVars: { ...theme.cssVars, light: standing(theme.cssVars.light, "oklch(0.985 0 0)"), dark: standing(theme.cssVars.dark, "oklch(0.205 0 0)") } }));
 write(
   "themes.ts",
   `export interface Theme {

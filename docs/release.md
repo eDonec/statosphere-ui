@@ -30,6 +30,7 @@ npm ci
 npm run check
 npm run build
 npm run test:unit
+npm run test:styles
 npm run check -w @statosphere/ui-cli
 npm run lint -w @statosphere/ui-cli
 npm test -w @statosphere/ui-cli

@@ -50,7 +50,7 @@ export const Frame = ({ aside, children }: { aside: Children; children: Children
   </div>
 );
 
-export function Article({ page, address }: { page: Page; address: string }) {
+export function Article({ page, address, children }: { page: Page; address: string; children?: Children }) {
   const { previous, next } = around(page.url);
   const file = page.slug ? `/docs/${page.slug}.md` : "/docs.md";
   return (
@@ -79,6 +79,7 @@ export function Article({ page, address }: { page: Page; address: string }) {
           </div>
         </div>
         <p class="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">{page.meta.description}</p>
+        {children}
       </div>
       <div class="typeset w-full flex-1 pb-16 [&>[data-slot=alert]]:first:mt-0 sm:pb-0">
         <MarkdownCopy.Provider value={file}>

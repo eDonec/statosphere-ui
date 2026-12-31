@@ -1,6 +1,8 @@
 import packageJson from "../../package.json" with { type: "json" };
 import { dedent } from "../dedent.ts";
+import type { Config } from "../get-config.ts";
 import { getRegistryItems } from "../registry/api.ts";
+import { BUILTIN_REGISTRIES } from "../registry/constants.ts";
 import { withRegistryContext } from "../registry/context.ts";
 import { RegistryError } from "../registry/errors.ts";
 import { resolveSearchRegistries, SEARCHABLE_TYPES, searchRegistries } from "../registry/search.ts";
@@ -63,7 +65,8 @@ function formatToolError(error: unknown): ToolResult {
   return errorResult(dedent`Error: ${errorMessage}`);
 }
 
-const NO_REGISTRIES_MESSAGE = dedent`No registries are configured. Add registries to components.json (use get_project_registries to inspect) or pass them explicitly.`;
+export const registriesFor = (asked: string[] | undefined, config?: Partial<Config>): string[] =>
+  asked?.length ? asked : [...Object.keys(BUILTIN_REGISTRIES), ...resolveSearchRegistries([], config)];
 
 interface SearchArgs {
   registries?: string[];
@@ -80,13 +83,13 @@ interface ItemsArgs {
 const listRegistriesField: Field = {
   type: "strings",
   description:
-    "Array of registry names to list (e.g., ['@statosphere', '@acme']). Omit to list from every registry configured in components.json.",
+    "Array of registry names to list (e.g., ['@statosphere', '@acme']). Omit to list from @statosphere and every registry configured in components.json.",
 };
 
 const searchRegistriesField: Field = {
   type: "strings",
   description:
-    "Array of registry names to search (e.g., ['@statosphere', '@acme']). Omit to search every registry configured in components.json.",
+    "Array of registry names to search (e.g., ['@statosphere', '@acme']). Omit to search @statosphere and every registry configured in components.json.",
 };
 
 const typesField: Field = {
@@ -151,11 +154,7 @@ const tools: Tool[] = [
       const config = await getMcpConfig(process.cwd());
 
       const listAll = !args.registries?.length;
-      const registries = resolveSearchRegistries(args.registries ?? [], config);
-
-      if (registries.length === 0) {
-        return textResult(NO_REGISTRIES_MESSAGE);
-      }
+      const registries = registriesFor(args.registries, config);
 
       const results = await searchRegistries(registries, {
         types: args.types,
@@ -200,11 +199,7 @@ const tools: Tool[] = [
       const config = await getMcpConfig(process.cwd());
 
       const searchAll = !args.registries?.length;
-      const registries = resolveSearchRegistries(args.registries ?? [], config);
-
-      if (registries.length === 0) {
-        return textResult(NO_REGISTRIES_MESSAGE);
-      }
+      const registries = registriesFor(args.registries, config);
 
       const results = await searchRegistries(registries, {
         query: args.query,
@@ -283,11 +278,7 @@ const tools: Tool[] = [
       const config = await getMcpConfig();
 
       const searchAll = !args.registries?.length;
-      const registries = resolveSearchRegistries(args.registries ?? [], config);
-
-      if (registries.length === 0) {
-        return textResult(NO_REGISTRIES_MESSAGE);
-      }
+      const registries = registriesFor(args.registries, config);
 
       const results = await searchRegistries(registries, {
         query: args.query,
@@ -306,7 +297,8 @@ const tools: Tool[] = [
 
           You can also:
           1. Use search_items_in_registries to find all items matching your query
-          2. View the main component with view_items_in_registries for inline usage documentation`);
+          2. View the main component with view_items_in_registries for inline usage documentation
+          3. For a component of @statosphere, run \`${await npxCli("docs [component]")}\`: it gives the address of its page, which has examples`);
       }
 
       const itemNames = results.items.map((item) => item.addCommandArgument);

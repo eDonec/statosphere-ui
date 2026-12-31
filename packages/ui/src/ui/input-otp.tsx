@@ -7,6 +7,11 @@ export const REGEXP_ONLY_DIGITS = "^\\d+$";
 export const REGEXP_ONLY_CHARS = "^[a-zA-Z]+$";
 export const REGEXP_ONLY_DIGITS_AND_CHARS = "^[a-zA-Z0-9]+$";
 
+const takesMore = (pattern: string, length: number): boolean => {
+  const taken = new RegExp(pattern);
+  return Array.from({ length }, (_, at) => "0".repeat(at)).some((start) => [..." -abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"].some((char) => taken.test(start + char)));
+};
+
 const Code = $context<{ value: string }>({ value: "" });
 
 const aligned = { left: "text-left", center: "text-center", right: "text-right" };
@@ -135,7 +140,7 @@ export function InputOTP({
       <div class="[container-type:size] pointer-events-none absolute inset-0">
         <input
           autocomplete="one-time-code"
-          inputmode="numeric"
+          inputmode={allowed && takesMore(allowed, maxLength) ? "text" : "numeric"}
           spellcheck={false}
           data-slot="input-otp"
           data-input-otp

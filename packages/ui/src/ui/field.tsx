@@ -101,7 +101,7 @@ export function FieldSeparator({ children, class: look, ...props }: Props<"div">
 
 const messages = (errors: readonly ({ message?: string } | null)[]): string[] => [...new Set(errors.map((error) => error?.message ?? ""))];
 
-export function FieldError({ class: look, children, errors = [], ...props }: Props<"div"> & { errors?: ({ message?: string } | null)[] }) {
+export function FieldError({ class: look, children, errors = [], ...props }: Props<"div"> & { errors?: readonly ({ message?: string } | null)[] }) {
   const given = Boolean(children);
   const all = $derived(messages(given ? [] : errors));
   const shown = $derived(all.filter((message) => message !== ""));

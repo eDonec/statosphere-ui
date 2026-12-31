@@ -61,6 +61,10 @@ export function Errors() {
   );
 }
 
+const issues: readonly { readonly message: string }[] = [{ message: "Too short" }, { message: "No digits" }];
+
+export const Issues = () => <FieldError errors={issues} />;
+
 export function ChangingBar() {
   let value = $state(50);
   return (

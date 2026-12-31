@@ -74,48 +74,42 @@ export function Payments() {
       </CardHeader>
       <CardContent>
         <ItemGroup>
-          <div role="listitem" class="w-full">
-            <Item variant="muted" render={<a href="#" />}>
-              <ItemMedia variant="icon">
-                <Settings01Icon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>Change transfer limit</ItemTitle>
-                <ItemDescription>
-                  Adjust how much you can send from your balance.
-                </ItemDescription>
-              </ItemContent>
-              <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
-            </Item>
-          </div>
-          <div role="listitem" class="w-full">
-            <Item variant="muted" render={<a href="#" />}>
-              <ItemMedia variant="icon">
-                <Calendar03Icon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>Scheduled transfers</ItemTitle>
-                <ItemDescription>
-                  Set up a transfer to send at a later date.
-                </ItemDescription>
-              </ItemContent>
-              <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
-            </Item>
-          </div>
-          <div role="listitem" class="w-full">
-            <Item variant="muted" render={<a href="#" />}>
-              <ItemMedia variant="icon">
-                <RefreshIcon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>Recurring card payments</ItemTitle>
-                <ItemDescription>
-                  Manage your repeated card transactions.
-                </ItemDescription>
-              </ItemContent>
-              <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
-            </Item>
-          </div>
+          <Item variant="muted" render={<a href="#" />}>
+            <ItemMedia variant="icon">
+              <Settings01Icon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Change transfer limit</ItemTitle>
+              <ItemDescription>
+                Adjust how much you can send from your balance.
+              </ItemDescription>
+            </ItemContent>
+            <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
+          </Item>
+          <Item variant="muted" render={<a href="#" />}>
+            <ItemMedia variant="icon">
+              <Calendar03Icon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Scheduled transfers</ItemTitle>
+              <ItemDescription>
+                Set up a transfer to send at a later date.
+              </ItemDescription>
+            </ItemContent>
+            <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
+          </Item>
+          <Item variant="muted" render={<a href="#" />}>
+            <ItemMedia variant="icon">
+              <RefreshIcon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Recurring card payments</ItemTitle>
+              <ItemDescription>
+                Manage your repeated card transactions.
+              </ItemDescription>
+            </ItemContent>
+            <ArrowRight01Icon class="size-4 shrink-0 text-muted-foreground" />
+          </Item>
         </ItemGroup>
       </CardContent>
     </Card>

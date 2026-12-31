@@ -747,7 +747,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-sera *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden p-1.5 [&_:is([cmdk-group-heading])]:px-3 [&_:is([cmdk-group-heading])]:py-2 [&_:is([cmdk-group-heading])]:text-xs [&_:is([cmdk-group-heading])]:font-semibold [&_:is([cmdk-group-heading])]:uppercase [&_:is([cmdk-group-heading])]:tracking-wider;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden p-1.5 [&_:is([data-slot=command-group-heading])]:px-3 [&_:is([data-slot=command-group-heading])]:py-2 [&_:is([data-slot=command-group-heading])]:text-xs [&_:is([data-slot=command-group-heading])]:font-semibold [&_:is([data-slot=command-group-heading])]:uppercase [&_:is([data-slot=command-group-heading])]:tracking-wider;
     }
   }
 }
@@ -1267,7 +1267,7 @@
 @utility cn-field-title {
   @layer components {
     &:where(.style-sera *) {
-      @apply gap-2 group-data-[disabled=true]/field:opacity-50 leading-normal font-semibold uppercase in-data-[slot=field-label]:font-semibold text-xs;
+      @apply gap-2 group-data-[disabled=true]/field:opacity-50 font-semibold uppercase in-data-[slot=field-label]:font-semibold text-xs;
     }
   }
 }
@@ -1539,7 +1539,7 @@
 @utility cn-label {
   @layer components.base {
     &:where(.style-sera *) {
-      @apply gap-2 font-semibold peer-data-[slot=checkbox]:text-sm peer-data-[slot=radio-group-item]:text-sm peer-data-[slot=radio]:text-sm peer-data-[slot=switch]:text-sm leading-relaxed group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-[slot=checkbox]:font-normal peer-data-[slot=radio-group-item]:font-normal peer-data-[slot=switch]:font-normal uppercase text-xs tracking-wide peer-data-[slot=checkbox]:normal-case peer-data-[slot=checkbox]:tracking-normal peer-data-[slot=radio-group-item]:normal-case peer-data-[slot=radio-group-item]:tracking-normal peer-data-[slot=switch]:normal-case peer-data-[slot=switch]:tracking-normal;
+      @apply gap-2 font-semibold peer-data-[slot=checkbox]:text-sm peer-data-[slot=radio-group-item]:text-sm peer-data-[slot=radio]:text-sm peer-data-[slot=switch]:text-sm group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-[slot=checkbox]:font-normal peer-data-[slot=radio-group-item]:font-normal peer-data-[slot=switch]:font-normal uppercase text-xs tracking-wide peer-data-[slot=checkbox]:normal-case peer-data-[slot=checkbox]:tracking-normal peer-data-[slot=radio-group-item]:normal-case peer-data-[slot=radio-group-item]:tracking-normal peer-data-[slot=switch]:normal-case peer-data-[slot=switch]:tracking-normal;
     }
   }
 }
@@ -3318,14 +3318,6 @@
   @layer components {
     &:where(.style-sera *) {
       @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:end-3 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:[&>:is(button)]:bg-background [[data-slot=code-block]>&]:[&>:is(button)]:ring-1 [[data-slot=code-block]>&]:[&>:is(button)]:ring-foreground/10;
-    }
-  }
-}
-
-@utility cn-code-block-copy-button {
-  @layer components {
-    &:where(.style-sera *) {
-
     }
   }
 }

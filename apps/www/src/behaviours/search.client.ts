@@ -52,7 +52,7 @@ export default (panel: HTMLElement) => {
   };
   const group = ({ heading, kind, items: own }: CommandGroup): HTMLElement[] => {
     const box = clone("[data-group]");
-    const title = box.querySelector("[cmdk-group-heading]")!;
+    const title = box.querySelector("[data-slot=command-group-heading]")!;
     title.textContent = heading;
     title.removeAttribute("id");
     const rows = box.lastElementChild!;

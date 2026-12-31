@@ -1,62 +1,91 @@
-import { buildSite, measured, page, ported, style } from "./ours.ts";
-import { react, reference, referenceStyle } from "./reference.ts";
+import { shadcn, today, versions } from "./conditions.ts";
+import { example, ownOnly, ported } from "./examples.ts";
+import { page, siteStyle, sources, style } from "./ours.ts";
+import { fullPackageStyle, packageStyle } from "./package.ts";
+import { buildSite } from "./site.ts";
 import { add, minus, none, type Size, sizeOf } from "./size.ts";
+import { shell, theirs, theirStyle, together } from "./theirs.ts";
+
+export interface Weight {
+  script: Size;
+  style: Size;
+  html: Size;
+  page: Size;
+}
 
 export interface Row {
   name: string;
-  ours: { script: Size; style: Size; html: Size };
-  theirs: { script: Size; style: Size };
+  example: string;
+  ours: Weight;
+  theirs: Weight;
   merger: string[];
 }
 
 export interface Report {
+  shape: 2;
+  date: string;
+  versions: Record<string, string>;
+  shadcn: { cli: string; registry: string; commit: string };
   react: Size;
   base: { ours: Size; theirs: Size };
   rows: Row[];
-  all: Omit<Row, "merger">;
+  all: { ours: Omit<Weight, "page">; theirs: Omit<Weight, "page"> };
+  everything: { ours: Size; theirs: Size };
+  package: { dialog: Size; all: Size; full: Size };
   missing: string[];
   ownOnly: string[];
 }
 
 const holdsMerger = (text: string): boolean => text.includes("border-spacing-x");
-const ownOnly = ["code-block"];
+const total = (texts: Iterable<string>): Size => [...texts].map(sizeOf).reduce(add, none);
 
 export async function measure(): Promise<Report> {
-  buildSite();
-  const list = measured();
-  const base = { ours: sizeOf(await style([])), theirs: sizeOf(await referenceStyle([])) };
+  const list = ported().map(example);
+  await buildSite(list);
+  const base = { ours: sizeOf(await style([])), theirs: sizeOf(await theirStyle([])) };
   const chunks = new Map<string, string>();
+  const used = { ours: new Set<string>(), theirs: new Set<string>() };
   const rows: Row[] = [];
-  let html = none;
+  let inline = none;
+  let react = none;
 
-  for (const name of list) {
-    const own = page(name);
-    const theirs = await reference([name]);
-    let script = none;
-    for (const [file, text] of own.chunks) {
-      chunks.set(file, text);
-      script = add(script, sizeOf(text));
-    }
-    html = add(html, sizeOf(own.html));
+  for (const one of list) {
+    const own = page(one.name);
+    const built = await theirs(one);
+    for (const [file, text] of own.chunks) chunks.set(file, text);
+    for (const path of sources(one)) used.ours.add(path);
+    for (const path of built.sources) used.theirs.add(path);
+    inline = add(inline, sizeOf(own.inline));
+    const sheet = { ours: sizeOf(await style(sources(one))), theirs: sizeOf(await theirStyle(built.sources)) };
+    const script = { ours: add(total(own.chunks.values()), sizeOf(own.inline)), theirs: total(built.script) };
+    const shared = total(built.react);
+    if (shared.gzip > react.gzip) react = shared;
+    const document = shell(built, "", "/assets/styles-00000000.css");
     rows.push({
-      name,
-      ours: { script, style: minus(sizeOf(await style([name])), base.ours), html: sizeOf(own.html) },
-      theirs: { script: sizeOf(theirs.script), style: minus(sizeOf(theirs.style), base.theirs) },
+      name: one.name,
+      example: one.file,
+      ours: { script: script.ours, style: minus(sheet.ours, base.ours), html: sizeOf(own.html), page: [sizeOf(own.document), sheet.ours, total(own.chunks.values())].reduce(add, none) },
+      theirs: { script: script.theirs, style: minus(sheet.theirs, base.theirs), html: sizeOf(built.html), page: [sizeOf(document), sheet.theirs, script.theirs, shared].reduce(add, none) },
       merger: [...own.chunks].filter(([, text]) => holdsMerger(text)).map(([file]) => file),
     });
   }
 
-  const theirs = await reference(list);
+  const html = (side: "ours" | "theirs"): Size => rows.map((row) => row[side].html).reduce(add, none);
   return {
-    react: sizeOf(await react()),
+    shape: 2,
+    date: today(),
+    versions: versions(),
+    shadcn: shadcn(),
+    react,
     base,
     rows,
     all: {
-      name: "all",
-      ours: { script: [...chunks.values()].map(sizeOf).reduce(add, none), style: sizeOf(await style(list)), html },
-      theirs: { script: sizeOf(theirs.script), style: sizeOf(theirs.style) },
+      ours: { script: add(total(chunks.values()), inline), style: minus(sizeOf(await style([...used.ours])), base.ours), html: html("ours") },
+      theirs: { script: sizeOf(await together(list)), style: minus(sizeOf(await theirStyle([...used.theirs])), base.theirs), html: html("theirs") },
     },
-    missing: ported().filter((name) => !list.includes(name) && !ownOnly.includes(name)),
+    everything: { ours: sizeOf(siteStyle()), theirs: sizeOf(await theirStyle("all")) },
+    package: { dialog: sizeOf(packageStyle([example("dialog")])), all: sizeOf(packageStyle(list)), full: sizeOf(await fullPackageStyle()) },
+    missing: ported().filter((name) => !rows.some((row) => row.name === name)),
     ownOnly,
   };
 }

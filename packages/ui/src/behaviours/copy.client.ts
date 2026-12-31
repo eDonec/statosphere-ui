@@ -1,4 +1,4 @@
-export default (button: HTMLButtonElement) => {
+export default (button: HTMLElement) => {
   const status = button.nextElementSibling;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -9,7 +9,7 @@ export default (button: HTMLButtonElement) => {
   };
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(button.value);
+      await navigator.clipboard.writeText(button.getAttribute("value") ?? button.dataset.value!);
     } catch {
       return;
     }

@@ -1,6 +1,6 @@
 ---
 name: statosphere-ui
-description: Manages StatoSphere UI components and projects (the port of shadcn/ui to StatoSphere): adding, searching, fixing, debugging, styling, and composing UI. Provides project context, component docs, and usage examples. Applies when working with @statosphere/ui, stato-ui, component registries, presets, --preset codes, or a StatoSphere site with a components.json file. Also triggers for "stato-ui init", "create a site with --preset", "switch to --preset", and for building a design system or applying a DESIGN.md or brand spec to StatoSphere UI.
+description: 'Manages StatoSphere UI components and projects (the port of shadcn/ui to StatoSphere): adding, searching, fixing, debugging, styling, and composing UI. Provides project context, component docs, and usage examples. Applies when working with @statosphere/ui, stato-ui, component registries, presets, --preset codes, or a StatoSphere site with a components.json file. Also triggers for "stato-ui init", "create a site with --preset", "switch to --preset", and for building a design system or applying a DESIGN.md or brand spec to StatoSphere UI.'
 user-invocable: false
 allowed-tools: Bash(npx @statosphere/ui-cli@latest *), Bash(pnpm dlx @statosphere/ui-cli@latest *), Bash(bunx --bun @statosphere/ui-cli@latest *), Bash(npx statosphere *)
 ---

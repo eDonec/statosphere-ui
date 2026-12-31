@@ -1,4 +1,6 @@
+import { Slot } from "statosphere";
 import copy from "../behaviours/copy.client";
+import copyAsButton from "../behaviours/copy-as-button.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
@@ -90,17 +92,30 @@ export function CodeBlockCopyButton({
   class: look,
   variant = "ghost",
   size = "icon-xs",
+  value,
+  nativeButton = true,
+  disabled,
+  render,
+  type,
   ...props
 }: ButtonProps & { value: string }) {
   return (
     <span class="contents">
-      <button
-        type="button"
+      <Slot
+        of={render ?? <button />}
+        type={type ?? (nativeButton ? "button" : undefined)}
         data-slot="code-block-copy-button"
         aria-label="Copy"
+        role={nativeButton ? undefined : "button"}
+        tabindex={nativeButton ? undefined : disabled ? -1 : 0}
         class={buttonVariants({ variant, size, class: ["cn-code-block-copy-button", look] })}
-        use={copy}
+        use={nativeButton ? copy : copyAsButton}
         {...props}
+        value={nativeButton ? value : undefined}
+        data-value={nativeButton ? undefined : value}
+        aria-disabled={!nativeButton && disabled ? "true" : undefined}
+        data-disabled={!nativeButton && disabled ? "" : undefined}
+        disabled={nativeButton && disabled}
       >
         <Icon
           class="not-in-data-copied:hidden"
@@ -118,7 +133,7 @@ export function CodeBlockCopyButton({
           phosphor="CopyIcon"
           remixicon="RiFileCopyLine"
         />
-      </button>
+      </Slot>
       <span aria-live="polite" class="sr-only"></span>
     </span>
   );

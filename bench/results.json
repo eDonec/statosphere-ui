@@ -1,57 +1,97 @@
 {
+  "shape": 2,
+  "date": "2026-12-31",
+  "versions": {
+    "statosphere": "0.12.0",
+    "@statosphere/ui": "0.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@base-ui/react": "1.10.0",
+    "react-day-picker": "10.0.3",
+    "embla-carousel-react": "8.6.0",
+    "cmdk": "1.1.1",
+    "sonner": "2.0.8",
+    "input-otp": "1.5.0",
+    "react-resizable-panels": "4.28.2",
+    "cn": "0.5.2",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.6"
+  },
+  "shadcn": {
+    "cli": "4.24.1",
+    "registry": "2026-12-31",
+    "commit": "42c55c5e1be513ae0229df1a328816b6bd116e62"
+  },
   "react": {
-    "raw": 192458,
-    "gzip": 60100,
-    "brotli": 51700
+    "raw": 218478,
+    "gzip": 67653,
+    "brotli": 58260
   },
   "base": {
     "ours": {
-      "raw": 16842,
-      "gzip": 3981,
-      "brotli": 3498
+      "raw": 16825,
+      "gzip": 3953,
+      "brotli": 3477
     },
     "theirs": {
-      "raw": 8946,
-      "gzip": 2391,
-      "brotli": 2046
+      "raw": 9127,
+      "gzip": 2381,
+      "brotli": 2039
     }
   },
   "rows": [
     {
       "name": "accordion",
+      "example": "accordion-demo",
       "ours": {
         "script": {
-          "raw": 1784,
-          "gzip": 970,
-          "brotli": 801
+          "raw": 1879,
+          "gzip": 1119,
+          "brotli": 1006
         },
         "style": {
-          "raw": 8017,
-          "gzip": 1546,
-          "brotli": 1428
+          "raw": 8203,
+          "gzip": 1642,
+          "brotli": 1496
         },
         "html": {
-          "raw": 4206,
-          "gzip": 893,
-          "brotli": 715
+          "raw": 7281,
+          "gzip": 1214,
+          "brotli": 943
+        },
+        "page": {
+          "raw": 34873,
+          "gzip": 8258,
+          "brotli": 7141
         }
       },
       "theirs": {
         "script": {
-          "raw": 52496,
-          "gzip": 20688,
-          "brotli": 18378
+          "raw": 55031,
+          "gzip": 21524,
+          "brotli": 19139
         },
         "style": {
-          "raw": 6481,
-          "gzip": 1322,
-          "brotli": 1202
+          "raw": 6083,
+          "gzip": 1344,
+          "brotli": 1220
+        },
+        "html": {
+          "raw": 5965,
+          "gzip": 1040,
+          "brotli": 809
+        },
+        "page": {
+          "raw": 294970,
+          "gzip": 94081,
+          "brotli": 81584
         }
       },
       "merger": []
     },
     {
       "name": "alert",
+      "example": "alert-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -59,65 +99,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 2746,
-          "gzip": 648,
-          "brotli": 597
+          "raw": 2966,
+          "gzip": 844,
+          "brotli": 789
         },
         "html": {
-          "raw": 499,
-          "gzip": 215,
-          "brotli": 156
+          "raw": 2415,
+          "gzip": 743,
+          "brotli": 597
+        },
+        "page": {
+          "raw": 22677,
+          "gzip": 5781,
+          "brotli": 5025
         }
       },
       "theirs": {
         "script": {
-          "raw": 28042,
-          "gzip": 11495,
-          "brotli": 10180
+          "raw": 32048,
+          "gzip": 13210,
+          "brotli": 11643
         },
         "style": {
-          "raw": 2748,
-          "gzip": 655,
-          "brotli": 611
+          "raw": 3064,
+          "gzip": 849,
+          "brotli": 785
+        },
+        "html": {
+          "raw": 2550,
+          "gzip": 772,
+          "brotli": 624
+        },
+        "page": {
+          "raw": 265547,
+          "gzip": 85001,
+          "brotli": 73445
         }
       },
       "merger": []
     },
     {
       "name": "alert-dialog",
+      "example": "alert-dialog-demo",
       "ours": {
         "script": {
-          "raw": 3426,
-          "gzip": 1835,
-          "brotli": 1581
+          "raw": 3644,
+          "gzip": 2028,
+          "brotli": 1747
         },
         "style": {
-          "raw": 20410,
-          "gzip": 2885,
-          "brotli": 2580
+          "raw": 19673,
+          "gzip": 3305,
+          "brotli": 2961
         },
         "html": {
-          "raw": 2173,
-          "gzip": 726,
-          "brotli": 584
+          "raw": 5049,
+          "gzip": 1279,
+          "brotli": 1062
+        },
+        "page": {
+          "raw": 45935,
+          "gzip": 10913,
+          "brotli": 9498
         }
       },
       "theirs": {
         "script": {
-          "raw": 97492,
-          "gzip": 34604,
-          "brotli": 31107
+          "raw": 94462,
+          "gzip": 33389,
+          "brotli": 29957
         },
         "style": {
-          "raw": 19457,
-          "gzip": 2849,
-          "brotli": 2559
+          "raw": 19428,
+          "gzip": 3259,
+          "brotli": 2921
+        },
+        "html": {
+          "raw": 1070,
+          "gzip": 531,
+          "brotli": 420
+        },
+        "page": {
+          "raw": 342854,
+          "gzip": 107360,
+          "brotli": 93727
         }
       },
       "merger": []
     },
     {
       "name": "aspect-ratio",
+      "example": "aspect-ratio-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -125,65 +197,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 75,
-          "gzip": 31,
-          "brotli": 33
+          "raw": 1923,
+          "gzip": 381,
+          "brotli": 348
         },
         "html": {
-          "raw": 125,
-          "gzip": 113,
-          "brotli": 78
+          "raw": 298,
+          "gzip": 221,
+          "brotli": 156
+        },
+        "page": {
+          "raw": 19517,
+          "gzip": 4798,
+          "brotli": 4145
         }
       },
       "theirs": {
         "script": {
-          "raw": 26316,
-          "gzip": 10862,
-          "brotli": 9609
+          "raw": 26313,
+          "gzip": 10873,
+          "brotli": 9610
         },
         "style": {
-          "raw": 75,
-          "gzip": 34,
-          "brotli": 38
+          "raw": 1781,
+          "gzip": 338,
+          "brotli": 308
+        },
+        "html": {
+          "raw": 357,
+          "gzip": 238,
+          "brotli": 173
+        },
+        "page": {
+          "raw": 255690,
+          "gzip": 81218,
+          "brotli": 70078
         }
       },
       "merger": []
     },
     {
       "name": "avatar",
+      "example": "avatar-demo",
       "ours": {
         "script": {
-          "raw": 930,
-          "gzip": 526,
-          "brotli": 441
+          "raw": 1155,
+          "gzip": 724,
+          "brotli": 612
         },
         "style": {
-          "raw": 7247,
-          "gzip": 1347,
-          "brotli": 1242
+          "raw": 8683,
+          "gzip": 1662,
+          "brotli": 1499
         },
         "html": {
-          "raw": 1625,
-          "gzip": 635,
-          "brotli": 503
+          "raw": 5507,
+          "gzip": 818,
+          "brotli": 675
+        },
+        "page": {
+          "raw": 32796,
+          "gzip": 7466,
+          "brotli": 6476
         }
       },
       "theirs": {
         "script": {
-          "raw": 37922,
-          "gzip": 15110,
-          "brotli": 13427
+          "raw": 38579,
+          "gzip": 15222,
+          "brotli": 13458
         },
         "style": {
-          "raw": 6635,
-          "gzip": 1164,
-          "brotli": 1067
+          "raw": 7809,
+          "gzip": 1462,
+          "brotli": 1306
+        },
+        "html": {
+          "raw": 3599,
+          "gzip": 572,
+          "brotli": 484
+        },
+        "page": {
+          "raw": 277875,
+          "gzip": 87441,
+          "brotli": 75686
         }
       },
       "merger": []
     },
     {
       "name": "badge",
+      "example": "badge-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -191,65 +295,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 6840,
-          "gzip": 1107,
-          "brotli": 1002
+          "raw": 7272,
+          "gzip": 1249,
+          "brotli": 1134
         },
         "html": {
-          "raw": 429,
-          "gzip": 261,
-          "brotli": 197
+          "raw": 2699,
+          "gzip": 525,
+          "brotli": 410
+        },
+        "page": {
+          "raw": 27267,
+          "gzip": 5973,
+          "brotli": 5184
         }
       },
       "theirs": {
         "script": {
-          "raw": 32388,
-          "gzip": 13310,
-          "brotli": 11776
+          "raw": 31808,
+          "gzip": 12923,
+          "brotli": 11475
         },
         "style": {
-          "raw": 6676,
-          "gzip": 1136,
-          "brotli": 1023
+          "raw": 7328,
+          "gzip": 1269,
+          "brotli": 1159
+        },
+        "html": {
+          "raw": 2699,
+          "gzip": 520,
+          "brotli": 412
+        },
+        "page": {
+          "raw": 269720,
+          "gzip": 84887,
+          "brotli": 73435
         }
       },
       "merger": []
     },
     {
       "name": "breadcrumb",
+      "example": "breadcrumb-demo",
       "ours": {
         "script": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 13412,
+          "gzip": 7086,
+          "brotli": 6260
         },
         "style": {
-          "raw": 1836,
-          "gzip": 516,
-          "brotli": 461
+          "raw": 27568,
+          "gzip": 4490,
+          "brotli": 4025
         },
         "html": {
-          "raw": 1607,
-          "gzip": 510,
-          "brotli": 410
+          "raw": 6944,
+          "gzip": 1565,
+          "brotli": 1319
+        },
+        "page": {
+          "raw": 65788,
+          "gzip": 17500,
+          "brotli": 15397
         }
       },
       "theirs": {
         "script": {
-          "raw": 33209,
-          "gzip": 13567,
-          "brotli": 12048
+          "raw": 167963,
+          "gzip": 58459,
+          "brotli": 51755
         },
         "style": {
-          "raw": 1780,
-          "gzip": 519,
-          "brotli": 478
+          "raw": 19629,
+          "gzip": 3278,
+          "brotli": 2928
+        },
+        "html": {
+          "raw": 3569,
+          "gzip": 985,
+          "brotli": 794
+        },
+        "page": {
+          "raw": 419053,
+          "gzip": 132896,
+          "brotli": 115901
         }
       },
       "merger": []
     },
     {
       "name": "button",
+      "example": "button-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -257,98 +393,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 11043,
-          "gzip": 1500,
-          "brotli": 1346
+          "raw": 11078,
+          "gzip": 1835,
+          "brotli": 1658
         },
         "html": {
-          "raw": 356,
-          "gzip": 221,
-          "brotli": 161
+          "raw": 2150,
+          "gzip": 677,
+          "brotli": 548
+        },
+        "page": {
+          "raw": 30524,
+          "gzip": 6711,
+          "brotli": 5834
         }
       },
       "theirs": {
         "script": {
-          "raw": 35544,
-          "gzip": 14508,
-          "brotli": 12857
+          "raw": 39885,
+          "gzip": 15953,
+          "brotli": 14184
         },
         "style": {
-          "raw": 10862,
-          "gzip": 1532,
-          "brotli": 1366
+          "raw": 11270,
+          "gzip": 1859,
+          "brotli": 1671
+        },
+        "html": {
+          "raw": 2196,
+          "gzip": 696,
+          "brotli": 552
+        },
+        "page": {
+          "raw": 281237,
+          "gzip": 88679,
+          "brotli": 76801
         }
       },
       "merger": []
     },
     {
       "name": "button-group",
+      "example": "button-group-demo",
       "ours": {
         "script": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 14933,
+          "gzip": 7971,
+          "brotli": 7031
         },
         "style": {
-          "raw": 4255,
-          "gzip": 838,
-          "brotli": 772
+          "raw": 30128,
+          "gzip": 4961,
+          "brotli": 4395
         },
         "html": {
-          "raw": 1016,
-          "gzip": 389,
-          "brotli": 318
+          "raw": 22193,
+          "gzip": 2600,
+          "brotli": 2188
+        },
+        "page": {
+          "raw": 85236,
+          "gzip": 19912,
+          "brotli": 17431
         }
       },
       "theirs": {
         "script": {
-          "raw": 33456,
-          "gzip": 13601,
-          "brotli": 12055
+          "raw": 177614,
+          "gzip": 61519,
+          "brotli": 53949
         },
         "style": {
-          "raw": 3568,
-          "gzip": 838,
-          "brotli": 780
+          "raw": 21444,
+          "gzip": 3645,
+          "brotli": 3263
+        },
+        "html": {
+          "raw": 7598,
+          "gzip": 1041,
+          "brotli": 848
+        },
+        "page": {
+          "raw": 434550,
+          "gzip": 136387,
+          "brotli": 118501
         }
       },
       "merger": []
     },
     {
       "name": "calendar",
+      "example": "calendar-demo",
       "ours": {
         "script": {
-          "raw": 24484,
-          "gzip": 10314,
-          "brotli": 9267
+          "raw": 24450,
+          "gzip": 10292,
+          "brotli": 9251
         },
         "style": {
-          "raw": 19932,
-          "gzip": 3045,
-          "brotli": 2751
+          "raw": 19284,
+          "gzip": 3204,
+          "brotli": 2890
         },
         "html": {
-          "raw": 259877,
-          "gzip": 10430,
-          "brotli": 4817
+          "raw": 110390,
+          "gzip": 5320,
+          "brotli": 3450
+        },
+        "page": {
+          "raw": 176818,
+          "gzip": 23794,
+          "brotli": 19629
         }
       },
       "theirs": {
         "script": {
-          "raw": 110497,
-          "gzip": 36755,
-          "brotli": 32674
+          "raw": 111893,
+          "gzip": 36040,
+          "brotli": 32243
         },
         "style": {
-          "raw": 18631,
-          "gzip": 2824,
-          "brotli": 2533
+          "raw": 18151,
+          "gzip": 2994,
+          "brotli": 2696
+        },
+        "html": {
+          "raw": 82275,
+          "gzip": 3773,
+          "brotli": 2421
+        },
+        "page": {
+          "raw": 440384,
+          "gzip": 113077,
+          "brotli": 97846
         }
       },
       "merger": []
     },
     {
       "name": "card",
+      "example": "card-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -356,263 +540,391 @@
           "brotli": 0
         },
         "style": {
-          "raw": 5206,
-          "gzip": 1035,
-          "brotli": 930
+          "raw": 16868,
+          "gzip": 2895,
+          "brotli": 2617
         },
         "html": {
-          "raw": 754,
-          "gzip": 305,
-          "brotli": 253
+          "raw": 6225,
+          "gzip": 1357,
+          "brotli": 1122
+        },
+        "page": {
+          "raw": 40389,
+          "gzip": 8446,
+          "brotli": 7376
         }
       },
       "theirs": {
         "script": {
-          "raw": 27397,
-          "gzip": 11124,
-          "brotli": 9823
+          "raw": 45393,
+          "gzip": 17573,
+          "brotli": 15576
         },
         "style": {
-          "raw": 5087,
-          "gzip": 1048,
-          "brotli": 932
+          "raw": 16968,
+          "gzip": 2879,
+          "brotli": 2608
+        },
+        "html": {
+          "raw": 6280,
+          "gzip": 1335,
+          "brotli": 1096
+        },
+        "page": {
+          "raw": 296525,
+          "gzip": 91959,
+          "brotli": 79675
         }
       },
       "merger": []
     },
     {
       "name": "carousel",
+      "example": "carousel-demo",
       "ours": {
         "script": {
-          "raw": 14321,
-          "gzip": 7047,
-          "brotli": 6378
+          "raw": 14560,
+          "gzip": 7261,
+          "brotli": 6570
         },
         "style": {
-          "raw": 13536,
-          "gzip": 2123,
-          "brotli": 1907
+          "raw": 17305,
+          "gzip": 3215,
+          "brotli": 2903
         },
         "html": {
-          "raw": 2375,
-          "gzip": 756,
-          "brotli": 609
+          "raw": 7048,
+          "gzip": 1209,
+          "brotli": 996
+        },
+        "page": {
+          "raw": 56659,
+          "gzip": 16016,
+          "brotli": 14256
         }
       },
       "theirs": {
         "script": {
-          "raw": 58962,
-          "gzip": 23828,
-          "brotli": 21183
+          "raw": 61578,
+          "gzip": 23795,
+          "brotli": 21281
         },
         "style": {
-          "raw": 11974,
-          "gzip": 1881,
-          "brotli": 1669
+          "raw": 16016,
+          "gzip": 2924,
+          "brotli": 2644
+        },
+        "html": {
+          "raw": 6622,
+          "gzip": 1080,
+          "brotli": 887
+        },
+        "page": {
+          "raw": 312104,
+          "gzip": 97979,
+          "brotli": 85207
         }
       },
       "merger": []
     },
     {
       "name": "checkbox",
+      "example": "checkbox-demo",
       "ours": {
         "script": {
-          "raw": 720,
-          "gzip": 507,
-          "brotli": 415
+          "raw": 934,
+          "gzip": 700,
+          "brotli": 586
         },
         "style": {
-          "raw": 8237,
-          "gzip": 1458,
-          "brotli": 1296
+          "raw": 17675,
+          "gzip": 3077,
+          "brotli": 2769
         },
         "html": {
-          "raw": 922,
-          "gzip": 313,
-          "brotli": 228
+          "raw": 10527,
+          "gzip": 1284,
+          "brotli": 1056
+        },
+        "page": {
+          "raw": 46646,
+          "gzip": 9362,
+          "brotli": 8119
         }
       },
       "theirs": {
         "script": {
-          "raw": 47393,
-          "gzip": 19339,
-          "brotli": 17209
+          "raw": 53441,
+          "gzip": 20950,
+          "brotli": 18625
         },
         "style": {
-          "raw": 5855,
-          "gzip": 988,
-          "brotli": 898
+          "raw": 15807,
+          "gzip": 2571,
+          "brotli": 2359
+        },
+        "html": {
+          "raw": 11154,
+          "gzip": 1555,
+          "brotli": 1260
+        },
+        "page": {
+          "raw": 308292,
+          "gzip": 95259,
+          "brotli": 82674
         }
       },
       "merger": []
     },
     {
       "name": "collapsible",
+      "example": "collapsible-demo",
       "ours": {
         "script": {
-          "raw": 2158,
-          "gzip": 959,
-          "brotli": 832
+          "raw": 3021,
+          "gzip": 1688,
+          "brotli": 1499
         },
         "style": {
-          "raw": 203,
-          "gzip": 50,
-          "brotli": 48
+          "raw": 11804,
+          "gzip": 2001,
+          "brotli": 1804
         },
         "html": {
-          "raw": 445,
-          "gzip": 244,
-          "brotli": 176
+          "raw": 2166,
+          "gzip": 905,
+          "brotli": 724
+        },
+        "page": {
+          "raw": 34619,
+          "gzip": 8891,
+          "brotli": 7747
         }
       },
       "theirs": {
         "script": {
-          "raw": 19100,
-          "gzip": 7297,
-          "brotli": 6637
+          "raw": 51384,
+          "gzip": 20139,
+          "brotli": 17864
         },
         "style": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 11791,
+          "gzip": 1980,
+          "brotli": 1777
+        },
+        "html": {
+          "raw": 1593,
+          "gzip": 751,
+          "brotli": 602
+        },
+        "page": {
+          "raw": 292661,
+          "gzip": 93042,
+          "brotli": 80665
         }
       },
       "merger": []
     },
     {
       "name": "combobox",
+      "example": "combobox-demo",
       "ours": {
         "script": {
-          "raw": 21177,
-          "gzip": 10278,
-          "brotli": 9147
+          "raw": 21619,
+          "gzip": 10549,
+          "brotli": 9375
         },
         "style": {
-          "raw": 50914,
-          "gzip": 6209,
-          "brotli": 5292
+          "raw": 40502,
+          "gzip": 6171,
+          "brotli": 5422
         },
         "html": {
-          "raw": 11347,
-          "gzip": 1811,
-          "brotli": 1479
+          "raw": 11500,
+          "gzip": 2260,
+          "brotli": 1945
+        },
+        "page": {
+          "raw": 91485,
+          "gzip": 23332,
+          "brotli": 20541
         }
       },
       "theirs": {
         "script": {
-          "raw": 188471,
-          "gzip": 67115,
-          "brotli": 59218
+          "raw": 175136,
+          "gzip": 61588,
+          "brotli": 54605
         },
         "style": {
-          "raw": 42385,
-          "gzip": 4738,
-          "brotli": 4142
+          "raw": 32315,
+          "gzip": 4613,
+          "brotli": 4131
+        },
+        "html": {
+          "raw": 4916,
+          "gzip": 1448,
+          "brotli": 1238
+        },
+        "page": {
+          "raw": 440257,
+          "gzip": 137833,
+          "brotli": 120404
         }
       },
       "merger": []
     },
     {
       "name": "command",
+      "example": "command-demo",
       "ours": {
         "script": {
-          "raw": 6471,
-          "gzip": 3420,
-          "brotli": 3011
+          "raw": 6336,
+          "gzip": 3408,
+          "brotli": 2988
         },
         "style": {
-          "raw": 40595,
-          "gzip": 4686,
-          "brotli": 4082
+          "raw": 33283,
+          "gzip": 5053,
+          "brotli": 4480
         },
         "html": {
-          "raw": 3837,
-          "gzip": 1117,
-          "brotli": 890
+          "raw": 13692,
+          "gzip": 2290,
+          "brotli": 1914
+        },
+        "page": {
+          "raw": 70762,
+          "gzip": 15010,
+          "brotli": 13104
         }
       },
       "theirs": {
         "script": {
-          "raw": 172875,
-          "gzip": 60419,
-          "brotli": 53264
+          "raw": 105095,
+          "gzip": 36488,
+          "brotli": 32566
         },
         "style": {
-          "raw": 38085,
-          "gzip": 4456,
-          "brotli": 3890
+          "raw": 32261,
+          "gzip": 4770,
+          "brotli": 4262
+        },
+        "html": {
+          "raw": 14200,
+          "gzip": 2317,
+          "brotli": 1909
+        },
+        "page": {
+          "raw": 379445,
+          "gzip": 113759,
+          "brotli": 99159
         }
       },
       "merger": []
     },
     {
       "name": "context-menu",
+      "example": "context-menu-demo",
       "ours": {
         "script": {
-          "raw": 15907,
-          "gzip": 8618,
-          "brotli": 7558
+          "raw": 15266,
+          "gzip": 8137,
+          "brotli": 7160
         },
         "style": {
-          "raw": 22668,
-          "gzip": 3324,
-          "brotli": 2968
+          "raw": 18134,
+          "gzip": 3225,
+          "brotli": 2883
         },
         "html": {
-          "raw": 5478,
-          "gzip": 1172,
-          "brotli": 938
+          "raw": 14347,
+          "gzip": 1747,
+          "brotli": 1446
+        },
+        "page": {
+          "raw": 65729,
+          "gzip": 17479,
+          "brotli": 15275
         }
       },
       "theirs": {
         "script": {
-          "raw": 181235,
-          "gzip": 63729,
-          "brotli": 55665
+          "raw": 170311,
+          "gzip": 58898,
+          "brotli": 51935
         },
         "style": {
-          "raw": 15880,
-          "gzip": 2243,
-          "brotli": 1986
+          "raw": 10128,
+          "gzip": 2018,
+          "brotli": 1797
+        },
+        "html": {
+          "raw": 355,
+          "gzip": 232,
+          "brotli": 159
+        },
+        "page": {
+          "raw": 408688,
+          "gzip": 131330,
+          "brotli": 114323
         }
       },
       "merger": []
     },
     {
       "name": "dialog",
+      "example": "dialog-demo",
       "ours": {
         "script": {
-          "raw": 3426,
-          "gzip": 1835,
-          "brotli": 1581
+          "raw": 3644,
+          "gzip": 2028,
+          "brotli": 1747
         },
         "style": {
-          "raw": 19320,
-          "gzip": 2741,
-          "brotli": 2426
+          "raw": 27445,
+          "gzip": 4515,
+          "brotli": 4044
         },
         "html": {
-          "raw": 2374,
-          "gzip": 841,
-          "brotli": 675
+          "raw": 8146,
+          "gzip": 1779,
+          "brotli": 1484
+        },
+        "page": {
+          "raw": 56804,
+          "gzip": 12624,
+          "brotli": 11010
         }
       },
       "theirs": {
         "script": {
-          "raw": 97991,
-          "gzip": 35198,
-          "brotli": 31533
+          "raw": 103854,
+          "gzip": 37068,
+          "brotli": 33011
         },
         "style": {
-          "raw": 18203,
-          "gzip": 2678,
-          "brotli": 2357
+          "raw": 27271,
+          "gzip": 4381,
+          "brotli": 3934
+        },
+        "html": {
+          "raw": 1077,
+          "gzip": 534,
+          "brotli": 423
+        },
+        "page": {
+          "raw": 360090,
+          "gzip": 112166,
+          "brotli": 97793
         }
       },
       "merger": []
     },
     {
       "name": "direction",
+      "example": "direction-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -628,90 +940,138 @@
           "raw": 17,
           "gzip": 33,
           "brotli": 21
+        },
+        "page": {
+          "raw": 17313,
+          "gzip": 4263,
+          "brotli": 3677
         }
       },
       "theirs": {
         "script": {
-          "raw": 470,
-          "gzip": 305,
-          "brotli": 261
+          "raw": 476,
+          "gzip": 309,
+          "brotli": 267
         },
         "style": {
           "raw": 0,
           "gzip": 0,
           "brotli": 0
+        },
+        "html": {
+          "raw": 17,
+          "gzip": 33,
+          "brotli": 21
+        },
+        "page": {
+          "raw": 228370,
+          "gzip": 70547,
+          "brotli": 60702
         }
       },
       "merger": []
     },
     {
       "name": "drawer",
+      "example": "drawer-demo",
       "ours": {
         "script": {
-          "raw": 10449,
-          "gzip": 5070,
-          "brotli": 4529
+          "raw": 30511,
+          "gzip": 15007,
+          "brotli": 13378
         },
         "style": {
-          "raw": 19972,
-          "gzip": 3441,
-          "brotli": 3102
+          "raw": 59088,
+          "gzip": 9781,
+          "brotli": 8530
         },
         "html": {
-          "raw": 6470,
-          "gzip": 1758,
-          "brotli": 1516
+          "raw": 55827,
+          "gzip": 4995,
+          "brotli": 4062
+        },
+        "page": {
+          "raw": 163525,
+          "gzip": 34200,
+          "brotli": 29803
         }
       },
       "theirs": {
         "script": {
-          "raw": 146929,
-          "gzip": 50516,
-          "brotli": 44730
+          "raw": 189872,
+          "gzip": 63103,
+          "brotli": 55511
         },
         "style": {
-          "raw": 19006,
-          "gzip": 3459,
-          "brotli": 3113
+          "raw": 44183,
+          "gzip": 7037,
+          "brotli": 6239
+        },
+        "html": {
+          "raw": 1252,
+          "gzip": 624,
+          "brotli": 491
+        },
+        "page": {
+          "raw": 463195,
+          "gzip": 140948,
+          "brotli": 122672
         }
       },
       "merger": []
     },
     {
       "name": "dropdown-menu",
+      "example": "dropdown-menu-demo",
       "ours": {
         "script": {
-          "raw": 15605,
-          "gzip": 8488,
-          "brotli": 7478
+          "raw": 13412,
+          "gzip": 7086,
+          "brotli": 6260
         },
         "style": {
-          "raw": 25667,
-          "gzip": 3479,
-          "brotli": 3087
+          "raw": 26644,
+          "gzip": 4316,
+          "brotli": 3852
         },
         "html": {
-          "raw": 5847,
-          "gzip": 1243,
-          "brotli": 1000
+          "raw": 15262,
+          "gzip": 1746,
+          "brotli": 1428
+        },
+        "page": {
+          "raw": 73182,
+          "gzip": 17510,
+          "brotli": 15333
         }
       },
       "theirs": {
         "script": {
-          "raw": 178920,
-          "gzip": 63070,
-          "brotli": 55031
+          "raw": 171859,
+          "gzip": 59806,
+          "brotli": 52626
         },
         "style": {
-          "raw": 18378,
-          "gzip": 2392,
-          "brotli": 2111
+          "raw": 18709,
+          "gzip": 3103,
+          "brotli": 2780
+        },
+        "html": {
+          "raw": 1032,
+          "gzip": 518,
+          "brotli": 405
+        },
+        "page": {
+          "raw": 419495,
+          "gzip": 133612,
+          "brotli": 116245
         }
       },
       "merger": []
     },
     {
       "name": "empty",
+      "example": "empty-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -719,98 +1079,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 2304,
-          "gzip": 600,
-          "brotli": 544
+          "raw": 12256,
+          "gzip": 2105,
+          "brotli": 1890
         },
         "html": {
-          "raw": 840,
-          "gzip": 336,
-          "brotli": 260
+          "raw": 4338,
+          "gzip": 1172,
+          "brotli": 977
+        },
+        "page": {
+          "raw": 33890,
+          "gzip": 7473,
+          "brotli": 6510
         }
       },
       "theirs": {
         "script": {
-          "raw": 28533,
-          "gzip": 11641,
-          "brotli": 10353
+          "raw": 42602,
+          "gzip": 16609,
+          "brotli": 14797
         },
         "style": {
-          "raw": 2304,
-          "gzip": 626,
-          "brotli": 577
+          "raw": 12428,
+          "gzip": 2121,
+          "brotli": 1900
+        },
+        "html": {
+          "raw": 4429,
+          "gzip": 1177,
+          "brotli": 988
+        },
+        "page": {
+          "raw": 287344,
+          "gzip": 90076,
+          "brotli": 78092
         }
       },
       "merger": []
     },
     {
       "name": "field",
+      "example": "field-demo",
       "ours": {
         "script": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 20718,
+          "gzip": 10652,
+          "brotli": 9493
         },
         "style": {
-          "raw": 10452,
-          "gzip": 1848,
-          "brotli": 1678
+          "raw": 40520,
+          "gzip": 6892,
+          "brotli": 6045
         },
         "html": {
-          "raw": 2143,
-          "gzip": 758,
-          "brotli": 627
+          "raw": 45675,
+          "gzip": 4043,
+          "brotli": 3087
+        },
+        "page": {
+          "raw": 124895,
+          "gzip": 25983,
+          "brotli": 22444
         }
       },
       "theirs": {
         "script": {
-          "raw": 35611,
-          "gzip": 14172,
-          "brotli": 12625
+          "raw": 174903,
+          "gzip": 61758,
+          "brotli": 53888
         },
         "style": {
-          "raw": 10023,
-          "gzip": 1830,
-          "brotli": 1672
+          "raw": 30368,
+          "gzip": 4919,
+          "brotli": 4403
+        },
+        "html": {
+          "raw": 21443,
+          "gzip": 2679,
+          "brotli": 2233
+        },
+        "page": {
+          "raw": 454601,
+          "gzip": 139540,
+          "brotli": 120953
         }
       },
       "merger": []
     },
     {
       "name": "hover-card",
+      "example": "hover-card-demo",
       "ours": {
         "script": {
-          "raw": 8891,
-          "gzip": 4715,
-          "brotli": 4192
+          "raw": 9262,
+          "gzip": 4967,
+          "brotli": 4414
         },
         "style": {
-          "raw": 13819,
-          "gzip": 2242,
-          "brotli": 2010
+          "raw": 28584,
+          "gzip": 4686,
+          "brotli": 4175
         },
         "html": {
-          "raw": 598,
-          "gzip": 342,
-          "brotli": 246
+          "raw": 1904,
+          "gzip": 849,
+          "brotli": 701
+        },
+        "page": {
+          "raw": 57496,
+          "gzip": 14840,
+          "brotli": 13054
         }
       },
       "theirs": {
         "script": {
-          "raw": 120097,
-          "gzip": 43827,
-          "brotli": 38847
+          "raw": 112117,
+          "gzip": 40459,
+          "brotli": 36037
         },
         "style": {
-          "raw": 6395,
-          "gzip": 1068,
-          "brotli": 953
+          "raw": 15188,
+          "gzip": 2547,
+          "brotli": 2277
+        },
+        "html": {
+          "raw": 883,
+          "gzip": 470,
+          "brotli": 363
+        },
+        "page": {
+          "raw": 356080,
+          "gzip": 113666,
+          "brotli": 99111
         }
       },
       "merger": []
     },
     {
       "name": "input",
+      "example": "input-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -818,98 +1226,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 5456,
-          "gzip": 894,
-          "brotli": 803
+          "raw": 14442,
+          "gzip": 2458,
+          "brotli": 2258
         },
         "html": {
-          "raw": 279,
-          "gzip": 191,
-          "brotli": 144
+          "raw": 2291,
+          "gzip": 853,
+          "brotli": 708
+        },
+        "page": {
+          "raw": 34029,
+          "gzip": 7513,
+          "brotli": 6600
         }
       },
       "theirs": {
         "script": {
-          "raw": 51276,
-          "gzip": 20291,
-          "brotli": 18111
+          "raw": 39120,
+          "gzip": 15605,
+          "brotli": 13903
         },
         "style": {
-          "raw": 5456,
-          "gzip": 935,
-          "brotli": 854
+          "raw": 14808,
+          "gzip": 2433,
+          "brotli": 2245
+        },
+        "html": {
+          "raw": 2255,
+          "gzip": 838,
+          "brotli": 695
+        },
+        "page": {
+          "raw": 284068,
+          "gzip": 89051,
+          "brotli": 77218
         }
       },
       "merger": []
     },
     {
       "name": "input-group",
+      "example": "input-group-demo",
       "ours": {
         "script": {
-          "raw": 298,
-          "gzip": 224,
-          "brotli": 176
+          "raw": 524,
+          "gzip": 423,
+          "brotli": 335
         },
         "style": {
-          "raw": 26358,
-          "gzip": 2642,
-          "brotli": 2341
+          "raw": 21213,
+          "gzip": 3007,
+          "brotli": 2718
         },
         "html": {
-          "raw": 1513,
-          "gzip": 569,
-          "brotli": 442
+          "raw": 3764,
+          "gzip": 1045,
+          "brotli": 893
+        },
+        "page": {
+          "raw": 42952,
+          "gzip": 8748,
+          "brotli": 7658
         }
       },
       "theirs": {
         "script": {
-          "raw": 57896,
-          "gzip": 22253,
-          "brotli": 19901
+          "raw": 43150,
+          "gzip": 17064,
+          "brotli": 15262
         },
         "style": {
-          "raw": 26177,
-          "gzip": 2656,
-          "brotli": 2348
+          "raw": 22393,
+          "gzip": 3040,
+          "brotli": 2746
+        },
+        "html": {
+          "raw": 3792,
+          "gzip": 1061,
+          "brotli": 911
+        },
+        "page": {
+          "raw": 297226,
+          "gzip": 91344,
+          "brotli": 79297
         }
       },
       "merger": []
     },
     {
       "name": "input-otp",
+      "example": "input-otp-demo",
       "ours": {
         "script": {
-          "raw": 3658,
-          "gzip": 1678,
-          "brotli": 1484
+          "raw": 3873,
+          "gzip": 1865,
+          "brotli": 1645
         },
         "style": {
-          "raw": 8834,
-          "gzip": 1650,
-          "brotli": 1508
+          "raw": 9258,
+          "gzip": 1759,
+          "brotli": 1604
         },
         "html": {
-          "raw": 3282,
+          "raw": 6146,
           "gzip": 884,
-          "brotli": 712
+          "brotli": 707
+        },
+        "page": {
+          "raw": 36728,
+          "gzip": 8788,
+          "brotli": 7662
         }
       },
       "theirs": {
         "script": {
-          "raw": 38355,
-          "gzip": 15565,
-          "brotli": 13762
+          "raw": 37001,
+          "gzip": 14711,
+          "brotli": 12965
         },
         "style": {
-          "raw": 5544,
-          "gzip": 1023,
-          "brotli": 941
+          "raw": 6293,
+          "gzip": 1113,
+          "brotli": 1030
+        },
+        "html": {
+          "raw": 4969,
+          "gzip": 872,
+          "brotli": 680
+        },
+        "page": {
+          "raw": 276152,
+          "gzip": 86875,
+          "brotli": 75057
         }
       },
       "merger": []
     },
     {
       "name": "item",
+      "example": "item-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -917,32 +1373,48 @@
           "brotli": 0
         },
         "style": {
-          "raw": 8803,
-          "gzip": 1626,
-          "brotli": 1467
+          "raw": 16010,
+          "gzip": 2701,
+          "brotli": 2420
         },
         "html": {
-          "raw": 1591,
-          "gzip": 584,
-          "brotli": 471
+          "raw": 3840,
+          "gzip": 1218,
+          "brotli": 1017
+        },
+        "page": {
+          "raw": 37146,
+          "gzip": 8114,
+          "brotli": 7096
         }
       },
       "theirs": {
         "script": {
-          "raw": 34716,
-          "gzip": 13890,
-          "brotli": 12295
+          "raw": 42805,
+          "gzip": 16686,
+          "brotli": 14862
         },
         "style": {
-          "raw": 8692,
-          "gzip": 1657,
-          "brotli": 1495
+          "raw": 15785,
+          "gzip": 2681,
+          "brotli": 2413
+        },
+        "html": {
+          "raw": 3842,
+          "gzip": 1211,
+          "brotli": 1009
+        },
+        "page": {
+          "raw": 290316,
+          "gzip": 90753,
+          "brotli": 78690
         }
       },
       "merger": []
     },
     {
       "name": "kbd",
+      "example": "kbd-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -950,98 +1422,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 1484,
-          "gzip": 346,
-          "brotli": 324
+          "raw": 1782,
+          "gzip": 460,
+          "brotli": 416
         },
         "html": {
-          "raw": 325,
-          "gzip": 145,
-          "brotli": 107
+          "raw": 2622,
+          "gzip": 360,
+          "brotli": 293
+        },
+        "page": {
+          "raw": 21700,
+          "gzip": 5024,
+          "brotli": 4364
         }
       },
       "theirs": {
         "script": {
-          "raw": 26476,
-          "gzip": 10884,
-          "brotli": 9632
+          "raw": 26752,
+          "gzip": 10956,
+          "brotli": 9584
         },
         "style": {
-          "raw": 1484,
-          "gzip": 366,
-          "brotli": 339
+          "raw": 1982,
+          "gzip": 477,
+          "brotli": 449
+        },
+        "html": {
+          "raw": 2682,
+          "gzip": 365,
+          "brotli": 295
+        },
+        "page": {
+          "raw": 258658,
+          "gzip": 81589,
+          "brotli": 70339
         }
       },
       "merger": []
     },
     {
       "name": "label",
+      "example": "label-demo",
       "ours": {
         "script": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 934,
+          "gzip": 700,
+          "brotli": 586
         },
         "style": {
-          "raw": 942,
-          "gzip": 285,
-          "brotli": 256
+          "raw": 9816,
+          "gzip": 1790,
+          "brotli": 1615
         },
         "html": {
-          "raw": 188,
-          "gzip": 153,
-          "brotli": 108
+          "raw": 1461,
+          "gzip": 572,
+          "brotli": 457
+        },
+        "page": {
+          "raw": 29721,
+          "gzip": 7355,
+          "brotli": 6389
         }
       },
       "theirs": {
         "script": {
-          "raw": 26370,
-          "gzip": 10884,
-          "brotli": 9642
+          "raw": 49027,
+          "gzip": 19771,
+          "brotli": 17609
         },
         "style": {
-          "raw": 942,
-          "gzip": 305,
-          "brotli": 273
+          "raw": 7825,
+          "gzip": 1332,
+          "brotli": 1225
+        },
+        "html": {
+          "raw": 1525,
+          "gzip": 649,
+          "brotli": 486
+        },
+        "page": {
+          "raw": 286264,
+          "gzip": 91933,
+          "brotli": 79752
         }
       },
       "merger": []
     },
     {
       "name": "menubar",
+      "example": "menubar-demo",
       "ours": {
         "script": {
-          "raw": 17801,
-          "gzip": 9699,
-          "brotli": 8539
+          "raw": 16758,
+          "gzip": 8969,
+          "brotli": 7911
         },
         "style": {
-          "raw": 37204,
-          "gzip": 4089,
-          "brotli": 3465
+          "raw": 19288,
+          "gzip": 3334,
+          "brotli": 2994
         },
         "html": {
-          "raw": 6206,
-          "gzip": 1360,
-          "brotli": 1103
+          "raw": 38772,
+          "gzip": 2354,
+          "brotli": 1839
+        },
+        "page": {
+          "raw": 92800,
+          "gzip": 19042,
+          "brotli": 16558
         }
       },
       "theirs": {
         "script": {
-          "raw": 187461,
-          "gzip": 65514,
-          "brotli": 57116
+          "raw": 185544,
+          "gzip": 62734,
+          "brotli": 55281
         },
         "style": {
-          "raw": 29227,
-          "gzip": 2833,
-          "brotli": 2462
+          "raw": 10999,
+          "gzip": 2130,
+          "brotli": 1914
+        },
+        "html": {
+          "raw": 1520,
+          "gzip": 358,
+          "brotli": 297
+        },
+        "page": {
+          "raw": 425952,
+          "gzip": 135399,
+          "brotli": 117891
         }
       },
       "merger": []
     },
     {
       "name": "native-select",
+      "example": "native-select-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1049,65 +1569,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 5772,
-          "gzip": 1024,
-          "brotli": 927
+          "raw": 6409,
+          "gzip": 1210,
+          "brotli": 1106
         },
         "html": {
-          "raw": 907,
-          "gzip": 435,
-          "brotli": 345
+          "raw": 1849,
+          "gzip": 719,
+          "brotli": 592
+        },
+        "page": {
+          "raw": 25554,
+          "gzip": 6125,
+          "brotli": 5328
         }
       },
       "theirs": {
         "script": {
-          "raw": 28014,
-          "gzip": 11610,
-          "brotli": 10318
+          "raw": 30776,
+          "gzip": 12660,
+          "brotli": 11248
         },
         "style": {
-          "raw": 5772,
-          "gzip": 1073,
-          "brotli": 991
+          "raw": 6571,
+          "gzip": 1246,
+          "brotli": 1130
+        },
+        "html": {
+          "raw": 1851,
+          "gzip": 720,
+          "brotli": 591
+        },
+        "page": {
+          "raw": 267091,
+          "gzip": 84800,
+          "brotli": 73363
         }
       },
       "merger": []
     },
     {
       "name": "navigation-menu",
+      "example": "navigation-menu-demo",
       "ours": {
         "script": {
-          "raw": 10871,
-          "gzip": 5469,
-          "brotli": 4832
+          "raw": 10558,
+          "gzip": 5193,
+          "brotli": 4620
         },
         "style": {
-          "raw": 23884,
-          "gzip": 3322,
-          "brotli": 3001
+          "raw": 23500,
+          "gzip": 3792,
+          "brotli": 3383
         },
         "html": {
-          "raw": 2965,
-          "gzip": 1057,
-          "brotli": 863
+          "raw": 19047,
+          "gzip": 2495,
+          "brotli": 2053
+        },
+        "page": {
+          "raw": 70733,
+          "gzip": 15786,
+          "brotli": 13822
         }
       },
       "theirs": {
         "script": {
-          "raw": 139309,
-          "gzip": 50582,
-          "brotli": 44621
+          "raw": 136074,
+          "gzip": 48839,
+          "brotli": 43312
         },
         "style": {
-          "raw": 17262,
-          "gzip": 2440,
-          "brotli": 2193
+          "raw": 18925,
+          "gzip": 2934,
+          "brotli": 2617
+        },
+        "html": {
+          "raw": 4417,
+          "gzip": 785,
+          "brotli": 632
+        },
+        "page": {
+          "raw": 387313,
+          "gzip": 122729,
+          "brotli": 106986
         }
       },
       "merger": []
     },
     {
       "name": "pagination",
+      "example": "pagination-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1115,230 +1667,342 @@
           "brotli": 0
         },
         "style": {
-          "raw": 11969,
-          "gzip": 1724,
-          "brotli": 1539
+          "raw": 11393,
+          "gzip": 1908,
+          "brotli": 1720
         },
         "html": {
-          "raw": 2858,
-          "gzip": 715,
-          "brotli": 591
+          "raw": 5915,
+          "gzip": 978,
+          "brotli": 786
+        },
+        "page": {
+          "raw": 34604,
+          "gzip": 7080,
+          "brotli": 6141
         }
       },
       "theirs": {
         "script": {
-          "raw": 38468,
-          "gzip": 15576,
-          "brotli": 13837
+          "raw": 41731,
+          "gzip": 16322,
+          "brotli": 14556
         },
         "style": {
-          "raw": 11732,
-          "gzip": 1731,
-          "brotli": 1536
+          "raw": 11572,
+          "gzip": 1945,
+          "brotli": 1748
+        },
+        "html": {
+          "raw": 6126,
+          "gzip": 1005,
+          "brotli": 800
+        },
+        "page": {
+          "raw": 287319,
+          "gzip": 89449,
+          "brotli": 77503
         }
       },
       "merger": []
     },
     {
       "name": "popover",
+      "example": "popover-demo",
       "ours": {
         "script": {
-          "raw": 6692,
-          "gzip": 3613,
-          "brotli": 3179
+          "raw": 6917,
+          "gzip": 3802,
+          "brotli": 3332
         },
         "style": {
-          "raw": 14377,
-          "gzip": 2341,
-          "brotli": 2103
+          "raw": 26616,
+          "gzip": 4364,
+          "brotli": 3881
         },
         "html": {
-          "raw": 941,
-          "gzip": 454,
-          "brotli": 330
+          "raw": 6361,
+          "gzip": 1260,
+          "brotli": 1026
+        },
+        "page": {
+          "raw": 57581,
+          "gzip": 13753,
+          "brotli": 12000
         }
       },
       "theirs": {
         "script": {
-          "raw": 143821,
-          "gzip": 51562,
-          "brotli": 45471
+          "raw": 138243,
+          "gzip": 49060,
+          "brotli": 43436
         },
         "style": {
-          "raw": 6953,
-          "gzip": 1168,
-          "brotli": 1038
+          "raw": 18033,
+          "gzip": 3028,
+          "brotli": 2732
+        },
+        "html": {
+          "raw": 1066,
+          "gzip": 527,
+          "brotli": 414
+        },
+        "page": {
+          "raw": 385231,
+          "gzip": 122800,
+          "brotli": 107018
         }
       },
       "merger": []
     },
     {
       "name": "progress",
+      "example": "progress-demo",
       "ours": {
         "script": {
-          "raw": 0,
-          "gzip": 0,
-          "brotli": 0
+          "raw": 2465,
+          "gzip": 1564,
+          "brotli": 1355
         },
         "style": {
-          "raw": 2293,
-          "gzip": 560,
-          "brotli": 511
+          "raw": 2119,
+          "gzip": 566,
+          "brotli": 513
         },
         "html": {
-          "raw": 732,
-          "gzip": 334,
-          "brotli": 263
+          "raw": 699,
+          "gzip": 385,
+          "brotli": 314
+        },
+        "page": {
+          "raw": 22911,
+          "gzip": 6821,
+          "brotli": 5983
         }
       },
       "theirs": {
         "script": {
-          "raw": 35215,
-          "gzip": 14246,
-          "brotli": 12660
+          "raw": 32704,
+          "gzip": 13469,
+          "brotli": 11845
         },
         "style": {
-          "raw": 1971,
-          "gzip": 494,
-          "brotli": 464
+          "raw": 1747,
+          "gzip": 471,
+          "brotli": 439
+        },
+        "html": {
+          "raw": 678,
+          "gzip": 366,
+          "brotli": 286
+        },
+        "page": {
+          "raw": 263017,
+          "gzip": 84486,
+          "brotli": 72953
         }
       },
       "merger": []
     },
     {
       "name": "radio-group",
+      "example": "radio-group-demo",
       "ours": {
         "script": {
-          "raw": 1127,
-          "gzip": 609,
-          "brotli": 518
+          "raw": 2006,
+          "gzip": 1289,
+          "brotli": 1131
         },
         "style": {
-          "raw": 6866,
-          "gzip": 994,
-          "brotli": 894
+          "raw": 8772,
+          "gzip": 1368,
+          "brotli": 1237
         },
         "html": {
-          "raw": 989,
-          "gzip": 347,
-          "brotli": 252
+          "raw": 4640,
+          "gzip": 697,
+          "brotli": 540
+        },
+        "page": {
+          "raw": 32987,
+          "gzip": 7657,
+          "brotli": 6695
         }
       },
       "theirs": {
         "script": {
-          "raw": 58059,
-          "gzip": 22694,
-          "brotli": 20215
+          "raw": 58762,
+          "gzip": 22632,
+          "brotli": 20305
         },
         "style": {
-          "raw": 6163,
-          "gzip": 980,
-          "brotli": 886
+          "raw": 7909,
+          "gzip": 1307,
+          "brotli": 1191
+        },
+        "html": {
+          "raw": 4818,
+          "gzip": 844,
+          "brotli": 649
+        },
+        "page": {
+          "raw": 299382,
+          "gzip": 94962,
+          "brotli": 82573
         }
       },
       "merger": []
     },
     {
       "name": "resizable",
+      "example": "resizable-demo",
       "ours": {
         "script": {
-          "raw": 9270,
-          "gzip": 4055,
-          "brotli": 3685
+          "raw": 9485,
+          "gzip": 4245,
+          "brotli": 3839
         },
         "style": {
-          "raw": 4802,
-          "gzip": 902,
-          "brotli": 826
+          "raw": 5231,
+          "gzip": 1002,
+          "brotli": 907
         },
         "html": {
-          "raw": 1675,
-          "gzip": 589,
-          "brotli": 461
+          "raw": 3508,
+          "gzip": 698,
+          "brotli": 549
+        },
+        "page": {
+          "raw": 35675,
+          "gzip": 10215,
+          "brotli": 8990
         }
       },
       "theirs": {
         "script": {
-          "raw": 83349,
-          "gzip": 29593,
-          "brotli": 26370
+          "raw": 82801,
+          "gzip": 28110,
+          "brotli": 25042
         },
         "style": {
-          "raw": 4408,
-          "gzip": 828,
-          "brotli": 743
+          "raw": 4792,
+          "gzip": 919,
+          "brotli": 825
+        },
+        "html": {
+          "raw": 4003,
+          "gzip": 733,
+          "brotli": 570
+        },
+        "page": {
+          "raw": 319487,
+          "gzip": 99947,
+          "brotli": 86861
         }
       },
       "merger": []
     },
     {
       "name": "scroll-area",
+      "example": "scroll-area-demo",
       "ours": {
         "script": {
-          "raw": 4775,
-          "gzip": 2117,
-          "brotli": 1891
+          "raw": 4999,
+          "gzip": 2313,
+          "brotli": 2050
         },
         "style": {
-          "raw": 4759,
-          "gzip": 945,
-          "brotli": 858
+          "raw": 6150,
+          "gzip": 1215,
+          "brotli": 1106
         },
         "html": {
-          "raw": 1551,
-          "gzip": 511,
-          "brotli": 381
+          "raw": 14904,
+          "gzip": 829,
+          "brotli": 612
+        },
+        "page": {
+          "raw": 43504,
+          "gzip": 8638,
+          "brotli": 7484
         }
       },
       "theirs": {
         "script": {
-          "raw": 49329,
-          "gzip": 19124,
-          "brotli": 16951
+          "raw": 44442,
+          "gzip": 17724,
+          "brotli": 15670
         },
         "style": {
-          "raw": 3890,
-          "gzip": 768,
-          "brotli": 705
+          "raw": 5161,
+          "gzip": 1019,
+          "brotli": 934
+        },
+        "html": {
+          "raw": 14680,
+          "gzip": 800,
+          "brotli": 571
+        },
+        "page": {
+          "raw": 292174,
+          "gzip": 89720,
+          "brotli": 77567
         }
       },
       "merger": []
     },
     {
       "name": "select",
+      "example": "select-demo",
       "ours": {
         "script": {
-          "raw": 19712,
-          "gzip": 9907,
-          "brotli": 8883
+          "raw": 19947,
+          "gzip": 10110,
+          "brotli": 9060
         },
         "style": {
-          "raw": 24715,
-          "gzip": 3944,
-          "brotli": 3568
+          "raw": 20326,
+          "gzip": 3753,
+          "brotli": 3380
         },
         "html": {
-          "raw": 4732,
-          "gzip": 1254,
-          "brotli": 1004
+          "raw": 10364,
+          "gzip": 1749,
+          "brotli": 1465
+        },
+        "page": {
+          "raw": 68560,
+          "gzip": 19977,
+          "brotli": 17717
         }
       },
       "theirs": {
         "script": {
-          "raw": 154924,
-          "gzip": 56662,
-          "brotli": 50473
+          "raw": 156445,
+          "gzip": 56121,
+          "brotli": 49541
         },
         "style": {
-          "raw": 17543,
-          "gzip": 2752,
-          "brotli": 2460
+          "raw": 12116,
+          "gzip": 2414,
+          "brotli": 2183
+        },
+        "html": {
+          "raw": 1771,
+          "gzip": 861,
+          "brotli": 688
+        },
+        "page": {
+          "raw": 398220,
+          "gzip": 129578,
+          "brotli": 112834
         }
       },
       "merger": []
     },
     {
       "name": "separator",
+      "example": "separator-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1346,98 +2010,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 360,
-          "gzip": 104,
-          "brotli": 99
+          "raw": 1098,
+          "gzip": 332,
+          "brotli": 285
         },
         "html": {
-          "raw": 236,
-          "gzip": 152,
-          "brotli": 116
+          "raw": 570,
+          "gzip": 319,
+          "brotli": 237
+        },
+        "page": {
+          "raw": 18964,
+          "gzip": 4851,
+          "brotli": 4160
         }
       },
       "theirs": {
         "script": {
-          "raw": 31039,
-          "gzip": 12773,
-          "brotli": 11301
+          "raw": 30155,
+          "gzip": 12382,
+          "brotli": 10916
         },
         "style": {
-          "raw": 360,
-          "gzip": 112,
-          "brotli": 114
+          "raw": 1087,
+          "gzip": 323,
+          "brotli": 301
+        },
+        "html": {
+          "raw": 570,
+          "gzip": 319,
+          "brotli": 239
+        },
+        "page": {
+          "raw": 259701,
+          "gzip": 83201,
+          "brotli": 71851
         }
       },
       "merger": []
     },
     {
       "name": "sheet",
+      "example": "sheet-demo",
       "ours": {
         "script": {
-          "raw": 3426,
-          "gzip": 1835,
-          "brotli": 1581
+          "raw": 3644,
+          "gzip": 2028,
+          "brotli": 1747
         },
         "style": {
-          "raw": 20238,
-          "gzip": 2772,
-          "brotli": 2488
+          "raw": 22666,
+          "gzip": 3467,
+          "brotli": 3115
         },
         "html": {
-          "raw": 2460,
-          "gzip": 873,
-          "brotli": 715
+          "raw": 8352,
+          "gzip": 1723,
+          "brotli": 1447
+        },
+        "page": {
+          "raw": 52231,
+          "gzip": 11520,
+          "brotli": 10040
         }
       },
       "theirs": {
         "script": {
-          "raw": 98328,
-          "gzip": 35225,
-          "brotli": 31510
+          "raw": 103341,
+          "gzip": 36715,
+          "brotli": 32798
         },
         "style": {
-          "raw": 17504,
-          "gzip": 2638,
-          "brotli": 2341
+          "raw": 20313,
+          "gzip": 3301,
+          "brotli": 2938
+        },
+        "html": {
+          "raw": 1056,
+          "gzip": 523,
+          "brotli": 420
+        },
+        "page": {
+          "raw": 352597,
+          "gzip": 110724,
+          "brotli": 96581
         }
       },
       "merger": []
     },
     {
       "name": "sidebar",
+      "example": "sidebar-demo",
       "ours": {
         "script": {
-          "raw": 12250,
-          "gzip": 6465,
-          "brotli": 5699
+          "raw": 30686,
+          "gzip": 16161,
+          "brotli": 14212
         },
         "style": {
-          "raw": 57721,
-          "gzip": 7781,
-          "brotli": 6787
+          "raw": 64146,
+          "gzip": 9735,
+          "brotli": 8318
         },
         "html": {
-          "raw": 9398,
-          "gzip": 2602,
-          "brotli": 2245
+          "raw": 83076,
+          "gzip": 7511,
+          "brotli": 5770
+        },
+        "page": {
+          "raw": 196373,
+          "gzip": 37930,
+          "brotli": 32169
         }
       },
       "theirs": {
         "script": {
-          "raw": 188358,
-          "gzip": 65224,
-          "brotli": 57201
+          "raw": 219272,
+          "gzip": 72818,
+          "brotli": 63763
         },
         "style": {
-          "raw": 48152,
-          "gzip": 6243,
-          "brotli": 5507
+          "raw": 50153,
+          "gzip": 7586,
+          "brotli": 6672
+        },
+        "html": {
+          "raw": 31308,
+          "gzip": 3651,
+          "brotli": 3085
+        },
+        "page": {
+          "raw": 528582,
+          "gzip": 154227,
+          "brotli": 133966
         }
       },
       "merger": []
     },
     {
       "name": "skeleton",
+      "example": "skeleton-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1445,98 +2157,146 @@
           "brotli": 0
         },
         "style": {
-          "raw": 264,
-          "gzip": 108,
-          "brotli": 112
+          "raw": 880,
+          "gzip": 272,
+          "brotli": 263
         },
         "html": {
-          "raw": 88,
-          "gzip": 96,
-          "brotli": 73
+          "raw": 347,
+          "gzip": 164,
+          "brotli": 127
+        },
+        "page": {
+          "raw": 18523,
+          "gzip": 4644,
+          "brotli": 4032
         }
       },
       "theirs": {
         "script": {
-          "raw": 26281,
-          "gzip": 10848,
-          "brotli": 9606
+          "raw": 26228,
+          "gzip": 10789,
+          "brotli": 9450
         },
         "style": {
-          "raw": 264,
-          "gzip": 124,
-          "brotli": 123
+          "raw": 869,
+          "gzip": 287,
+          "brotli": 273
+        },
+        "html": {
+          "raw": 347,
+          "gzip": 164,
+          "brotli": 127
+        },
+        "page": {
+          "raw": 254691,
+          "gzip": 81030,
+          "brotli": 69872
         }
       },
       "merger": []
     },
     {
       "name": "slider",
+      "example": "slider-demo",
       "ours": {
         "script": {
-          "raw": 4360,
-          "gzip": 2288,
-          "brotli": 2071
+          "raw": 4572,
+          "gzip": 2472,
+          "brotli": 2223
         },
         "style": {
-          "raw": 8374,
-          "gzip": 1530,
-          "brotli": 1392
+          "raw": 8389,
+          "gzip": 1575,
+          "brotli": 1435
         },
         "html": {
-          "raw": 3581,
-          "gzip": 781,
-          "brotli": 626
+          "raw": 1737,
+          "gzip": 694,
+          "brotli": 556
+        },
+        "page": {
+          "raw": 32149,
+          "gzip": 9020,
+          "brotli": 7930
         }
       },
       "theirs": {
         "script": {
-          "raw": 65397,
-          "gzip": 25770,
-          "brotli": 23041
+          "raw": 56703,
+          "gzip": 22427,
+          "brotli": 19984
         },
         "style": {
-          "raw": 5006,
-          "gzip": 954,
-          "brotli": 847
+          "raw": 4969,
+          "gzip": 993,
+          "brotli": 892
+        },
+        "html": {
+          "raw": 2841,
+          "gzip": 1146,
+          "brotli": 943
+        },
+        "page": {
+          "raw": 292401,
+          "gzip": 94739,
+          "brotli": 82234
         }
       },
       "merger": []
     },
     {
       "name": "sonner",
+      "example": "sonner-demo",
       "ours": {
         "script": {
-          "raw": 16048,
-          "gzip": 7475,
-          "brotli": 6694
+          "raw": 17423,
+          "gzip": 8452,
+          "brotli": 7527
         },
         "style": {
-          "raw": 14670,
-          "gzip": 2775,
-          "brotli": 2461
+          "raw": 25556,
+          "gzip": 4447,
+          "brotli": 3964
         },
         "html": {
-          "raw": 3752,
-          "gzip": 1060,
-          "brotli": 891
+          "raw": 4629,
+          "gzip": 1419,
+          "brotli": 1201
+        },
+        "page": {
+          "raw": 65530,
+          "gzip": 18668,
+          "brotli": 16500
         }
       },
       "theirs": {
         "script": {
-          "raw": 37839,
-          "gzip": 11243,
-          "brotli": 9948
+          "raw": 75912,
+          "gzip": 25907,
+          "brotli": 22881
         },
         "style": {
-          "raw": 309,
-          "gzip": 138,
-          "brotli": 129
+          "raw": 11332,
+          "gzip": 1876,
+          "brotli": 1688
+        },
+        "html": {
+          "raw": 1130,
+          "gzip": 561,
+          "brotli": 436
+        },
+        "page": {
+          "raw": 316262,
+          "gzip": 98532,
+          "brotli": 85443
         }
       },
       "merger": []
     },
     {
       "name": "spinner",
+      "example": "spinner-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1544,65 +2304,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 219,
-          "gzip": 92,
-          "brotli": 86
+          "raw": 9306,
+          "gzip": 1944,
+          "brotli": 1761
         },
         "html": {
-          "raw": 351,
-          "gzip": 256,
-          "brotli": 212
+          "raw": 1609,
+          "gzip": 736,
+          "brotli": 610
+        },
+        "page": {
+          "raw": 28211,
+          "gzip": 6871,
+          "brotli": 6007
         }
       },
       "theirs": {
         "script": {
-          "raw": 27283,
-          "gzip": 11408,
-          "brotli": 10071
+          "raw": 35943,
+          "gzip": 14600,
+          "brotli": 12980
         },
         "style": {
-          "raw": 219,
-          "gzip": 101,
-          "brotli": 96
+          "raw": 9019,
+          "gzip": 1934,
+          "brotli": 1737
+        },
+        "html": {
+          "raw": 1590,
+          "gzip": 727,
+          "brotli": 597
+        },
+        "page": {
+          "raw": 274439,
+          "gzip": 87435,
+          "brotli": 75714
         }
       },
       "merger": []
     },
     {
       "name": "switch",
+      "example": "switch-demo",
       "ours": {
         "script": {
-          "raw": 800,
-          "gzip": 525,
-          "brotli": 438
+          "raw": 1012,
+          "gzip": 716,
+          "brotli": 590
         },
         "style": {
-          "raw": 10505,
-          "gzip": 1223,
-          "brotli": 1107
+          "raw": 12668,
+          "gzip": 1733,
+          "brotli": 1584
         },
         "html": {
-          "raw": 959,
-          "gzip": 336,
-          "brotli": 237
+          "raw": 2050,
+          "gzip": 678,
+          "brotli": 557
+        },
+        "page": {
+          "raw": 33240,
+          "gzip": 7418,
+          "brotli": 6447
         }
       },
       "theirs": {
         "script": {
-          "raw": 41903,
-          "gzip": 17119,
-          "brotli": 15234
+          "raw": 40814,
+          "gzip": 16347,
+          "brotli": 14567
         },
         "style": {
-          "raw": 8549,
-          "gzip": 1160,
-          "brotli": 1045
+          "raw": 10471,
+          "gzip": 1585,
+          "brotli": 1437
+        },
+        "html": {
+          "raw": 2026,
+          "gzip": 773,
+          "brotli": 607
+        },
+        "page": {
+          "raw": 281197,
+          "gzip": 88882,
+          "brotli": 76995
         }
       },
       "merger": []
     },
     {
       "name": "table",
+      "example": "table-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1610,65 +2402,97 @@
           "brotli": 0
         },
         "style": {
-          "raw": 3020,
-          "gzip": 639,
-          "brotli": 577
+          "raw": 2866,
+          "gzip": 721,
+          "brotli": 659
         },
         "html": {
-          "raw": 821,
-          "gzip": 247,
-          "brotli": 219
+          "raw": 6156,
+          "gzip": 660,
+          "brotli": 527
+        },
+        "page": {
+          "raw": 26318,
+          "gzip": 5581,
+          "brotli": 4822
         }
       },
       "theirs": {
         "script": {
-          "raw": 27306,
-          "gzip": 11046,
-          "brotli": 9743
+          "raw": 28597,
+          "gzip": 11362,
+          "brotli": 10000
         },
         "style": {
-          "raw": 2914,
-          "gzip": 636,
-          "brotli": 593
+          "raw": 2821,
+          "gzip": 709,
+          "brotli": 656
+        },
+        "html": {
+          "raw": 6159,
+          "gzip": 673,
+          "brotli": 551
+        },
+        "page": {
+          "raw": 265462,
+          "gzip": 82921,
+          "brotli": 71594
         }
       },
       "merger": []
     },
     {
       "name": "tabs",
+      "example": "tabs-demo",
       "ours": {
         "script": {
-          "raw": 4183,
-          "gzip": 2401,
-          "brotli": 2059
+          "raw": 4156,
+          "gzip": 2324,
+          "brotli": 2007
         },
         "style": {
-          "raw": 10387,
-          "gzip": 1701,
-          "brotli": 1560
+          "raw": 14093,
+          "gzip": 2467,
+          "brotli": 2239
         },
         "html": {
-          "raw": 4593,
-          "gzip": 949,
-          "brotli": 763
+          "raw": 14436,
+          "gzip": 1856,
+          "brotli": 1469
+        },
+        "page": {
+          "raw": 50195,
+          "gzip": 10935,
+          "brotli": 9439
         }
       },
       "theirs": {
         "script": {
-          "raw": 64580,
-          "gzip": 24693,
-          "brotli": 22017
+          "raw": 61040,
+          "gzip": 22957,
+          "brotli": 20516
         },
         "style": {
-          "raw": 10603,
-          "gzip": 1730,
-          "brotli": 1563
+          "raw": 14404,
+          "gzip": 2425,
+          "brotli": 2189
+        },
+        "html": {
+          "raw": 9603,
+          "gzip": 1338,
+          "brotli": 1101
+        },
+        "page": {
+          "raw": 312933,
+          "gzip": 96907,
+          "brotli": 84232
         }
       },
       "merger": []
     },
     {
       "name": "textarea",
+      "example": "textarea-demo",
       "ours": {
         "script": {
           "raw": 0,
@@ -1676,193 +2500,305 @@
           "brotli": 0
         },
         "style": {
-          "raw": 4790,
-          "gzip": 809,
-          "brotli": 729
+          "raw": 5142,
+          "gzip": 890,
+          "brotli": 807
         },
         "html": {
-          "raw": 212,
-          "gzip": 166,
-          "brotli": 122
+          "raw": 636,
+          "gzip": 325,
+          "brotli": 254
+        },
+        "page": {
+          "raw": 23074,
+          "gzip": 5419,
+          "brotli": 4696
         }
       },
       "theirs": {
         "script": {
-          "raw": 26409,
-          "gzip": 10904,
-          "brotli": 9626
+          "raw": 26612,
+          "gzip": 10955,
+          "brotli": 9642
         },
         "style": {
-          "raw": 4790,
-          "gzip": 841,
-          "brotli": 774
+          "raw": 5419,
+          "gzip": 916,
+          "brotli": 853
+        },
+        "html": {
+          "raw": 636,
+          "gzip": 325,
+          "brotli": 264
+        },
+        "page": {
+          "raw": 260543,
+          "gzip": 82375,
+          "brotli": 71147
         }
       },
       "merger": []
     },
     {
       "name": "toast",
+      "example": "toast-demo",
       "ours": {
         "script": {
-          "raw": 16069,
-          "gzip": 7866,
-          "brotli": 6982
+          "raw": 17788,
+          "gzip": 9028,
+          "brotli": 7991
         },
         "style": {
-          "raw": 23153,
-          "gzip": 3595,
-          "brotli": 3272
+          "raw": 22231,
+          "gzip": 3737,
+          "brotli": 3357
         },
         "html": {
-          "raw": 7389,
-          "gzip": 1988,
-          "brotli": 1717
+          "raw": 9424,
+          "gzip": 2231,
+          "brotli": 1945
+        },
+        "page": {
+          "raw": 67366,
+          "gzip": 19366,
+          "brotli": 17103
         }
       },
       "theirs": {
         "script": {
-          "raw": 108640,
-          "gzip": 40290,
-          "brotli": 35972
+          "raw": 74151,
+          "gzip": 27535,
+          "brotli": 24395
         },
         "style": {
-          "raw": 18631,
-          "gzip": 3117,
-          "brotli": 2813
+          "raw": 17789,
+          "gzip": 3223,
+          "brotli": 2889
+        },
+        "html": {
+          "raw": 961,
+          "gzip": 478,
+          "brotli": 373
+        },
+        "page": {
+          "raw": 320788,
+          "gzip": 101425,
+          "brotli": 88096
         }
       },
       "merger": []
     },
     {
       "name": "toggle",
+      "example": "toggle-demo",
       "ours": {
         "script": {
-          "raw": 260,
-          "gzip": 206,
-          "brotli": 155
+          "raw": 472,
+          "gzip": 392,
+          "brotli": 311
         },
         "style": {
-          "raw": 5745,
-          "gzip": 1044,
-          "brotli": 946
+          "raw": 5857,
+          "gzip": 1210,
+          "brotli": 1096
         },
         "html": {
-          "raw": 864,
-          "gzip": 331,
-          "brotli": 239
+          "raw": 1215,
+          "gzip": 662,
+          "brotli": 551
+        },
+        "page": {
+          "raw": 24995,
+          "gzip": 6524,
+          "brotli": 5649
         }
       },
       "theirs": {
         "script": {
-          "raw": 39585,
-          "gzip": 16268,
-          "brotli": 14501
+          "raw": 41360,
+          "gzip": 16869,
+          "brotli": 14996
         },
         "style": {
-          "raw": 5559,
-          "gzip": 1066,
-          "brotli": 956
+          "raw": 5702,
+          "gzip": 1215,
+          "brotli": 1102
+        },
+        "html": {
+          "raw": 1269,
+          "gzip": 694,
+          "brotli": 585
+        },
+        "page": {
+          "raw": 276217,
+          "gzip": 88959,
+          "brotli": 77062
         }
       },
       "merger": []
     },
     {
       "name": "toggle-group",
+      "example": "toggle-group-demo",
       "ours": {
         "script": {
-          "raw": 1659,
-          "gzip": 878,
-          "brotli": 763
+          "raw": 1879,
+          "gzip": 1075,
+          "brotli": 953
         },
         "style": {
-          "raw": 9104,
-          "gzip": 1506,
-          "brotli": 1356
+          "raw": 9460,
+          "gzip": 1669,
+          "brotli": 1504
         },
         "html": {
-          "raw": 2172,
-          "gzip": 550,
-          "brotli": 420
+          "raw": 6758,
+          "gzip": 1096,
+          "brotli": 915
+        },
+        "page": {
+          "raw": 35548,
+          "gzip": 8107,
+          "brotli": 7025
         }
       },
       "theirs": {
         "script": {
-          "raw": 50549,
-          "gzip": 19881,
-          "brotli": 17645
+          "raw": 54751,
+          "gzip": 21330,
+          "brotli": 19050
         },
         "style": {
-          "raw": 8592,
-          "gzip": 1504,
-          "brotli": 1353
+          "raw": 8956,
+          "gzip": 1637,
+          "brotli": 1473
+        },
+        "html": {
+          "raw": 6779,
+          "gzip": 1086,
+          "brotli": 878
+        },
+        "page": {
+          "raw": 298378,
+          "gzip": 94227,
+          "brotli": 81791
         }
       },
       "merger": []
     },
     {
       "name": "tooltip",
+      "example": "tooltip-demo",
       "ours": {
         "script": {
-          "raw": 8184,
-          "gzip": 4303,
-          "brotli": 3806
+          "raw": 8550,
+          "gzip": 4551,
+          "brotli": 4026
         },
         "style": {
-          "raw": 14392,
-          "gzip": 2374,
-          "brotli": 2146
+          "raw": 25543,
+          "gzip": 4152,
+          "brotli": 3690
         },
         "html": {
-          "raw": 1154,
-          "gzip": 525,
-          "brotli": 410
+          "raw": 2823,
+          "gzip": 1050,
+          "brotli": 876
+        },
+        "page": {
+          "raw": 54662,
+          "gzip": 14105,
+          "brotli": 12374
         }
       },
       "theirs": {
         "script": {
-          "raw": 124345,
-          "gzip": 45206,
-          "brotli": 40029
+          "raw": 115021,
+          "gzip": 41167,
+          "brotli": 36597
         },
         "style": {
-          "raw": 6647,
-          "gzip": 1096,
-          "brotli": 1003
+          "raw": 16716,
+          "gzip": 2746,
+          "brotli": 2452
+        },
+        "html": {
+          "raw": 1016,
+          "gzip": 503,
+          "brotli": 398
+        },
+        "page": {
+          "raw": 360602,
+          "gzip": 114593,
+          "brotli": 99883
         }
       },
       "merger": []
     }
   ],
   "all": {
-    "name": "all",
     "ours": {
       "script": {
-        "raw": 183351,
-        "gzip": 86767,
-        "brotli": 77272
+        "raw": 194891,
+        "gzip": 95526,
+        "brotli": 84922
       },
       "style": {
-        "raw": 328629,
-        "gzip": 37965,
-        "brotli": 28561
+        "raw": 207681,
+        "gzip": 30589,
+        "brotli": 23612
       },
       "html": {
-        "raw": 384124,
-        "gzip": 45916,
-        "brotli": 33439
+        "raw": 631601,
+        "gzip": 78851,
+        "brotli": 63204
       }
     },
     "theirs": {
       "script": {
-        "raw": 853980,
-        "gzip": 271144,
-        "brotli": 224259
+        "raw": 821357,
+        "gzip": 253108,
+        "brotli": 206532
       },
       "style": {
-        "raw": 266159,
-        "gzip": 28157,
-        "brotli": 21763
+        "raw": 159519,
+        "gzip": 22609,
+        "brotli": 18173
+      },
+      "html": {
+        "raw": 314417,
+        "gzip": 49877,
+        "brotli": 39790
       }
+    }
+  },
+  "everything": {
+    "ours": {
+      "raw": 212940,
+      "gzip": 32366,
+      "brotli": 25296
+    },
+    "theirs": {
+      "raw": 170056,
+      "gzip": 25182,
+      "brotli": 20365
+    }
+  },
+  "package": {
+    "dialog": {
+      "raw": 47994,
+      "gzip": 8280,
+      "brotli": 7274
+    },
+    "all": {
+      "raw": 324404,
+      "gzip": 37356,
+      "brotli": 27639
+    },
+    "full": {
+      "raw": 328947,
+      "gzip": 37671,
+      "brotli": 27860
     }
   },
   "missing": [],

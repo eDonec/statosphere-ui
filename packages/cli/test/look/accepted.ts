@@ -4,11 +4,6 @@ const SAME_IN_SHADCN = "a site made with shadcn's CLI shows the same, since the 
 
 export const SAME_AS_SHADCN: { rule: string; sites: SiteName[]; reason: string }[] = [
   {
-    rule: ".cn-button-size-sm, .cn-toggle-size-sm { line-height: inherit; }",
-    sites: ["nova"],
-    reason: `cn() takes text-sm away beside text-[0.8rem], and its line height with it: ${SAME_IN_SHADCN}`,
-  },
-  {
     rule: ":is([data-variant=legend], [data-variant=legend] + template) + .cn-field-description { margin-top: calc(var(--spacing) * -1.5); }",
     sites: ["nova", "maia"],
     reason: `The look for the text below a legend is more specific than nth-last-2:-mt-1: ${SAME_IN_SHADCN}`,

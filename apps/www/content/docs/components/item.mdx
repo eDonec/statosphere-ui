@@ -93,7 +93,7 @@ Use `ItemMedia` with `variant="image"` to display an image.
 
 ## Group
 
-Use `ItemGroup` to group related items together.
+Use `ItemGroup` to group related items together. It is a list for a screen reader, and each `Item` in it is an item of the list. An `Item` with `render`, such as a link, stands in a `<div role="listitem">` that takes no room, so that it stays a link. A `role` of your own on the `Item` wins.
 
 <ComponentPreview name="item-group" previewClassName="h-96" />
 

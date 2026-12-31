@@ -1,5 +1,3 @@
 @import "tailwindcss" source("./");
 @import "@statosphere/ui/styles/ui.css";
 @import "@statosphere/ui/styles/style-nova.css";
-
-@source "../../../src";

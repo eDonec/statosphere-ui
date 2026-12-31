@@ -707,7 +707,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-lyra *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden [&_:is([cmdk-group-heading])]:px-2 [&_:is([cmdk-group-heading])]:py-1.5 [&_:is([cmdk-group-heading])]:text-xs;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden [&_:is([data-slot=command-group-heading])]:px-2 [&_:is([data-slot=command-group-heading])]:py-1.5 [&_:is([data-slot=command-group-heading])]:text-xs;
     }
   }
 }
@@ -3294,14 +3294,6 @@
   @layer components {
     &:where(.style-lyra *) {
       @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 [[data-slot=code-block]>&]:[&>:is(button)]:bg-background [[data-slot=code-block]>&]:[&>:is(button)]:ring-1 [[data-slot=code-block]>&]:[&>:is(button)]:ring-foreground/10;
-    }
-  }
-}
-
-@utility cn-code-block-copy-button {
-  @layer components {
-    &:where(.style-lyra *) {
-
     }
   }
 }

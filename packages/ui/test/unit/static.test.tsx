@@ -16,7 +16,8 @@ import { Collapsible } from "@statosphere/ui/collapsible";
 import { Direction, DirectionProvider } from "@statosphere/ui/direction";
 import { Field, FieldError, FieldSeparator } from "@statosphere/ui/field";
 import { Input } from "@statosphere/ui/input";
-import { Item } from "@statosphere/ui/item";
+import { InputOTP, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "@statosphere/ui/input-otp";
+import { Item, ItemGroup, ItemTitle } from "@statosphere/ui/item";
 import { Label } from "@statosphere/ui/label";
 import { PaginationLink } from "@statosphere/ui/pagination";
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@statosphere/ui/progress";
@@ -207,6 +208,40 @@ describe("FieldError", () => {
 
   test("shows several messages as a list, each once, and leaves out errors without one", async () => {
     assert.deepEqual(items(await show(<FieldError errors={[{ message: "a" }, null, { message: "b" }, { message: "a" }, {}]} />)), ["a", "b"]);
+  });
+});
+
+describe("InputOTP", () => {
+  const modeOf = async (props: Partial<Parameters<typeof InputOTP>[0]>) => attribute(await show(<InputOTP maxLength={6} {...props} />), "input-otp", "inputmode");
+
+  test("asks for the keyboard with numbers only where it takes digits only", async () => {
+    for (const pattern of [undefined, "", REGEXP_ONLY_DIGITS, "^[0-9]*$", /^\d{0,6}$/, "^[1-6]+$"]) assert.equal(await modeOf({ pattern }), "numeric", String(pattern));
+    for (const pattern of [REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS, /^[A-F\d]+$/, "^\\d{0,3}[A-Z]*$", "^[\\d-]+$", ".", " "]) assert.equal(await modeOf({ pattern }), "text", String(pattern));
+  });
+
+  test("leaves an inputmode that is given", async () => {
+    assert.equal(await modeOf({ pattern: REGEXP_ONLY_CHARS, inputmode: "numeric" }), "numeric");
+    assert.equal(await modeOf({ inputmode: "tel" }), "tel");
+  });
+});
+
+describe("Item", () => {
+  const roles = (html: string) => [...html.matchAll(/<(\w+)[^>]*? role="(\w+)"/g)].map(([, tag, role]) => `${tag} ${role}`);
+
+  test("is a list item in a group, and only there", async () => {
+    assert.deepEqual(roles(await show(<Item>Alone</Item>)), []);
+    assert.deepEqual(roles(await show(<ItemGroup><Item>One</Item><Item>Two</Item></ItemGroup>)), ["div list", "div listitem", "div listitem"]);
+    assert.deepEqual(roles(await show(<ItemGroup><Item><Item>Inner</Item></Item></ItemGroup>)), ["div list", "div listitem"]);
+  });
+
+  test("stays a link or a button in a group, inside the list item", async () => {
+    const html = await show(<ItemGroup><Item render={<a href="#there" />}><ItemTitle>One</ItemTitle></Item></ItemGroup>);
+    assert.deepEqual(roles(html), ["div list", "div listitem"]);
+    assert.match(html, /<div role="listitem" class="contents">\s*<a [^>]*data-slot="item"/);
+  });
+
+  test("keeps a role that is given", async () => {
+    assert.deepEqual(roles(await show(<ItemGroup><Item role="presentation">One</Item><Item render={<a href="#there" />} role="listitem">Two</Item></ItemGroup>)), ["div list", "div presentation", "a listitem"]);
   });
 });
 

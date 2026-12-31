@@ -339,7 +339,7 @@
 @utility cn-button-size-xs {
   @layer components.base.lowest {
     &:where(.style-mira *) {
-      @apply h-5 gap-1 rounded-sm px-2 text-[0.625rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-2.5;
+      @apply h-5 gap-1 rounded-sm px-2 text-[0.625rem] [line-height:inherit] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-2.5;
     }
   }
 }
@@ -763,7 +763,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-mira *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([cmdk-group-heading])]:px-2.5 [&_:is([cmdk-group-heading])]:py-1.5 [&_:is([cmdk-group-heading])]:text-xs [&_:is([cmdk-group-heading])]:font-medium;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([data-slot=command-group-heading])]:px-2.5 [&_:is([data-slot=command-group-heading])]:py-1.5 [&_:is([data-slot=command-group-heading])]:text-xs [&_:is([data-slot=command-group-heading])]:font-medium;
     }
   }
 }
@@ -2661,7 +2661,7 @@
 @utility cn-toggle-size-sm {
   @layer components.base {
     &:where(.style-mira *) {
-      @apply h-6 min-w-6 rounded-[min(var(--radius-md),8px)] px-2 text-[0.625rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3;
+      @apply h-6 min-w-6 rounded-[min(var(--radius-md),8px)] px-2 text-[0.625rem] [line-height:inherit] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3;
     }
   }
 }
@@ -3358,14 +3358,6 @@
   @layer components {
     &:where(.style-mira *) {
       @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 [[data-slot=code-block]>&]:[&>:is(button)]:bg-background [[data-slot=code-block]>&]:[&>:is(button)]:ring-1 [[data-slot=code-block]>&]:[&>:is(button)]:ring-foreground/10;
-    }
-  }
-}
-
-@utility cn-code-block-copy-button {
-  @layer components {
-    &:where(.style-mira *) {
-
     }
   }
 }

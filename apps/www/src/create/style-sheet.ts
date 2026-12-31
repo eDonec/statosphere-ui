@@ -18,7 +18,7 @@ export async function styleSheet(): Promise<string> {
     `@layer theme, base, components, utilities;`,
     `@import "tailwindcss/theme.css" layer(theme);`,
     `@import "tailwindcss/utilities.css" layer(utilities) source(none);`,
-    `@import "@statosphere/ui/styles/ui.css";`,
+    `@import "@statosphere/ui/styles/base.css";`,
     ...styles.map((path) => `@import "${path}";`),
     `@source inline("${[...names].join(" ")}");`,
     marks,

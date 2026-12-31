@@ -56,7 +56,7 @@ Add the components to your project:
 npm install @statosphere/ui
 ```
 
-It needs StatoSphere 0.11.0 or later. With pnpm, a new site can start with an older one: see [what to do then](/docs/installation#if-pnpm-gives-an-older-statosphere).
+It needs StatoSphere 0.12.0 or later. With pnpm, a new site can start with an older one: see [what to do then](/docs/installation#if-pnpm-gives-an-older-statosphere).
 
 ### Configure import aliases
 
@@ -90,14 +90,12 @@ The `@` alias is a preference. You can use other aliases if you want. If you use
 
 ### Configure styles
 
-Import the theme and one of the eight styles, and tell Tailwind that the components have class names too. You can learn more about the variables in the [theming section](/docs/theming).
+Import the theme and one of the eight styles. You can learn more about the variables in the [theming section](/docs/theming).
 
 ```css showLineNumbers title="src/styles.css"
 @import "tailwindcss" source("./");
 @import "@statosphere/ui/styles/ui.css";
 @import "@statosphere/ui/styles/style-nova.css";
-
-@source "../node_modules/@statosphere/ui/src";
 ```
 
 The styles are `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea` and `sera`. The class `style-nova` on the document turns the style on:
@@ -168,9 +166,31 @@ You can now use the components in your pages.
 
 </Steps>
 
+## Styles of the components you use
+
+This is about components from the package. A component that the CLI copied has its classes in your own files.
+
+`ui.css` finds the components by itself. In `stato build` it reads the files of your site, takes each import from `@statosphere/ui`, and adds what those files import in turn: `Dialog` brings the styles of `Button`. There is no list to keep. It also reads the packages of your workspace and the packages from npm that depend on `@statosphere/ui`.
+
+`stato dev` and `stato build --watch` have the styles of all components, so that a new import has its look at once.
+
+The build takes the styles of all components as well when it cannot be sure which ones you use. It then writes one line that names the file:
+
+- A name is put together, as in `` import(`@statosphere/ui/${name}`) ``. Write each import in full.
+- The package has another name, through `paths` in `tsconfig.json`, `imports` in `package.json` or an alias of esbuild. Import from `@statosphere/ui/<component>`.
+- No file imports a component.
+
+One case it cannot see: an esbuild plugin of your own that turns another name into a component of the package, and does not have `@statosphere/ui` in a file of your site. Name the whole package as a source there:
+
+```css title="src/styles.css"
+@source "../node_modules/@statosphere/ui/src";
+```
+
+This line always gives the styles of all components. The setup of versions 0.1.0 and 0.1.1 had it. Remove it to get the smaller CSS.
+
 ## Use both ways
 
 A component from the package and one that the CLI copied can stand on the same page. What you have to add depends on where you started:
 
 - **From the package:** create the `components.json` above, then `add` what you want to change. The CSS stays as it is.
-- **From the CLI:** its CSS file has no styles for the package. Install `@statosphere/ui`, put the lines for `ui.css`, the style and `@source` of [Configure styles](#configure-styles) after the other imports, and the class of the style on `<html>`. Without them, a component from the package has no look. Your own colors stay.
+- **From the CLI:** its CSS file has no styles for the package. Install `@statosphere/ui`, put the lines for `ui.css` and the style of [Configure styles](#configure-styles) after the other imports, and the class of the style on `<html>`. Without them, a component from the package has no look. Your own colors stay.

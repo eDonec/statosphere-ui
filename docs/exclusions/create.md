@@ -13,7 +13,6 @@ The site is static, so nothing is computed when a page is requested.
 | The template grid, `template` | One template, `site`. `template=site-monorepo` stands for the monorepo switch |
 | The framework list of `/typeset` | One way to load fonts, Fontsource |
 | `preview`: Devtools, the testing baselines of typeset, `recipe` and `elements` | Shown in development only, or not offered at all |
-| `chart-example` in the preview, and the charts in the cards of the two boards | `docs/exclusions/charts.md` |
 | The examples of chat components in the preview | `docs/exclusions/chat.md`. The typeset content named Chat stays: it is plain rendered markdown |
 
 ## How the preview changes with no reload

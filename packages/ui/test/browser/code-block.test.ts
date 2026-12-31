@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
 const code = 'const a = "<b>" & 1\n\nexport default a';
@@ -52,6 +53,30 @@ test.describe("CodeBlock", () => {
     await expect(button).toHaveAccessibleName("Copied");
     expect(await calls("click")).toEqual([[false]]);
     expect(await page.evaluate("written")).toEqual([code]);
+  });
+
+  test("the copy button is the element of render, and copies with the pointer and each key", async ({ page, visit, calls }) => {
+    await visit("code-block/Rendered");
+    const [link, own, off] = [0, 1, 2].map((index) => page.locator("[data-slot=code-block-copy-button]").nth(index)) as [Locator, Locator, Locator];
+    await expect(link).toHaveJSProperty("localName", "a");
+    await expect(link).toHaveRole("button");
+    await expect(link).not.toHaveAttribute("value");
+    await expect(link).not.toHaveAttribute("type");
+    await link.click();
+    await expect(link).toHaveAccessibleName("Copied");
+    await link.press("Space");
+    expect(await page.evaluate("written")).toEqual([code, code]);
+    expect(await calls("click")).toHaveLength(2);
+    await expect(own).toHaveAttribute("data-mine", "");
+    await expect(own).toHaveAttribute("type", "button");
+    await own.press("Enter");
+    await expect(own).toHaveAccessibleName("Copied");
+    expect(await page.evaluate("written")).toEqual([code, code, code]);
+    await expect(off).toHaveAttribute("aria-disabled", "true");
+    await off.dispatchEvent("click");
+    await page.waitForTimeout(100);
+    await expect(off).toHaveAccessibleName("Copy");
+    expect(await page.evaluate("written")).toHaveLength(3);
   });
 
   test("the copy button follows a disabled state", async ({ page, visit }) => {

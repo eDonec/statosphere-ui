@@ -31,6 +31,14 @@ const Handler = () => (
   <CodeBlockCopyButton value={code} onClick={(event) => record("click", event.currentTarget.hasAttribute("data-copied"))} />
 );
 
+const Rendered = () => (
+  <div>
+    <CodeBlockCopyButton value={code} nativeButton={false} render={<a href="#there" />} onClick={() => record("click")} />
+    <CodeBlockCopyButton value={code} render={<button data-mine="" />} />
+    <CodeBlockCopyButton value={code} nativeButton={false} render={<span />} disabled />
+  </div>
+);
+
 function Disabled() {
   let disabled = $state(true);
   return (
@@ -118,4 +126,4 @@ async function Highlighted() {
 
 const Streamed = () => <pre use={stream} />;
 
-export { Copying, Disabled, Floating, Handler, Highlighted, Numbered, NumberedText, Parts, Streamed, Wrap };
+export { Copying, Disabled, Floating, Handler, Highlighted, Numbered, NumberedText, Parts, Rendered, Streamed, Wrap };

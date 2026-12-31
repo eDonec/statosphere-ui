@@ -11,7 +11,7 @@ grep -A3 '"node_modules/statosphere": {' package-lock.json
 git commit -m "chore: lock statosphere" package-lock.json
 ```
 
-The first line has to give the version that `NEEDED_STATOSPHERE` in `packages/cli/src/registry/constants.ts` names. The entry in the lock file has to have it too, with an address at `registry.npmjs.org`: a path to a tarball does not belong there.
+When the second command changes nothing, there is nothing to commit. The first line has to give the version that `NEEDED_STATOSPHERE` in `packages/cli/src/registry/constants.ts` names. The entry in the lock file has to have it too, with an address at `registry.npmjs.org`: a path to a tarball does not belong there.
 
 ## 2. The checks
 

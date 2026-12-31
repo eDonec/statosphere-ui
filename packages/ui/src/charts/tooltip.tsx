@@ -1,8 +1,10 @@
 import type { Children } from "statosphere";
 import { layout, percent } from "../lib/chart/layout";
+import { PolarTip } from "./polar-tip";
+import { ChartPoint } from "./point";
 import { ChartData, ChartNames, ChartParts, ChartPass, halfOf, keysOf, nameOf } from "./parts";
 
-export const ChartPoint = $context<{ index: number }>();
+export { ChartPoint };
 
 export interface ChartTooltipProps {
   content?: Children;
@@ -18,6 +20,12 @@ export function Tooltip({ content, cursor = true, defaultIndex, offset = 10 }: C
     parts.told = true;
     return <></>;
   }
+  if (parts.kind === "pie" || parts.kind === "radar" || parts.kind === "radial")
+    return (
+      <PolarTip cursor={cursor} defaultIndex={defaultIndex} offset={offset}>
+        {content}
+      </PolarTip>
+    );
   return (
     <Tip cursor={cursor} defaultIndex={defaultIndex} offset={offset}>
       {content}

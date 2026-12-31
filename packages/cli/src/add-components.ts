@@ -87,7 +87,6 @@ async function addProjectComponents(
 
   await updateDependencies(tree.dependencies, tree.devDependencies, config, {
     silent: options.silent,
-    interactive: options.interactive,
   });
 
   await updateTailwindConfig(tree.tailwind?.config, config, {
@@ -150,7 +149,6 @@ async function addWorkspaceComponents(
 
   await updateDependencies(tree.dependencies, tree.devDependencies, mainTargetConfig, {
     silent: true,
-    interactive: options.interactive,
   });
 
   let tailwindConfigWarning: string | undefined;

@@ -369,7 +369,7 @@ export class RegistryInvalidNamespaceError extends RegistryError {
   readonly name: string;
 
   constructor(name: string) {
-    const message = `Invalid registry namespace: "${name}". Registry names must start with @ (e.g., @statosphere, @v0).`;
+    const message = `Invalid registry namespace: "${name}". Registry names must start with @ (e.g., @statosphere, @acme).`;
 
     super(message, {
       code: RegistryErrorCode.VALIDATION_ERROR,

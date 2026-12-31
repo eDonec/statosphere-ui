@@ -639,7 +639,7 @@ describe("add command", () => {
         await expect(runAdd(["toaster"], cwd)).rejects.toThrow("process.exit:1")
 
         expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining("toaster component is deprecated")
+          expect.stringContaining("Add toast or sonner instead")
         )
         expect(addComponents).not.toHaveBeenCalled()
       })

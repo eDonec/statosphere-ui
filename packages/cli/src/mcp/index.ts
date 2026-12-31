@@ -105,7 +105,7 @@ const tools: Tool[] = [
   {
     name: "get_project_registries",
     description:
-      "Get configured registry names from components.json - Returns error if no components.json exists (use init_project to create one)",
+      "Get configured registry names from components.json - Returns error if no components.json exists (run the init command of the CLI to create one)",
     call: registryTool(async () => {
       const config = await getMcpConfig(process.cwd());
 
@@ -135,7 +135,7 @@ const tools: Tool[] = [
 
   {
     name: "list_items_in_registries",
-    description: "List items from registries (requires components.json - use init_project if missing)",
+    description: "List items from registries (requires components.json - run the init command of the CLI if missing)",
     fields: {
       registries: listRegistriesField,
       types: typesField,
@@ -222,7 +222,7 @@ const tools: Tool[] = [
         return textResult(
           dedent`No items found matching "${args.query}" in registries ${registries.join(
             ", ",
-          )}, Try searching with a different query or registry.${skippedNote}`,
+          )}. Try searching with a different query or registry.${skippedNote}`,
         );
       }
 

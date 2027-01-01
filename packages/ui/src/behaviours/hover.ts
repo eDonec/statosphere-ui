@@ -236,9 +236,12 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     blocked = !!trigger;
     hide();
   };
-  meet(popup, signal, bind, ["data-popup"]);
+  const met = meet(popup, signal, bind, ["data-popup"]);
   const under = partsOf("data-popup", popup.id).find((trigger) => trigger.matches(":hover") && !trigger.querySelector(`:is(${layers}):hover`));
-  if (under && matchMedia("(hover:hover)").matches) enter(under);
+  if (under && matchMedia("(hover:hover)").matches) {
+    met(under);
+    enter(under);
+  }
   whileOpen(popup, signal, (signal) => {
     document.addEventListener("pointermove", travel, { signal });
     document.documentElement.addEventListener("pointerleave", () => leave(), { signal });

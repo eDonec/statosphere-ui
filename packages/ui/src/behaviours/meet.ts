@@ -10,7 +10,7 @@ function look({ target }: Event): void {
     for (const name of names) for (const bind of waiting.get(`${name} ${trigger.getAttribute(name)}`) ?? []) bind(trigger);
 }
 
-export function meet(popup: HTMLElement, signal: AbortSignal, bind: Bind, by = names.slice(0, 2)): void {
+export function meet(popup: HTMLElement, signal: AbortSignal, bind: Bind, by = names.slice(0, 2)): Bind {
   const met = new WeakSet<Element>();
   const once: Bind = (trigger) => {
     if (met.has(trigger)) return;
@@ -27,4 +27,5 @@ export function meet(popup: HTMLElement, signal: AbortSignal, bind: Bind, by = n
     }
     if (!waiting.size) for (const name of events) document.removeEventListener(name, look, true);
   });
+  return once;
 }

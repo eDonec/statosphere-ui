@@ -28,29 +28,34 @@ test.describe("Hover Card", () => {
     await expect(card(page)).toBeHidden();
   });
 
-  test("stays closed when a pointer that came to its link before the script leaves before the delay is over", async ({ page }) => {
-    let arrive = (): void => {};
-    const here = new Promise<void>((done) => (arrive = done));
-    await page.route("**/*.js", async (route) => {
-      await here;
-      await route.continue();
+  for (const silent of [false, true])
+    test(`stays closed when a pointer that came to its link before the script leaves before the delay is over${silent ? ", also when only its move is told, as in Firefox" : ""}`, async ({ page }) => {
+      let arrive = (): void => {};
+      const here = new Promise<void>((done) => (arrive = done));
+      await page.route("**/*.js", async (route) => {
+        await here;
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        const real = window.setTimeout;
+        Object.assign(window, { waits: [], setTimeout: (run: () => void, wait = 0) => ((window as unknown as { waits: number[] }).waits.push(wait), real(run, wait)) });
+      });
+      if (silent)
+        await page.addInitScript(() => {
+          for (const type of ["pointerover", "pointerenter", "pointerout", "pointerleave"]) addEventListener(type, (event) => event.stopImmediatePropagation(), true);
+        });
+      await page.goto("/hover-card/Default/", { waitUntil: "commit" });
+      await link(page).hover();
+      arrive();
+      await page.waitForFunction(() => (window as unknown as { waits: number[] }).waits.includes(600));
+      await page.mouse.move(1000, 650);
+      const opened = await page.evaluate(() => new Promise((done) => {
+        addEventListener("toggle", () => done(true), true);
+        setTimeout(() => done(false), 900);
+      }));
+      expect(opened).toBe(false);
+      await expect(card(page)).toBeHidden();
     });
-    await page.addInitScript(() => {
-      const real = window.setTimeout;
-      Object.assign(window, { waits: [], setTimeout: (run: () => void, wait = 0) => ((window as unknown as { waits: number[] }).waits.push(wait), real(run, wait)) });
-    });
-    await page.goto("/hover-card/Default/", { waitUntil: "commit" });
-    await link(page).hover();
-    arrive();
-    await page.waitForFunction(() => (window as unknown as { waits: number[] }).waits.includes(600));
-    await page.mouse.move(1000, 650);
-    const opened = await page.evaluate(() => new Promise((done) => {
-      addEventListener("toggle", () => done(true), true);
-      setTimeout(() => done(false), 900);
-    }));
-    expect(opened).toBe(false);
-    await expect(card(page)).toBeHidden();
-  });
 
   test("opens under a pointer that came to its link before the script", async ({ page }) => {
     let arrive = (): void => {};

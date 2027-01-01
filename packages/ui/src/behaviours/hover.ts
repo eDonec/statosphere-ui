@@ -241,6 +241,15 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   if (under && matchMedia("(hover:hover)").matches) {
     met(under);
     enter(under);
+    const first = wait;
+    const moved = (event: PointerEvent): void => {
+      const next = layer(event);
+      if (next === under || !first || wait !== first) return;
+      clearTimeout(wait);
+      wait = undefined;
+      if (next?.matches(selector)) enter(next as HTMLElement, event);
+    };
+    document.addEventListener("pointermove", moved, { signal, capture: true, once: true });
   }
   whileOpen(popup, signal, (signal) => {
     document.addEventListener("pointermove", travel, { signal });

@@ -107,7 +107,7 @@ export default (viewport: HTMLElement) => {
   const enter = ({ pointerType }: PointerEvent) => pointerType !== "touch" && hover(true);
   root.addEventListener("pointerover", enter, { signal });
   root.addEventListener("pointermove", enter, { signal });
-  root.addEventListener("pointerleave", () => hover(false), { signal });
+  for (const name of ["pointerleave", "mouseleave"]) root.addEventListener(name, () => hover(false), { signal });
   if (viewport.matches(":hover")) hover(true);
 
   for (const axis of axes) {

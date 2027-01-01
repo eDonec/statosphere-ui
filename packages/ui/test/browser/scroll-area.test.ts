@@ -221,6 +221,24 @@ test.describe("the pointer", () => {
     return { x: x + width / 2, y: y + height / 2 };
   };
 
+  test("drops [data-hovering] when a mouse that was there before the script leaves and only mouseleave is told, as in Firefox", async ({ page }) => {
+    let arrive = (): void => {};
+    const here = new Promise<void>((done) => (arrive = done));
+    await page.route("**/*.js", async (route) => {
+      await here;
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      for (const type of ["pointerover", "pointerenter", "pointerout", "pointerleave", "pointermove"]) addEventListener(type, (event) => event.stopImmediatePropagation(), true);
+    });
+    await page.goto("/scroll-area/Both/", { waitUntil: "commit" });
+    await viewport(page).hover();
+    arrive();
+    await expect(bar(page, "vertical")).toHaveAttribute("data-hovering", "");
+    await page.mouse.move(900, 700);
+    await expect.poll(() => bar(page, "vertical").getAttribute("data-hovering")).toBeNull();
+  });
+
   test("adds [data-hovering] to the bars while a mouse is over the area", async ({ page, visit }) => {
     await visit("scroll-area/Both");
     await page.mouse.move(900, 700);

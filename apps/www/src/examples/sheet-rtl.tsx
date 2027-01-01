@@ -20,6 +20,7 @@ const translations = {
     description:
       "Make changes to your profile here. Click save when you're done.",
     name: "Name",
+    fullName: "Omar Benali",
     username: "Username",
     save: "Save changes",
     close: "Close",
@@ -30,6 +31,7 @@ const translations = {
     description:
       "قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.",
     name: "الاسم",
+    fullName: "عمر بن علي",
     username: "اسم المستخدم",
     save: "حفظ التغييرات",
     close: "إغلاق",
@@ -57,11 +59,11 @@ export default function SheetRtl() {
         <FieldGroup class="px-4">
           <Field>
             <FieldLabel for="sheet-rtl-name">{t.name}</FieldLabel>
-            <Input id="sheet-rtl-name" value="Pedro Duarte" />
+            <Input id="sheet-rtl-name" value={t.fullName} />
           </Field>
           <Field>
             <FieldLabel for="sheet-rtl-username">{t.username}</FieldLabel>
-            <Input id="sheet-rtl-username" value="peduarte" />
+            <Input id="sheet-rtl-username" value="omar" />
           </Field>
         </FieldGroup>
         <SheetFooter>

@@ -23,22 +23,22 @@ export function EmptyAvatarGroup() {
         <EmptyMedia>
           <AvatarGroup class="grayscale">
             <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+              <AvatarFallback>AH</AvatarFallback>
             </Avatar>
             <Avatar>
               <AvatarImage
-                src="https://github.com/maxleiter.png"
-                alt="@maxleiter"
+                src="/avatars/jonas.svg"
+                alt="@jonas"
               />
-              <AvatarFallback>LR</AvatarFallback>
+              <AvatarFallback>JW</AvatarFallback>
             </Avatar>
             <Avatar>
               <AvatarImage
-                src="https://github.com/evilrabbit.png"
-                alt="@evilrabbit"
+                src="/avatars/mei.svg"
+                alt="@mei"
               />
-              <AvatarFallback>ER</AvatarFallback>
+              <AvatarFallback>MT</AvatarFallback>
             </Avatar>
           </AvatarGroup>
         </EmptyMedia>

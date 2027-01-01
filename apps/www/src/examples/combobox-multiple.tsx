@@ -12,11 +12,11 @@ import {
 } from "@statosphere/ui/combobox";
 
 const frameworks = [
-  "Next.js",
-  "SvelteKit",
-  "Nuxt.js",
-  "Remix",
-  "Astro",
+  "Northstar",
+  "Sailcloth",
+  "Nutshell",
+  "Riverbed",
+  "Almanac",
 ] as const;
 
 export default function ComboboxMultiple() {

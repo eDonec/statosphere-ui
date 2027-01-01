@@ -89,11 +89,11 @@ export default function ComboboxExample() {
 }
 
 const frameworks = [
-  "Next.js",
-  "SvelteKit",
-  "Nuxt.js",
-  "Remix",
-  "Astro",
+  "Northstar",
+  "Sailcloth",
+  "Nutshell",
+  "Riverbed",
+  "Almanac",
 ] as const
 
 const countries = [
@@ -613,7 +613,7 @@ function ComboboxDisabled() {
   );
 }
 
-const disabledFrameworks = ["Nuxt.js", "Remix"]
+const disabledFrameworks = ["Nutshell", "Riverbed"]
 
 function ComboboxDisabledItems() {
   return (
@@ -1142,32 +1142,32 @@ const items = [
     value: null,
   },
   {
-    label: "React",
-    value: "react",
+    label: "Rosewood",
+    value: "rosewood",
   },
   {
-    label: "Vue",
-    value: "vue",
+    label: "Vista",
+    value: "vista",
   },
   {
-    label: "Angular",
-    value: "angular",
+    label: "Anchor",
+    value: "anchor",
   },
   {
-    label: "Svelte",
-    value: "svelte",
+    label: "Sailcloth",
+    value: "sailcloth",
   },
   {
-    label: "Solid",
-    value: "solid",
+    label: "Slate",
+    value: "slate",
   },
   {
-    label: "Preact",
-    value: "preact",
+    label: "Pebble",
+    value: "pebble",
   },
   {
-    label: "Next.js",
-    value: "next.js",
+    label: "Northstar",
+    value: "northstar",
   },
 ]
 

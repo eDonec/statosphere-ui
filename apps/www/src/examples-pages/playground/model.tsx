@@ -18,8 +18,8 @@ const Explained = () => (
 );
 
 export function Model() {
-  let chosen = $state("text-davinci-003");
-  let peeked = $state("text-davinci-003");
+  let chosen = $state("atlas-large");
+  let peeked = $state("atlas-large");
   return (
     <div class="grid gap-3">
       <Explained />
@@ -43,7 +43,7 @@ export function Model() {
               </div>
             ))}
           </div>
-          <Command loop defaultValue="text-davinci-003" onValueChange={(name) => (peeked = name)}>
+          <Command loop defaultValue="atlas-large" onValueChange={(name) => (peeked = name)}>
             <CommandInput placeholder="Search Models..." />
             <CommandList class="h-(--cmdk-list-height) max-h-[400px]">
               <CommandEmpty>No Models found.</CommandEmpty>

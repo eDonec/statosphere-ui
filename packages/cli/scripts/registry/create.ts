@@ -42,6 +42,8 @@ export function createRegistry({ components: folder, blocks, charts, styles }: R
   const items = [...componentItems, ...getBlockItems(pages, componentItems)];
   const sources = new Map(items.flatMap((source) => source.files).map((file) => [file.path, file]));
   const { transform } = transformer(folder, (path) => sources.get(path)!.code);
+  const contentOf = (path: string, style: string) =>
+    sources.get(path)!.type === "registry:file" ? sources.get(path)!.code : transform(path, style);
   const written = new Map<string, () => string>();
   const put = (path: string, value: () => unknown) => written.set(path, () => `${JSON.stringify(value(), null, 2)}\n`);
   const fixed: RegistryItem[] = [...fonts, ...THEMES];
@@ -60,7 +62,7 @@ export function createRegistry({ components: folder, blocks, charts, styles }: R
       putItem(item.name, () => item);
     }
     for (const source of items) {
-      putItem(source.item.name, () => withFiles(source, name, (path) => transform(path, name)));
+      putItem(source.item.name, () => withFiles(source, name, (path) => contentOf(path, name)));
     }
     for (const item of fixed) {
       putItem(item.name, () => item);

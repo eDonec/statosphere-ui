@@ -54,7 +54,7 @@ export function SocialLinks() {
               </InputGroupAddon>
               <InputGroupInput
                 id="instagram-handle"
-                value="@julianduryea_music"
+                value="@diego_music"
               />
             </InputGroup>
           </Field>

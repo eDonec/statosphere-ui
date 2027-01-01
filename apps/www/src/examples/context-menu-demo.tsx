@@ -62,10 +62,10 @@ export default function ContextMenuDemo() {
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuRadioGroup defaultValue="pedro">
+          <ContextMenuRadioGroup defaultValue="diego">
             <ContextMenuLabel>People</ContextMenuLabel>
-            <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="diego">Diego Morales</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="jonas">Jonas Weber</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent>

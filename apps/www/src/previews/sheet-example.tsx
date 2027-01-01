@@ -43,11 +43,11 @@ function SheetWithForm() {
             <FieldGroup>
               <Field>
                 <FieldLabel for="sheet-demo-name">Name</FieldLabel>
-                <Input id="sheet-demo-name" value="Pedro Duarte" />
+                <Input id="sheet-demo-name" value="Diego Morales" />
               </Field>
               <Field>
                 <FieldLabel for="sheet-demo-username">Username</FieldLabel>
-                <Input id="sheet-demo-username" value="@peduarte" />
+                <Input id="sheet-demo-username" value="@diego" />
               </Field>
             </FieldGroup>
           </div>

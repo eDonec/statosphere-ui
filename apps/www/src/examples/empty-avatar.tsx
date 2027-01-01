@@ -8,8 +8,8 @@ export default function EmptyAvatar() {
       <EmptyHeader>
         <EmptyMedia variant="default">
           <Avatar class="size-12">
-            <AvatarImage src="https://github.com/shadcn.png" class="grayscale" />
-            <AvatarFallback>LR</AvatarFallback>
+            <AvatarImage src="/avatars/amira.svg" class="grayscale" />
+            <AvatarFallback>AH</AvatarFallback>
           </Avatar>
         </EmptyMedia>
         <EmptyTitle>User Offline</EmptyTitle>

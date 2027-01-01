@@ -52,7 +52,7 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div class="flex flex-col">
-                  <span class="font-medium">Blue Bottle Coffee</span>
+                  <span class="font-medium">Harbor Coffee</span>
                   <span class="text-sm text-muted-foreground">
                     Food & Drink
                   </span>
@@ -104,7 +104,7 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div class="flex flex-col">
-                  <span class="font-medium">Whole Foods Market</span>
+                  <span class="font-medium">Corner Market</span>
                   <span class="text-sm text-muted-foreground">
                     Groceries
                   </span>
@@ -156,7 +156,7 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div class="flex flex-col">
-                  <span class="font-medium">Stripe Payout</span>
+                  <span class="font-medium">Client Payout</span>
                   <span class="text-sm text-muted-foreground">Income</span>
                 </div>
               </TableCell>
@@ -206,7 +206,7 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div class="flex flex-col">
-                  <span class="font-medium">Uber Technologies</span>
+                  <span class="font-medium">Taxi Ride</span>
                   <span class="text-sm text-muted-foreground">
                     Transport
                   </span>
@@ -258,7 +258,7 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div class="flex flex-col">
-                  <span class="font-medium">Netflix Subscription</span>
+                  <span class="font-medium">Streaming Subscription</span>
                   <span class="text-sm text-muted-foreground">
                     Entertainment
                   </span>

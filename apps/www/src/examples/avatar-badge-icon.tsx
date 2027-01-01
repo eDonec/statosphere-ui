@@ -5,8 +5,8 @@ import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@statosphere/u
 export default function AvatarBadgeIconExample() {
   return (
     <Avatar class="grayscale">
-      <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
-      <AvatarFallback>PP</AvatarFallback>
+      <AvatarImage src="/avatars/diego.svg" alt="@diego" />
+      <AvatarFallback>DM</AvatarFallback>
       <AvatarBadge>
         <PlusIcon />
       </AvatarBadge>

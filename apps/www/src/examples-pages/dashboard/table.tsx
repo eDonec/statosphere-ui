@@ -41,7 +41,7 @@ const views = [
 
 const size = 10;
 const sizes = ["10", "20", "30", "40", "50"].map((value) => ({ value, label: value }));
-const reviewers = ["Eddie Lake", "Jamik Tashpulatov"].map((value) => ({ value, label: value }));
+const reviewers = ["Jonas Weber", "Nia Okoro"].map((value) => ({ value, label: value }));
 
 const save = (header: string) =>
   toast.promise(new Promise((done) => setTimeout(done, 1000)), { loading: `Saving ${header}`, success: "Done", error: "Error" });

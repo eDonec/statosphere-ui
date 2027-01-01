@@ -252,22 +252,22 @@ function CardMeetingNotes() {
         <CardFooter>
           <AvatarGroup>
             <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+              <AvatarFallback>AH</AvatarFallback>
             </Avatar>
             <Avatar>
               <AvatarImage
-                src="https://github.com/maxleiter.png"
-                alt="@maxleiter"
+                src="/avatars/jonas.svg"
+                alt="@jonas"
               />
-              <AvatarFallback>LR</AvatarFallback>
+              <AvatarFallback>JW</AvatarFallback>
             </Avatar>
             <Avatar>
               <AvatarImage
-                src="https://github.com/evilrabbit.png"
-                alt="@evilrabbit"
+                src="/avatars/mei.svg"
+                alt="@mei"
               />
-              <AvatarFallback>ER</AvatarFallback>
+              <AvatarFallback>MT</AvatarFallback>
             </Avatar>
             <AvatarGroupCount>+8</AvatarGroupCount>
           </AvatarGroup>
@@ -283,9 +283,9 @@ function CardWithImage() {
       <Card size="default" class="relative mx-auto w-full max-w-sm pt-0">
         <div class="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
-          src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
+          src="/covers/dunes.svg"
+          alt="Dunes at sunset"
+          title="Dunes at sunset"
           class="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
@@ -318,9 +318,9 @@ function CardWithImageSmall() {
       <Card size="sm" class="relative mx-auto w-full max-w-sm pt-0">
         <div class="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
-          src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
+          src="/covers/dunes.svg"
+          alt="Dunes at sunset"
+          title="Dunes at sunset"
           class="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>

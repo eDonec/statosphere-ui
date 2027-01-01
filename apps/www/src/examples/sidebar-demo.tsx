@@ -66,9 +66,9 @@ type Icon = (props: { class?: string }) => JSX.Element;
 
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: "Amira Haddad",
+    email: "amira@example.com",
+    avatar: "/avatars/amira.svg",
   },
   teams: [
     {
@@ -82,7 +82,7 @@ const data = {
       plan: "Startup",
     },
     {
-      name: "Evil Corp.",
+      name: "Acme Labs",
       logo: CommandIcon,
       plan: "Free",
     },
@@ -402,7 +402,7 @@ function NavUser({
           >
             <Avatar class="h-8 w-8 rounded-lg">
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+              <AvatarFallback class="rounded-lg">AH</AvatarFallback>
             </Avatar>
             <div class="grid flex-1 text-left text-sm leading-tight">
               <span class="truncate font-medium">{user.name}</span>
@@ -421,7 +421,7 @@ function NavUser({
                 <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                   <Avatar class="h-8 w-8 rounded-lg">
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+                    <AvatarFallback class="rounded-lg">AH</AvatarFallback>
                   </Avatar>
                   <div class="grid flex-1 text-left text-sm leading-tight">
                     <span class="truncate font-medium">{user.name}</span>

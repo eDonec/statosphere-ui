@@ -41,7 +41,7 @@ const data = {
       plan: "Startup",
     },
     {
-      name: "Evil Corp.",
+      name: "Acme Labs",
       logo: (
         <Icon
           lucide="TerminalIcon"

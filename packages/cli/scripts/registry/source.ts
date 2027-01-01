@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, posix, relative } from "node:path";
 import { applyEdits, type TextEdit } from "../../src/codemod/edits.ts";
 import { getDescendants, isCallExpression, parseModule } from "../../src/codemod/parse.ts";
@@ -98,27 +98,40 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
         ...paths,
         ...sources.map((file) => [`blocks/${name}/${file}`, `blocks/${name}/${file}`] as const),
       ]);
-      return {
-        name,
-        ...details,
-        files: sources.map((file) => {
-          const source = `blocks/${name}/${file}`;
-          const isPage = file === "page.tsx";
-          const type = isPage
-            ? "registry:page"
-            : file.startsWith("lib/")
-              ? "registry:lib"
-              : file.startsWith("hooks/")
-                ? "registry:hook"
-                : "registry:component";
-          return {
-            ...readSource(join(folder, name, file), { source, path: source, type, paths: own }),
-            ...(isPage && { target: `app/${page}/page.tsx` }),
-          };
-        }),
-      };
+      const files = sources.map((file): SourceFile => {
+        const source = `blocks/${name}/${file}`;
+        const isPage = file === "page.tsx";
+        const type = isPage
+          ? "registry:page"
+          : file.startsWith("lib/")
+            ? "registry:lib"
+            : file.startsWith("hooks/")
+              ? "registry:hook"
+              : "registry:component";
+        return {
+          ...readSource(join(folder, name, file), { source, path: source, type, paths: own }),
+          ...(isPage && { target: `app/${page}/page.tsx` }),
+        };
+      });
+      return { name, ...details, files: [...files, ...readPictures(join(folder, "../../public"), files)] };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const PICTURE = /"\/([\w/-]+\.svg)"/g;
+
+function readPictures(folder: string, files: SourceFile[]): SourceFile[] {
+  return [...new Set(files.flatMap(({ code }) => [...code.matchAll(PICTURE)].map(([, name]) => name)))]
+    .filter((name) => existsSync(join(folder, name)))
+    .sort()
+    .map((name) => ({
+      path: `public/${name}`,
+      type: "registry:file",
+      target: `public/${name}`,
+      code: readFileSync(join(folder, name), "utf8"),
+      imports: [],
+      packages: [],
+    }));
 }
 
 export function readCharts(folder: string, components: Map<string, SourceFile>): BlockSource[] {

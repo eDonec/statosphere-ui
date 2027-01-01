@@ -169,18 +169,18 @@ function TableSimple() {
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell class="font-medium">Sarah Chen</TableCell>
-            <TableCell>sarah.chen@acme.com</TableCell>
+            <TableCell class="font-medium">Mei Tanaka</TableCell>
+            <TableCell>mei@example.com</TableCell>
             <TableCell class="text-right">Admin</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell class="font-medium">Marc Rodriguez</TableCell>
-            <TableCell>marcus.rodriguez@acme.com</TableCell>
+            <TableCell class="font-medium">Diego Morales</TableCell>
+            <TableCell>diego@example.com</TableCell>
             <TableCell class="text-right">User</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell class="font-medium">Emily Watson</TableCell>
-            <TableCell>emily.watson@acme.com</TableCell>
+            <TableCell class="font-medium">Clara Dubois</TableCell>
+            <TableCell>clara@example.com</TableCell>
             <TableCell class="text-right">User</TableCell>
           </TableRow>
         </TableBody>
@@ -355,26 +355,26 @@ function TableWithActions() {
 }
 
 const people = [
-  { value: "sarah", label: "Sarah Chen" },
-  { value: "marcus", label: "Marc Rodriguez" },
-  { value: "emily", label: "Emily Watson" },
-  { value: "david", label: "David Kim" },
+  { value: "mei", label: "Mei Tanaka" },
+  { value: "diego", label: "Diego Morales" },
+  { value: "clara", label: "Clara Dubois" },
+  { value: "hana", label: "Hana Kim" },
 ]
 
 const tasks = [
   {
     task: "Design homepage",
-    assignee: "sarah",
+    assignee: "mei",
     status: "In Progress",
   },
   {
     task: "Implement API",
-    assignee: "marcus",
+    assignee: "diego",
     status: "Pending",
   },
   {
     task: "Write tests",
-    assignee: "emily",
+    assignee: "clara",
     status: "Not Started",
   },
 ]

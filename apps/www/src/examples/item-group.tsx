@@ -15,16 +15,16 @@ import {
 
 const people = [
   {
-    username: "olivia",
-    email: "olivia@example.com",
+    username: "clara",
+    email: "clara@example.com",
   },
   {
-    username: "liam",
-    email: "liam@example.com",
+    username: "jonas",
+    email: "jonas@example.com",
   },
   {
-    username: "noor",
-    email: "noor@example.com",
+    username: "omar",
+    email: "omar@example.com",
   },
 ];
 

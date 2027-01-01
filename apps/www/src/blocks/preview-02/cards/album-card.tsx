@@ -14,7 +14,7 @@ export function AlbumCard() {
       <CardContent class="flex flex-col gap-4">
         <div class="relative overflow-hidden rounded-lg">
           <img
-            src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800&h=800&fit=crop"
+            src="/covers/midnight.svg"
             alt="Synthetic Horizons EP cover art"
             class="aspect-square w-full object-cover"
           />

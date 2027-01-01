@@ -15,15 +15,15 @@ export const User = () => (
   <DropdownMenu>
     <DropdownMenuTrigger render={<Button variant="ghost" class="relative h-8 w-8 rounded-full" aria-label="Account" />}>
       <Avatar class="h-9 w-9">
-        <AvatarImage src="/avatars/03.png" alt="" />
-        <AvatarFallback>SC</AvatarFallback>
+        <AvatarImage src="/avatars/amira.svg" alt="" />
+        <AvatarFallback>AH</AvatarFallback>
       </Avatar>
     </DropdownMenuTrigger>
     <DropdownMenuContent class="w-56" align="end">
       <DropdownMenuGroup>
         <DropdownMenuLabel class="font-normal">
           <div class="flex flex-col space-y-1">
-            <p class="text-sm leading-none font-medium">shadcn</p>
+            <p class="text-sm leading-none font-medium">Amira Haddad</p>
             <p class="text-xs leading-none text-muted-foreground">m@example.com</p>
           </div>
         </DropdownMenuLabel>

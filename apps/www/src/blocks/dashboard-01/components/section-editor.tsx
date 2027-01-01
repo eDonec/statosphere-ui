@@ -47,9 +47,9 @@ const statuses = [
 ]
 
 const reviewers = [
-  { label: "Eddie Lake", value: "Eddie Lake" },
-  { label: "Jamik Tashpulatov", value: "Jamik Tashpulatov" },
-  { label: "Emily Whalen", value: "Emily Whalen" },
+  { label: "Jonas Weber", value: "Jonas Weber" },
+  { label: "Nia Okoro", value: "Nia Okoro" },
+  { label: "Mei Tanaka", value: "Mei Tanaka" },
 ]
 
 export function SectionEditor({ item }: { item: Section }) {

@@ -40,27 +40,27 @@ function AvatarSizes() {
     <Example title="Sizes">
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
       </div>
     </Example>
@@ -73,40 +73,40 @@ function AvatarWithBadge() {
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/jorgezreik.png"
-            alt="@jorgezreik"
+            src="/avatars/nia.svg"
+            alt="@nia"
           />
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/jorgezreik.png"
-            alt="@jorgezreik"
+            src="/avatars/nia.svg"
+            alt="@nia"
           />
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/jorgezreik.png"
-            alt="@jorgezreik"
+            src="/avatars/nia.svg"
+            alt="@nia"
           />
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
         <Avatar>
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
         <Avatar size="lg">
-          <AvatarFallback>JZ</AvatarFallback>
+          <AvatarFallback>NO</AvatarFallback>
           <AvatarBadge />
         </Avatar>
       </div>
@@ -120,10 +120,10 @@ function AvatarWithBadgeIcon() {
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/pranathip.png"
-            alt="@pranathip"
+            src="/avatars/diego.svg"
+            alt="@diego"
           />
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="PlusIcon"
@@ -136,10 +136,10 @@ function AvatarWithBadgeIcon() {
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/pranathip.png"
-            alt="@pranathip"
+            src="/avatars/diego.svg"
+            alt="@diego"
           />
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="PlusIcon"
@@ -152,10 +152,10 @@ function AvatarWithBadgeIcon() {
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/pranathip.png"
-            alt="@pranathip"
+            src="/avatars/diego.svg"
+            alt="@diego"
           />
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="PlusIcon"
@@ -169,7 +169,7 @@ function AvatarWithBadgeIcon() {
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="CheckIcon"
@@ -181,7 +181,7 @@ function AvatarWithBadgeIcon() {
           </AvatarBadge>
         </Avatar>
         <Avatar>
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="CheckIcon"
@@ -193,7 +193,7 @@ function AvatarWithBadgeIcon() {
           </AvatarBadge>
         </Avatar>
         <Avatar size="lg">
-          <AvatarFallback>PP</AvatarFallback>
+          <AvatarFallback>DM</AvatarFallback>
           <AvatarBadge>
             <Icon
               lucide="CheckIcon"
@@ -214,62 +214,62 @@ function AvatarGroupExample() {
     <Example title="Group">
       <AvatarGroup>
         <Avatar size="sm">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
       </AvatarGroup>
       <AvatarGroup>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
       </AvatarGroup>
       <AvatarGroup>
         <Avatar size="lg">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
       </AvatarGroup>
     </Example>
@@ -281,64 +281,64 @@ function AvatarGroupWithCount() {
     <Example title="Group with Count">
       <AvatarGroup>
         <Avatar size="sm">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
       <AvatarGroup>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
       <AvatarGroup>
         <Avatar size="lg">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
@@ -351,22 +351,22 @@ function AvatarGroupWithIconCount() {
     <Example title="Group with Icon Count">
       <AvatarGroup>
         <Avatar size="sm">
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="sm">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
           <Icon
@@ -380,22 +380,22 @@ function AvatarGroupWithIconCount() {
       </AvatarGroup>
       <AvatarGroup>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
           <Icon
@@ -410,27 +410,27 @@ function AvatarGroupWithIconCount() {
       <AvatarGroup>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/shadcn.png"
-            alt="@shadcn"
+            src="/avatars/amira.svg"
+            alt="@amira"
             class="grayscale"
           />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
             class="grayscale"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar size="lg">
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
             class="grayscale"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
           <Icon
@@ -455,27 +455,27 @@ function AvatarInEmpty() {
             <AvatarGroup>
               <Avatar size="lg">
                 <AvatarImage
-                  src="https://github.com/shadcn.png"
-                  alt="@shadcn"
+                  src="/avatars/amira.svg"
+                  alt="@amira"
                   class="grayscale"
                 />
-                <AvatarFallback>CN</AvatarFallback>
+                <AvatarFallback>AH</AvatarFallback>
               </Avatar>
               <Avatar size="lg">
                 <AvatarImage
-                  src="https://github.com/maxleiter.png"
-                  alt="@maxleiter"
+                  src="/avatars/jonas.svg"
+                  alt="@jonas"
                   class="grayscale"
                 />
-                <AvatarFallback>LR</AvatarFallback>
+                <AvatarFallback>JW</AvatarFallback>
               </Avatar>
               <Avatar size="lg">
                 <AvatarImage
-                  src="https://github.com/evilrabbit.png"
-                  alt="@evilrabbit"
+                  src="/avatars/mei.svg"
+                  alt="@mei"
                   class="grayscale"
                 />
-                <AvatarFallback>ER</AvatarFallback>
+                <AvatarFallback>MT</AvatarFallback>
               </Avatar>
               <AvatarGroupCount>
                 <Icon

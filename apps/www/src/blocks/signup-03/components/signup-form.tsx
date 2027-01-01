@@ -35,7 +35,7 @@ export function SignupForm({
             <FieldGroup>
               <Field>
                 <FieldLabel for="name">Full Name</FieldLabel>
-                <Input id="name" type="text" placeholder="John Doe" required />
+                <Input id="name" type="text" placeholder="Jonas Weber" required />
               </Field>
               <Field>
                 <FieldLabel for="email">Email</FieldLabel>

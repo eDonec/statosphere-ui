@@ -279,7 +279,7 @@ export function EditorWorkspace() {
               </Field>
               <Field>
                 <FieldLabel>Author</FieldLabel>
-                <Input value="Elena Rostova" />
+                <Input value="Petra Novak" />
               </Field>
             </FieldGroup>
           </CardContent>

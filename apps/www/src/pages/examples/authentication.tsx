@@ -25,7 +25,7 @@ export default function Authentication() {
           </div>
           <div class="relative z-20 mt-auto">
             <blockquote class="leading-normal text-balance">
-              &ldquo;This library has saved me countless hours of work and helped me deliver stunning designs to my clients faster than ever before.&rdquo; - Sofia Davis
+              &ldquo;This library has saved me countless hours of work and helped me deliver stunning designs to my clients faster than ever before.&rdquo; - Sofia Lindgren
             </blockquote>
           </div>
         </div>

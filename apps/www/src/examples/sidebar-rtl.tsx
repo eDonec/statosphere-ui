@@ -61,6 +61,7 @@ import { Translation } from "../lib/language";
 
 const texts = {
   en: {
+    userName: "Amira Haddad",
     teamName: "Acme Inc",
     teamPlan: "Enterprise",
     platform: "Platform",
@@ -95,6 +96,7 @@ const texts = {
     travel: "Travel",
   },
   ar: {
+    userName: "أميرة حداد",
     teamName: "شركة أكمي",
     teamPlan: "المؤسسة",
     platform: "المنصة",
@@ -187,9 +189,9 @@ export default function SidebarRtl() {
   ];
 
   const user = {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: t.userName,
+    email: "amira@example.com",
+    avatar: "/avatars/amira.svg",
   };
 
   return (
@@ -316,7 +318,7 @@ export default function SidebarRtl() {
                 >
                   <Avatar class="rounded-lg">
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+                    <AvatarFallback class="rounded-lg">AH</AvatarFallback>
                   </Avatar>
                   <div class="grid flex-1 text-start text-sm leading-tight">
                     <span class="truncate font-medium">{user.name}</span>
@@ -337,7 +339,7 @@ export default function SidebarRtl() {
                         <Avatar>
                           <AvatarImage src={user.avatar} alt={user.name} />
                           <AvatarFallback class="rounded-lg">
-                            CN
+                            AH
                           </AvatarFallback>
                         </Avatar>
                         <div class="grid flex-1 text-start text-sm leading-tight">

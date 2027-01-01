@@ -14,11 +14,11 @@ export default function InputForm() {
       <FieldGroup>
         <Field>
           <FieldLabel for="form-name">Name</FieldLabel>
-          <Input id="form-name" type="text" placeholder="Evil Rabbit" required />
+          <Input id="form-name" type="text" placeholder="Mei Tanaka" required />
         </Field>
         <Field>
           <FieldLabel for="form-email">Email</FieldLabel>
-          <Input id="form-email" type="email" placeholder="john@example.com" />
+          <Input id="form-email" type="email" placeholder="jonas@example.com" />
           <FieldDescription>We&apos;ll never share your email with anyone.</FieldDescription>
         </Field>
         <div class="grid grid-cols-2 gap-4">

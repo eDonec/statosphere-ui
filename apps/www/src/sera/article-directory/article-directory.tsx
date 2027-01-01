@@ -33,7 +33,7 @@ const ARTICLE_ROWS = [
   {
     title: "The Future of Sustainable Architecture",
     wordProgress: "1.4k / 2.6k words",
-    author: "Elena Rostova",
+    author: "Petra Novak",
     issue: "Summer 2024",
     status: "in-revision",
     statusLabel: "In revision",
@@ -42,7 +42,7 @@ const ARTICLE_ROWS = [
   {
     title: "Brutalism's Second Act",
     wordProgress: "2.1k / 2.5k words",
-    author: "Marcus Chen",
+    author: "Jonas Weber",
     issue: "Summer 2024",
     status: "final-edit",
     statusLabel: "Final edit",
@@ -51,7 +51,7 @@ const ARTICLE_ROWS = [
   {
     title: "The Typography of Public Spaces",
     wordProgress: "0.5k / 1.5k words",
-    author: "Sarah Jenkins",
+    author: "Clara Dubois",
     issue: "Autumn 2024",
     status: "drafting",
     statusLabel: "Drafting",
@@ -60,7 +60,7 @@ const ARTICLE_ROWS = [
   {
     title: "Rethinking Urban Canopies",
     wordProgress: "1.8k / 1.8k words",
-    author: "David O'Connor",
+    author: "Diego Morales",
     issue: "Summer 2024",
     status: "published",
     statusLabel: "Published",
@@ -69,7 +69,7 @@ const ARTICLE_ROWS = [
   {
     title: "Light, Glass, and the Modern Museum",
     wordProgress: "1.2k / 2.0k words",
-    author: "Amara Osei",
+    author: "Nia Okoro",
     issue: "Autumn 2024",
     status: "in-revision",
     statusLabel: "In revision",
@@ -78,7 +78,7 @@ const ARTICLE_ROWS = [
   {
     title: "Concrete Utopias: Housing in the 21st Century",
     wordProgress: "3.0k / 3.0k words",
-    author: "Tomás Herrera",
+    author: "Ravi Nair",
     issue: "Summer 2024",
     status: "published",
     statusLabel: "Published",
@@ -87,7 +87,7 @@ const ARTICLE_ROWS = [
   {
     title: "Designing for Silence",
     wordProgress: "0.8k / 2.2k words",
-    author: "Ingrid Solberg",
+    author: "Sofia Lindgren",
     issue: "Winter 2024",
     status: "drafting",
     statusLabel: "Drafting",
@@ -96,7 +96,7 @@ const ARTICLE_ROWS = [
   {
     title: "The Invisible Infrastructure of Cities",
     wordProgress: "2.4k / 2.8k words",
-    author: "James Whitfield",
+    author: "Samuel Adeyemi",
     issue: "Autumn 2024",
     status: "final-edit",
     statusLabel: "Final edit",

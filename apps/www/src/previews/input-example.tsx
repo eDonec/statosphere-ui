@@ -213,14 +213,14 @@ function InputForm() {
         <FieldGroup>
           <Field>
             <FieldLabel for="form-name">Name</FieldLabel>
-            <Input id="form-name" type="text" placeholder="John Doe" />
+            <Input id="form-name" type="text" placeholder="Jonas Weber" />
           </Field>
           <Field>
             <FieldLabel for="form-email">Email</FieldLabel>
             <Input
               id="form-email"
               type="email"
-              placeholder="john@example.com"
+              placeholder="jonas@example.com"
             />
             <FieldDescription>
               We'll never share your email with anyone.

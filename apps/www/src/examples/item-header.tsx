@@ -4,20 +4,17 @@ const models = [
   {
     name: "small-1.5",
     description: "Everyday tasks and UI generation.",
-    image: "https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop",
-    credit: "Valeria Reverdo on Unsplash",
+    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='80' height='80'%3E%3Cpath fill='%23fde68a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23d97706' d='M0 8 8 0v8z'/%3E%3C/svg%3E",
   },
   {
     name: "large-1.5",
     description: "Advanced thinking or reasoning.",
-    image: "https://images.unsplash.com/photo-1610280777472-54133d004c8c?q=80&w=640&auto=format&fit=crop",
-    credit: "Michael Oeser on Unsplash",
+    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='80' height='80'%3E%3Cpath fill='%23c7d2fe' d='M0 0h8v8H0z'/%3E%3Cpath fill='%234338ca' d='M4 1l3 6H1z'/%3E%3C/svg%3E",
   },
   {
     name: "mini-2.0",
     description: "Open Source model for everyone.",
-    image: "https://images.unsplash.com/photo-1602146057681-08560aee8cde?q=80&w=640&auto=format&fit=crop",
-    credit: "Cherry Laithang on Unsplash",
+    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='80' height='80'%3E%3Cpath fill='%2399f6e4' d='M0 0h8v8H0z'/%3E%3Cpath fill='%230f766e' d='M2 2h4v4H2z'/%3E%3C/svg%3E",
   },
 ];
 

@@ -19,9 +19,9 @@ export default function ContextMenuRadio() {
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuLabel>People</ContextMenuLabel>
-          <ContextMenuRadioGroup defaultValue="pedro">
-            <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+          <ContextMenuRadioGroup defaultValue="diego">
+            <ContextMenuRadioItem value="diego">Diego Morales</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="jonas">Jonas Weber</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
         <ContextMenuSeparator />

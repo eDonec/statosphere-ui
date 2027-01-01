@@ -25,24 +25,24 @@ export function NoTeamMembers() {
               <AvatarGroup class="grayscale">
                 <Avatar size="lg">
                   <AvatarImage
-                    src="https://github.com/shadcn.png"
-                    alt="@shadcn"
+                    src="/avatars/amira.svg"
+                    alt="@amira"
                   />
-                  <AvatarFallback>CN</AvatarFallback>
+                  <AvatarFallback>AH</AvatarFallback>
                 </Avatar>
                 <Avatar size="lg">
                   <AvatarImage
-                    src="https://github.com/maxleiter.png"
-                    alt="@maxleiter"
+                    src="/avatars/jonas.svg"
+                    alt="@jonas"
                   />
-                  <AvatarFallback>LR</AvatarFallback>
+                  <AvatarFallback>JW</AvatarFallback>
                 </Avatar>
                 <Avatar size="lg">
                   <AvatarImage
-                    src="https://github.com/evilrabbit.png"
-                    alt="@evilrabbit"
+                    src="/avatars/mei.svg"
+                    alt="@mei"
                   />
-                  <AvatarFallback>ER</AvatarFallback>
+                  <AvatarFallback>MT</AvatarFallback>
                 </Avatar>
               </AvatarGroup>
             </EmptyMedia>

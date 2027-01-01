@@ -35,7 +35,7 @@ export function UpcomingPayments() {
         <ItemGroup class="w-full">
           <Item variant="muted">
             <ItemContent>
-              <ItemTitle>Netflix Subscription</ItemTitle>
+              <ItemTitle>Streaming Subscription</ItemTitle>
               <ItemDescription>Apr 15, 2024</ItemDescription>
             </ItemContent>
             <Badge variant="secondary">$19.99</Badge>

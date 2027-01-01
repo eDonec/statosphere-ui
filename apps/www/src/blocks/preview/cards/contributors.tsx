@@ -13,22 +13,18 @@ import {
 } from "@statosphere/ui/card"
 
 const usernames = [
-  "shadcn",
-  "vercel",
-  "nextjs",
-  "tailwindlabs",
-  "typescript-lang",
-  "eslint",
-  "prettier",
-  "babel",
-  "webpack",
-  "rollup",
-  "parcel",
-  "vite",
-  "react",
-  "vue",
-  "angular",
-  "solid",
+  "amira",
+  "jonas",
+  "mei",
+  "diego",
+  "nia",
+  "ravi",
+  "sofia",
+  "omar",
+  "clara",
+  "petra",
+  "samuel",
+  "hana",
 ]
 
 export function Contributors() {
@@ -44,7 +40,7 @@ export function Contributors() {
           {usernames.map((username) => (
             <Avatar class="grayscale">
               <AvatarImage
-                src={`https://github.com/${username}.png`}
+                src={`/avatars/${username}.svg`}
                 alt={username}
               />
               <AvatarFallback>{username.charAt(0)}</AvatarFallback>

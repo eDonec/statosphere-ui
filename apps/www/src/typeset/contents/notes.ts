@@ -9,10 +9,10 @@ export const NOTES_HTML = `
 </ul>
 <h2>Action items</h2>
 <ul class="contains-task-list">
-  <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Mia:</strong> flag config + kill switch for the streaming endpoint</li>
-  <li class="task-list-item"><input type="checkbox" disabled> <strong>Devon:</strong> latency dashboard with the 800ms line drawn on it</li>
-  <li class="task-list-item"><input type="checkbox" disabled> <strong>Sam:</strong> write the cursor encoding RFC, one page max</li>
-  <li class="task-list-item"><input type="checkbox" disabled> <strong>Priya:</strong> close out the three stale runbook pages before Friday</li>
+  <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Amira:</strong> flag config + kill switch for the streaming endpoint</li>
+  <li class="task-list-item"><input type="checkbox" disabled> <strong>Diego:</strong> latency dashboard with the 800ms line drawn on it</li>
+  <li class="task-list-item"><input type="checkbox" disabled> <strong>Hana:</strong> write the cursor encoding RFC, one page max</li>
+  <li class="task-list-item"><input type="checkbox" disabled> <strong>Ravi:</strong> close out the three stale runbook pages before Friday</li>
 </ul>
 <h2>Discussion</h2>
 <ul>

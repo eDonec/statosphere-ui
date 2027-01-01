@@ -22,7 +22,7 @@ const people: Person[] = [
 
 export const cast: Record<string, Person> = Object.fromEntries(people.map((person) => [person.handle, person]));
 
-const names: Record<string, string> = {
+export const names: Record<string, string> = {
   "Evil Rabbit": "mei",
   "Max Leiter": "jonas",
   "Pedro Duarte": "diego",
@@ -90,7 +90,7 @@ const names: Record<string, string> = {
   "Vladimir Malyav": "hana",
 };
 
-const handles: Record<string, string> = {
+export const handles: Record<string, string> = {
   shadcn: "amira",
   maxleiter: "jonas",
   evilrabbit: "mei",
@@ -145,6 +145,7 @@ const texts: [string | RegExp, string][] = [
   ["Uber Technologies", "Taxi Ride"],
   ["Whole Foods Market", "Corner Market"],
   ["Blue Bottle Coffee", "Harbor Coffee"],
+  ["STRIPE_SECRET", "PAYMENT_SECRET"],
   ["Stripe Payout", "Client Payout"],
   ["ChatGPT", "the assistant"],
   ["interview-sofia-coppola-clip1", "interview-clip1"],

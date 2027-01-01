@@ -253,7 +253,7 @@
         },
         "dependency": {
           "type": "string",
-          "description": "The npm package to install for the font in non-Next.js projects (e.g., '@fontsource-variable/inter', '@fontsource/lato')."
+          "description": "The npm package to install for the font (e.g., '@fontsource-variable/inter', '@fontsource/lato')."
         }
       },
       "required": ["family", "provider", "import", "variable"]

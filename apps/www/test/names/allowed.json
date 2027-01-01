@@ -1,0 +1,396 @@
+{
+  "names": [
+    {
+      "in": "/**/*.html",
+      "what": "shadcn\\s+and the\\s+contributors\\s+of\\s+shadcn/ui",
+      "why": "The credit in the footer, as the licence asks"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "https://twitter\\.com/shadcn\"[^>]*>shadcn</a> and the <a href=\"https://github\\.com/shadcn-ui/ui/graphs/contributors\"[^>]*>contributors</a> of <a href=\"https://ui\\.shadcn\\.com\"[^>]*>shadcn/ui</a>",
+      "why": "The same credit with its links"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "ported from shadcn/ui|port of shadcn/ui",
+      "why": "What this library is, in the descriptions of pages and in the announcement"
+    },
+    {
+      "in": "/{llms.txt,rss.xml,site.webmanifest,command.json}",
+      "what": "shadcn/ui",
+      "why": "What this library is, in its description"
+    },
+    {
+      "in": "/docs{.md,/**}",
+      "what": "shadcn/(?:ui|typeset)|(?:ui|v3)\\.shadcn\\.com|github\\.com/shadcn-ui/ui",
+      "why": "The docs say what comes from shadcn/ui and where its own pages are"
+    },
+    {
+      "in": "/docs{.md,/**}",
+      "what": "the\\s+(?:<[^>]*>|[`\"\\s]|\\\\\")*shadcn(?:<[^>]*>|[`\"\\s]|\\\\\")*\\s*(?:CLI|package|registry specification)|npmjs\\.com/package/shadcn|shadcn-compatible|@shadcn|work of (?:\\[|<a[^>]*>)?shadcn|https://twitter\\.com/shadcn",
+      "why": "The CLI, the package and the registry format of shadcn/ui"
+    },
+    {
+      "in": "/docs/registry/getting-started{.md,/index.html}",
+      "what": "application/vnd\\.shadcn\\.v1",
+      "why": "The media type that registries of this format answer to"
+    },
+    {
+      "in": "/typeset.css",
+      "what": "shadcn/typeset|ui\\.shadcn\\.com/docs/typeset",
+      "why": "The head of the file says whose work it is"
+    },
+    {
+      "in": "/r/registries.json",
+      "what": "ported from shadcn/ui",
+      "why": "What this library is"
+    },
+    {
+      "in": "/index.html",
+      "what": "shadcn/ui|github\\.com/shadcn-ui/ui",
+      "why": "The comparison of sizes and speed"
+    },
+    {
+      "in": "/index.html",
+      "what": "@base-ui/react|react-dom|react-day-picker|embla-carousel-react|react-resizable-panels|\\b(?:cmdk|sonner|recharts|react) \\d+\\.\\d+\\.\\d+|Base UI, its default|(?:with|without)\\s+React|React (?:included|stands apart)|lucide-react",
+      "why": "What the comparison measured, with the versions"
+    },
+    {
+      "in": "/docs{.md,/index.html,/search.json}",
+      "what": "react",
+      "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
+    },
+    {
+      "in": "/docs/{changelog,forms,figma,official,mcp,new,skills,components-json}{.md,/index.html}",
+      "what": "react",
+      "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
+    },
+    {
+      "in": "/docs/{changelog,installation}{.md,/**}",
+      "what": "react",
+      "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
+    },
+    {
+      "in": "/docs/components/{calendar,chart,resizable}{.md,/index.html}",
+      "what": "react",
+      "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
+    },
+    {
+      "in": "/docs/registry/getting-started{.md,/index.html}",
+      "what": "react",
+      "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
+    },
+    {
+      "in": "/docs/**/*.html",
+      "what": "They%20are%20not%20React%20components",
+      "why": "The question that the page hands to an assistant"
+    },
+    {
+      "in": "/{rss.xml,llms.txt,command.json}",
+      "what": "react",
+      "why": "Titles and descriptions of pages in the docs"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "(?:Astro|/docs/installation/next/\"[^>]*>)(?:<[^>]*>|\\s)*Next\\.js",
+      "why": "The guide for a site beside a Next.js app, in the menu"
+    },
+    {
+      "in": "/{docs/installation{.md,/**},docs/search.json,command.json,llms.txt}",
+      "what": "next\\.js",
+      "why": "The same guide, and the lists that name it"
+    },
+    {
+      "in": "/docs{.md,/**}",
+      "what": "base ui|radix or react aria|`?cmdk`?|embla(?:-| )?carousel|`?embla`?|`?vaul`?|recharts|tanstack (?:start|form)|radix-accordion-content-height",
+      "why": "The docs name the library that a component follows, or that is not needed here"
+    },
+    {
+      "in": "/docs/registry/getting-started{.md,/index.html}",
+      "what": "Netlify, Vercel, Cloudflare",
+      "why": "Hosts that run such a function"
+    },
+    {
+      "in": "/docs/**",
+      "what": "(?:open in\\s+|https://)chatgpt",
+      "why": "The menu that opens a page in an assistant"
+    },
+    {
+      "in": "/**",
+      "what": "sonner",
+      "why": "The component is named Sonner, as in shadcn/ui"
+    },
+    {
+      "in": "/**",
+      "what": "lucide",
+      "why": "The icon library of the components"
+    },
+    {
+      "in": "/{charts,view,r,_stato,examples,docs,preview,sera,blocks}/**",
+      "what": "recharts-[\\w-]+|recharts-",
+      "why": "Class names of the charts, which the styles of a shadcn/ui theme address"
+    },
+    {
+      "in": "/{rss.xml,llms.txt}",
+      "what": "without recharts",
+      "why": "The description of version 0.2.0"
+    },
+    {
+      "in": "/{r,_stato,preview,examples}/**",
+      "what": "--cmdk-list-height|cmdk-[\\w-]+",
+      "why": "Names that the styles of a shadcn/ui theme address"
+    },
+    {
+      "in": "/{_stato,preview}/**",
+      "what": "data-vaul-[\\w-]+|--radix-accordion-content-height",
+      "why": "Styles for items of other registries"
+    },
+    {
+      "in": "/{r,_stato}/**",
+      "what": "data-base-ui-swipe-ignore",
+      "why": "An attribute of Base UI that the drawer and the toast respect"
+    },
+    {
+      "in": "/{r,_stato}/**",
+      "what": "react-resizable-panels:",
+      "why": "The key under which that library stores a layout"
+    },
+    {
+      "in": "/stato-manifest.json",
+      "what": "docs/[\\w/-]*(?:radix|react|tanstack|next)[\\w/-]*",
+      "why": "Addresses of shadcn/ui's docs that lead to ours"
+    },
+    {
+      "in": "/docs/**",
+      "what": "docs/(?:components/radix|[\\w-]+/(?:react|tanstack|next))[\\w/-]*",
+      "why": "Addresses of shadcn/ui's docs that lead to ours"
+    }
+  ],
+  "hosts": [
+    {
+      "in": "/**",
+      "what": "ui.statosphere.dev",
+      "why": "This website"
+    },
+    {
+      "in": "/**",
+      "what": "www.statosphere.dev",
+      "why": "The compiler"
+    },
+    {
+      "in": "/**",
+      "what": "github.com/edonec",
+      "why": "The repositories of this project"
+    },
+    {
+      "in": "/**",
+      "what": "www.w3.org",
+      "why": "The namespace of SVG and MathML"
+    },
+    {
+      "in": "/sitemap.xml",
+      "what": "www.sitemaps.org",
+      "why": "The namespace of the file"
+    },
+    {
+      "in": "/index.html",
+      "what": "schema.org",
+      "why": "The vocabulary of the structured data"
+    },
+    {
+      "in": "/{schema.json,schema/*.json}",
+      "what": "json-schema.org",
+      "why": "The language of the schemas"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "twitter.com",
+      "why": "The credit in the footer, and the docs"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "github.com/shadcn-ui",
+      "why": "The credit in the footer, and the docs"
+    },
+    {
+      "in": "/**/*.html",
+      "what": "ui.shadcn.com",
+      "why": "The credit in the footer, and the docs"
+    },
+    {
+      "in": "/docs{.md,/**/*.md,/search.json}",
+      "what": "twitter.com",
+      "why": "The credit and the links to the original"
+    },
+    {
+      "in": "/docs{.md,/**/*.md,/search.json}",
+      "what": "github.com/shadcn-ui",
+      "why": "The credit and the links to the original"
+    },
+    {
+      "in": "/docs{.md,/**/*.md,/search.json}",
+      "what": "ui.shadcn.com",
+      "why": "The credit and the links to the original"
+    },
+    {
+      "in": "/typeset.css",
+      "what": "ui.shadcn.com",
+      "why": "The head of the file says whose work it is"
+    },
+    {
+      "in": "/docs/legacy{.md,/index.html}",
+      "what": "v3.shadcn.com",
+      "why": "The docs for Tailwind v3"
+    },
+    {
+      "in": "/docs/**/*.html",
+      "what": "claude.ai",
+      "why": "The menu that opens a page in an assistant"
+    },
+    {
+      "in": "/docs/**/*.html",
+      "what": "chatgpt.com",
+      "why": "The menu that opens a page in an assistant"
+    },
+    {
+      "in": "/docs/**/*.html",
+      "what": "scira.ai",
+      "why": "The menu that opens a page in an assistant"
+    },
+    {
+      "in": "/**/{*.css,*.html,*.md}",
+      "what": "tailwindcss.com",
+      "why": "Its licence line, and links in the docs"
+    },
+    {
+      "in": "/docs/**",
+      "what": "www.npmjs.com",
+      "why": "The packages"
+    },
+    {
+      "in": "/docs/**",
+      "what": "unpkg.com",
+      "why": "A file of an older version of our package"
+    },
+    {
+      "in": "/docs/**",
+      "what": "api.github.com",
+      "why": "Where a GitHub registry is read"
+    },
+    {
+      "in": "/docs/**",
+      "what": "code.claude.com",
+      "why": "Documentation of the client"
+    },
+    {
+      "in": "/docs/**",
+      "what": "code.visualstudio.com",
+      "why": "Documentation of the client"
+    },
+    {
+      "in": "/docs/**",
+      "what": "docs.cursor.com",
+      "why": "Documentation of the client"
+    },
+    {
+      "in": "/docs/**",
+      "what": "opencode.ai",
+      "why": "The schema of the client"
+    },
+    {
+      "in": "/docs/**",
+      "what": "modelcontextprotocol.io",
+      "why": "The protocol"
+    },
+    {
+      "in": "/docs/**",
+      "what": "skills.sh",
+      "why": "Where skills are listed"
+    },
+    {
+      "in": "/docs/**",
+      "what": "developer.mozilla.org",
+      "why": "Documentation of the browser"
+    },
+    {
+      "in": "/docs/**",
+      "what": "nodejs.org",
+      "why": "Documentation of Node"
+    },
+    {
+      "in": "/docs/**",
+      "what": "fonts.google.com",
+      "why": "Fonts"
+    },
+    {
+      "in": "/docs/**",
+      "what": "fonts.googleapis.com",
+      "why": "Fonts, in an example of an import"
+    },
+    {
+      "in": "/docs/**",
+      "what": "fontsource.org",
+      "why": "Fonts"
+    },
+    {
+      "in": "/docs/**",
+      "what": "shiki.style",
+      "why": "The highlighter of the code block"
+    },
+    {
+      "in": "/docs/**",
+      "what": "standardschema.dev",
+      "why": "The interface of validators"
+    },
+    {
+      "in": "/docs/**",
+      "what": "valibot.dev",
+      "why": "The validator of the examples"
+    },
+    {
+      "in": "/docs/**",
+      "what": "github.com/bvaughn",
+      "why": "The library that Resizable follows"
+    },
+    {
+      "in": "/docs/**",
+      "what": "github.com/dip",
+      "why": "The library that Command follows"
+    },
+    {
+      "in": "/docs/**",
+      "what": "github.com/guilhermerodz",
+      "why": "The library that Input OTP follows"
+    },
+    {
+      "in": "/docs/**",
+      "what": "github.com/wanasit",
+      "why": "A library for dates in words"
+    },
+    {
+      "in": "/docs/**",
+      "what": "github.com/wombosvideo",
+      "why": "A known fault of tw-animate-css"
+    },
+    {
+      "in": "/docs/**",
+      "what": "react-day-picker.js.org",
+      "why": "The library that Calendar follows"
+    },
+    {
+      "in": "/docs/**",
+      "what": "recharts.org",
+      "why": "The library whose names Chart has"
+    },
+    {
+      "in": "/docs/**",
+      "what": "sonner.emilkowal.ski",
+      "why": "The library that Sonner follows"
+    },
+    {
+      "in": "/docs/**",
+      "what": "www.embla-carousel.com",
+      "why": "The library that Carousel follows"
+    }
+  ]
+}

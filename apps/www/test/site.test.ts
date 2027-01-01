@@ -26,7 +26,7 @@ test("the key does nothing while the visitor types", async ({ page }) => {
   expect(await classes(page)).not.toMatch(/dark/);
 });
 
-test("the mode follows the system and another tab", async ({ page }) => {
+test("the mode follows the system and another tab", async ({ page, context }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/dark/);

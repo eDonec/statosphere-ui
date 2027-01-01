@@ -1,5 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import { choose } from "./choose";
+import { clipboard } from "./clipboard";
+
+const HEARD = "only Chromium's protocol tells what a screen reader hears of the whole page";
 
 const classes = (page: Page) => page.locator("html").getAttribute("class");
 
@@ -23,7 +26,7 @@ test("the key does nothing while the visitor types", async ({ page }) => {
   expect(await classes(page)).not.toMatch(/dark/);
 });
 
-test("the mode follows the system and another tab", async ({ page, context }) => {
+test("the mode follows the system and another tab", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/dark/);
@@ -53,9 +56,9 @@ test("the mobile menu opens and closes without script", async ({ browser }) => {
   await page.close();
 });
 
-test("a swatch copies its colour in the chosen format, and both are kept", async ({ page, context }) => {
+test("a swatch copies its colour in the chosen format, and both are kept", async ({ page }) => {
   test.slow();
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const copied = await clipboard(page);
   await page.goto("/colors/");
   const values = { class: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
   for (const [format, value] of Object.entries(values)) {
@@ -63,7 +66,7 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
     await choose(page.getByRole("option", { name: new RegExp(`^${format} `) }));
     await page.getByRole("button", { name: "Copy red-500" }).click();
     await expect(page.locator("[data-sonner-toast]").filter({ hasText: `Copied ${value} to clipboard.` })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
+    expect(await copied()).toBe(value);
   }
   await page.reload();
   await expect(page.locator("#neutral").getByRole("combobox", { name: "Format" })).toHaveText(/var/);
@@ -118,8 +121,8 @@ for (const path of ["/docs/rtl/", "/view/vega/sidebar-rtl/"]) {
   });
 }
 
-test("the code of the chosen theme opens and is copied", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the code of the chosen theme opens and is copied", async ({ page }) => {
+  const copied = await clipboard(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/dashboard/");
   await page.getByRole("combobox", { name: "Theme" }).click();
@@ -131,9 +134,9 @@ test("the code of the chosen theme opens and is copied", async ({ page, context 
   await expect(dialog).toContainText("@layer base {");
   await dialog.getByRole("tab", { name: "HSL" }).click();
   await dialog.getByRole("button", { name: "Copy" }).filter({ visible: true }).click();
-  const copied = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n");
-  expect(copied).toMatch(/^:root \{\n {2}--radius: 0\.65rem;\n {2}--background: hsl\(0 0% 100%\);/);
-  expect(copied).toContain("\n.dark {\n");
+  const css = await copied();
+  expect(css).toMatch(/^:root \{\n {2}--radius: 0\.65rem;\n {2}--background: hsl\(0 0% 100%\);/);
+  expect(css).toContain("\n.dark {\n");
 });
 
 test("a star variant on a component wins over the one that the component writes", async ({ page }) => {
@@ -158,8 +161,8 @@ test("the dashboard hides a column, turns a tab and opens a section", async ({ p
   await expect(page.getByRole("table")).toBeHidden();
 });
 
-test("the command menu opens with the keyboard, finds a page and goes to it", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the command menu opens with the keyboard, finds a page and goes to it", async ({ page }) => {
+  const copied = await clipboard(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.keyboard.press("Control+k");
@@ -170,7 +173,7 @@ test("the command menu opens with the keyboard, finds a page and goes to it", as
   await expect(menu).toContainText("Copy OKLCH");
   await page.keyboard.press("Enter");
   await expect(menu).toBeHidden();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^oklch\(/);
+  expect(await copied()).toMatch(/^oklch\(/);
   await page.keyboard.press("/");
   await menu.getByRole("combobox").fill("accordion");
   await expect(menu).toContainText("@statosphere/ui-cli@latest add accordion");
@@ -364,8 +367,8 @@ for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/das
   }
 }
 
-test("the code of an example comes whole when it is opened, and is copied whole", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the code of an example comes whole when it is opened, and is copied whole", async ({ page }) => {
+  const copied = await clipboard(page);
   await page.goto("/docs/components/badge/");
   const code = page.locator("[data-slot=code]").first();
   const lines = code.locator("[data-line]");
@@ -373,7 +376,6 @@ test("the code of an example comes whole when it is opened, and is copied whole"
   await code.getByRole("button", { name: "View Code" }).click();
   await expect(lines.last()).toHaveText("}");
   await code.getByRole("button", { name: "Copy" }).click();
-  const copied = () => page.evaluate(() => navigator.clipboard.readText());
   await expect.poll(copied).toMatch(/^import [\s\S]*export default function BadgeDemo[\s\S]*\n}\s*$/);
 });
 
@@ -399,7 +401,7 @@ test("the search is gone in the frame after Escape, and opens again whole and at
   await page.keyboard.type("button");
   await expect.poll(() => rows.count()).toBeLessThan(100);
   await page.evaluate(() => {
-    addEventListener("keydown", () => requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(window, { gone: !document.querySelector("header [data-slot=dialog-content]")!.checkVisibility() }))), { once: true });
+    addEventListener("keydown", () => requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(window, { gone: !document.querySelector("header [data-slot=dialog-content]")!.checkVisibility({ visibilityProperty: true }) }))), { once: true });
   });
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => (window as unknown as { gone?: boolean }).gone)).toBe(true);
@@ -423,7 +425,8 @@ test("a change of theme leaves no colour on its way", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("the groups of the search that are out of view are counted, and reached by keyboard", async ({ page }) => {
+test("the groups of the search that are out of view are counted", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", HEARD);
   await page.goto("/docs/");
   const panel = page.locator("header [data-slot=dialog-content]");
   const rows = panel.locator("[data-slot=command-item]");
@@ -437,6 +440,15 @@ test("the groups of the search that are out of view are counted, and reached by 
   expect(heard.every(({ name }) => name?.value)).toBe(true);
   const groups = nodes.filter(({ ignored, role, name }) => !ignored && role?.value === "group" && name?.value);
   expect(groups.length).toBeGreaterThanOrEqual(await panel.locator("[data-slot=command-group]").count());
+});
+
+test("the groups of the search that are out of view are reached by keyboard", async ({ page }) => {
+  await page.goto("/docs/");
+  const panel = page.locator("header [data-slot=dialog-content]");
+  const rows = panel.locator("[data-slot=command-item]");
+  await page.keyboard.press("Control+k");
+  await expect.poll(() => rows.count()).toBeGreaterThan(300);
+  await expect(panel).not.toHaveAttribute("data-opening");
   const chosen = panel.locator("[aria-selected=true]");
   for (const [key, row] of [["End", rows.last()], ["ArrowUp", rows.nth(-2)], ["Home", rows.first()]] as const) {
     await page.keyboard.press(key);
@@ -451,7 +463,8 @@ test("the groups of the search that are out of view are counted, and reached by 
 });
 
 for (const [what, key] of [["typed into", "b"], ["closed", "Escape"]] as const)
-  test(`every option of the search is heard when it is ${what} while its list comes`, async ({ page }) => {
+  test(`every option of the search is heard when it is ${what} while its list comes`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", HEARD);
     let answer = (): void => {};
     const asked = new Promise<void>((done) => (answer = done));
     await page.route("**/command.json", async (route) => {

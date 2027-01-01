@@ -127,7 +127,7 @@ function readPictures(folder: string, files: SourceFile[]): SourceFile[] {
     .map((name) => ({
       path: `public/${name}`,
       type: "registry:file",
-      target: `public/${name}`,
+      target: `~/public/${name}`,
       code: readFileSync(join(folder, name), "utf8"),
       imports: [],
       packages: [],

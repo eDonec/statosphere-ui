@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { address } from "../address";
+import { carry } from "../carry";
 import { commands } from "../commands";
 import { install, published } from "../install";
 import { markdown } from "../markdown";
@@ -82,6 +83,16 @@ test("a component is shown with imports that work outside the package", async ()
   assert.match(text, /import \{ Demo \} from "@statosphere\/ui\/demo"/);
   assert.match(text, /\[Button\]\(\/docs\/components\/button\)/);
   assert.match(published(code), /"@statosphere\/ui\/lib\/cn".*"@statosphere\/ui\/slot".*"@\/components\/ui\/button"/s);
+});
+
+test("an example is shown with its avatars in the code, so that a copy builds without our files", async () => {
+  const source = 'import {\n  Avatar,\n} from "@/components/ui/avatar";\n\nconst team = [{ avatar: "/avatars/mei.svg" }];\n\nexport default () => <img src="/avatars/amira.svg" alt="" />;\n';
+  const shown = await carry(source, (path) => Promise.resolve(`<svg id="${path}" fill="#fff"/>\n`));
+  assert.equal(
+    shown,
+    'import {\n  Avatar,\n} from "@/components/ui/avatar";\n\nconst meiPicture =\n  "data:image/svg+xml,%3Csvg id=\'/avatars/mei.svg\' fill=\'%23fff\'/%3E";\nconst amiraPicture =\n  "data:image/svg+xml,%3Csvg id=\'/avatars/amira.svg\' fill=\'%23fff\'/%3E";\n\nconst team = [{ avatar: meiPicture }];\n\nexport default () => <img src={amiraPicture} alt="" />;\n',
+  );
+  assert.equal(await carry(code, () => Promise.reject(new Error("no picture"))), code);
 });
 
 test("the Markdown copy has the code in place of the parts and whole addresses", async () => {

@@ -12,7 +12,7 @@ Every component of StatoSphere UI against the same component of shadcn/ui: how m
 
 The versions are in both result files. Those of shadcn's side are fixed by `shadcn/package-lock.json`, and `shadcn/taken.json` holds the day its CLI was run.
 
-Both sides show the same example: shadcn's own from its documentation, and our port of it. A few texts of shadcn's examples were changed to ours, so that both pages say the same.
+Both sides show the same example: shadcn's own from its documentation, and our port of it. A few texts of shadcn's examples were changed to ours, so that both pages say the same. The names and the pictures in them are those of `parity/cast.ts`.
 
 What we changed on both sides, for the same conditions:
 

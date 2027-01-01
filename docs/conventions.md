@@ -121,6 +121,15 @@ export default function ButtonRtl() {
 }
 ```
 
+### People, pictures and addresses in the demos
+
+- The people are the twelve of `parity/cast.ts`, used the same way everywhere. Amira Haddad is the user of every app. Arabic examples have Arabic names.
+- Their pictures are our drawings, in `apps/www/public/avatars`, and the pictures of cards are in `apps/www/public/covers`. The build of a site stops at a picture path without a file, and a reader's site does not have our files. So `docs-engine/carry.ts` writes the avatars of an example into the code that the page shows, and other pictures in an example are `data:` addresses. A block takes its `.svg` files from `public` along in the registry.
+- Addresses are under `example.com`. No demo loads anything from another host: the site has the default policy, `img-src 'self' data:`.
+- `recast` in `parity/cast.ts` turns the names and pictures in shadcn's examples into ours, for `scripts/port-example.ts` and `npm run pictures`, so that the comparison stays exact. A new name in a ported example gets a line there. The examples of `bench/shadcn` carry the same names.
+- `apps/www/test/names.test.ts` reads the whole built site with its registry. It fails on a name or a host that `apps/www/test/names/allowed.json` does not list with a reason, and on an entry there that nothing needs any more.
+- Pictures of pages that the site shows: `apps/www/scripts/block-pictures.ts`, `pictures.ts` and `sera-pictures.ts`.
+
 ### Slips of shadcn that we do not copy
 
 - The versions in the menu of `apps/www/src/previews/sidebar-example.tsx` have `onClick`. shadcn writes `onSelect`, a prop of the Radix item that the Base UI one does not have, so a version cannot be chosen there.

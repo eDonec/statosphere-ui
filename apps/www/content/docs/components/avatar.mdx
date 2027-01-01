@@ -22,6 +22,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 </Avatar>
 ```
 
+Put the picture at `public/avatars/amira.svg` first, or write the path of a picture that you have. The build stops when no file has the path in `src`.
+
 ## Composition
 
 Use the following composition to build an `Avatar`:
@@ -50,7 +52,7 @@ AvatarGroup
 
 ## Basic
 
-A basic avatar component with an image and a fallback. The code of each example carries its drawing, so it works as you copy it. For a picture of your own, put the file in `public` and write its path, such as `/avatars/amira.svg`. The build stops when no file has that path. The fallback shows when a picture does not load in the browser.
+A basic avatar component with an image and a fallback. Under **View Code**, each preview on this page carries its drawing, so you can copy it as it is. The fallback shows when a picture does not load in the browser.
 
 <ComponentPreview name="avatar-basic" />
 
@@ -60,7 +62,7 @@ Use the `AvatarBadge` component to add a badge to the avatar. The badge is posit
 
 <ComponentPreview name="avatar-badge" />
 
-Use the `class` prop to add custom styles to the badge such as custom colors, sizes, etc.
+Use the `class` prop to add custom styles to the badge such as custom colors, sizes, etc. Here too, `src` needs a picture that your site has.
 
 ```tsx showLineNumbers
 <Avatar>

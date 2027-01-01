@@ -65,13 +65,19 @@ export async function read(page: Page) {
       value
         .replaceAll(/url\("?https?:[^)]*\)/g, "url(asset)")
         .replaceAll(/(?<![\w-])--[\w-]+/g, nameOf);
+    const isStale = (element: Element, part?: string) =>
+      !part &&
+      navigator.userAgent.includes("Firefox") &&
+      element.matches("[popover]:popover-open") &&
+      getComputedStyle(element).animationName !== "none" &&
+      element.getAnimations().length === 0;
     const stylesOf = (element: Element, part?: string) => {
       const style = getComputedStyle(element, part);
       const isMissing = /^::(?:before|after)$/.test(part ?? "") && /^(?:none|normal)$/.test(style.content);
       return isMissing
         ? []
         : Array.from(style)
-            .filter((name) => !name.startsWith("--"))
+            .filter((name) => !name.startsWith("--") && !(isStale(element, part) && /^(?:opacity|transform)$/.test(name)))
             .map((name) => `${part ?? ""}${name}: ${plain(style.getPropertyValue(name))}`);
     };
     const hash = (text: string) => {

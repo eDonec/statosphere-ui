@@ -22,7 +22,7 @@ export const works: Artwork[] = [
 
 export default function ScrollAreaHorizontalDemo() {
   return (
-    <ScrollArea class="w-96 rounded-md border whitespace-nowrap">
+    <ScrollArea class="w-96 max-w-full rounded-md border whitespace-nowrap">
       <div class="flex w-max space-x-4 p-4">
         {works.map((artwork) => (
           <figure key={artwork.artist} class="shrink-0">

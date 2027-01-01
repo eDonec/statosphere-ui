@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 
 const [base = "http://localhost:4321"] = process.argv.slice(2);
 const to = fileURLToPath(new URL("../public/images/", import.meta.url));
-const boards = { "sera-01": 0, "sera-02": 1, "sera-03": 2, "sera-06": 5 };
+const boards = { "sera-01": 0, "sera-02": 1, "sera-06": 5 };
 const width = 1352;
 const browser = await chromium.launch({ channel: "chrome" });
 for (const colorScheme of ["light", "dark"] as const) {

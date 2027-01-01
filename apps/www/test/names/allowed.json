@@ -81,6 +81,16 @@
       "why": "The page says where React code differs, that it does not run here, or which library of React it follows"
     },
     {
+      "in": "/docs/utils/scroll-fade/index.html",
+      "what": "next\\.js",
+      "why": "The link to the page before it"
+    },
+    {
+      "in": "/docs/components/*/index.html",
+      "what": "React(?:<[^>]*>|\\s)*none",
+      "why": "The row of the sizes that says what React adds to the original"
+    },
+    {
       "in": "/docs/**/*.html",
       "what": "They%20are%20not%20React%20components",
       "why": "The question that the page hands to an assistant"

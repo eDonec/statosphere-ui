@@ -130,7 +130,7 @@ for (const [width, side] of [[1400, "right"], [600, "down"]] as const)
 
     await page.locator('[data-preview="drawer-dialog"]').getByRole("button", { name: "Edit Profile" }).click();
     const edit = page.getByRole("dialog", { name: "Edit profile" });
-    await expect(edit.getByLabel("Username")).toHaveValue("@olivia");
+    await expect(edit.getByLabel("Username")).toHaveValue("@amira");
     await expect(edit.locator("[data-slot=dialog-content]")).toHaveCount(side === "right" ? 1 : 0);
   });
 

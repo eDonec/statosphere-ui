@@ -23,7 +23,7 @@ The most common approach uses Bearer tokens or API keys:
 {
   "registries": {
     "@private": {
-      "url": "https://registry.company.com/{name}.json",
+      "url": "https://registry.company.example.com/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}"
       }
@@ -46,7 +46,7 @@ Some registries use API keys in headers:
 {
   "registries": {
     "@company": {
-      "url": "https://api.company.com/registry/{name}.json",
+      "url": "https://api.company.example.com/registry/{name}.json",
       "headers": {
         "X-API-Key": "${API_KEY}",
         "X-Workspace-Id": "${WORKSPACE_ID}"
@@ -64,7 +64,7 @@ For simpler setups, use query parameters. The token is then part of the address,
 {
   "registries": {
     "@internal": {
-      "url": "https://registry.company.com/{name}.json",
+      "url": "https://registry.company.example.com/{name}.json",
       "params": {
         "token": "${ACCESS_TOKEN}"
       }
@@ -73,7 +73,7 @@ For simpler setups, use query parameters. The token is then part of the address,
 }
 ```
 
-This creates: `https://registry.company.com/button.json?token=your_token`
+This creates: `https://registry.company.example.com/button.json?token=your_token`
 
 ## Server-Side Implementation
 
@@ -207,15 +207,15 @@ With [namespaced registries](/docs/registry/namespace), you can set up multiple 
 ```json title="components.json"
 {
   "registries": {
-    "@public": "https://public.company.com/{name}.json",
+    "@public": "https://public.company.example.com/{name}.json",
     "@internal": {
-      "url": "https://internal.company.com/{name}.json",
+      "url": "https://internal.company.example.com/{name}.json",
       "headers": {
         "Authorization": "Bearer ${INTERNAL_TOKEN}"
       }
     },
     "@premium": {
-      "url": "https://premium.company.com/{name}.json",
+      "url": "https://premium.company.example.com/{name}.json",
       "headers": {
         "X-License-Key": "${LICENSE_KEY}"
       }
@@ -247,7 +247,7 @@ Then reference them in `components.json`:
 {
   "registries": {
     "@private": {
-      "url": "https://registry.company.com/{name}.json",
+      "url": "https://registry.company.example.com/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}"
       }
@@ -263,7 +263,7 @@ Always use HTTPS URLs for registries to protect your tokens in transit:
 ```json
 {
   "registries": {
-    "@secure": "https://registry.company.com/{name}.json"
+    "@secure": "https://registry.company.example.com/{name}.json"
   }
 }
 ```
@@ -321,7 +321,7 @@ Test your authenticated registry locally:
 ```bash
 # Test with curl.
 curl -H "Authorization: Bearer your_token" \
-  https://registry.company.com/button.json
+  https://registry.company.example.com/button.json
 
 # Test with the CLI.
 REGISTRY_TOKEN=your_token npx @statosphere/ui-cli@latest add @private/button
@@ -345,7 +345,7 @@ return Response.json(
   {
     error: "Unauthorized",
     message:
-      "Your subscription has expired. Please renew at company.com/billing",
+      "Your subscription has expired. Please renew at company.example.com/billing",
   },
   { status: 403 }
 )
@@ -355,7 +355,7 @@ The user will see, among other lines:
 
 ```txt
 Message:
-[Unauthorized] Your subscription has expired. Please renew at company.com/billing
+[Unauthorized] Your subscription has expired. Please renew at company.example.com/billing
 ```
 
 This helps provide context-specific guidance:
@@ -377,7 +377,7 @@ if (isExpiredToken(token)) {
   return Response.json(
     {
       error: "Unauthorized",
-      message: "Token expired. Request a new token at company.com/tokens",
+      message: "Token expired. Request a new token at company.example.com/tokens",
     },
     { status: 401 }
   )

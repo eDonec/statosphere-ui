@@ -30,7 +30,7 @@ export default function InputGroupTextExample() {
       <InputGroup>
         <InputGroupInput placeholder="Enter your username" />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>@company.com</InputGroupText>
+          <InputGroupText>@company.example.com</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>

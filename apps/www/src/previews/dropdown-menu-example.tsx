@@ -612,7 +612,7 @@ function DropdownMenuWithAvatar() {
             <div class="grid flex-1 text-left text-sm leading-tight">
               <span class="truncate font-semibold">Amira Haddad</span>
               <span class="truncate text-xs text-muted-foreground">
-                m@example.com
+                amira@example.com
               </span>
             </div>
             <Icon

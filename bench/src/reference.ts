@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Plugin } from "esbuild";
+import { recast } from "../../parity/cast.ts";
 import { utilities } from "../../packages/ui/scripts/look.ts";
 import { stylesheet } from "./css.ts";
 
@@ -18,9 +19,9 @@ export const shadcn: Plugin = {
     build.onResolve({ filter: /^[@\w]/ }, ({ path, kind, pluginData }) =>
       pluginData === "again" || /^(@\/|[A-Za-z]:|react(-dom)?(\/|$))/.test(path) ? undefined : build.resolve(path, { resolveDir: import.meta.dirname, kind, pluginData: "again" }),
     );
-    build.onLoad({ filter: /[\\/]registry[\\/].*\.tsx$/ }, async ({ path }) => {
+    build.onLoad({ filter: /[\\/](registry|examples)[\\/].*\.tsx$/ }, async ({ path }) => {
       const icons = new Set<string>();
-      const source = (await readFile(path, "utf8"))
+      const source = recast(await readFile(path, "utf8"), path)
         .replace(/import \{ IconPlaceholder \} from "[^"]+"\n/, "")
         .replace(/<IconPlaceholder([\s\S]*?)\/>/g, (_, attributes: string) => {
           const name = /lucide="(\w+)"/.exec(attributes)![1]!;

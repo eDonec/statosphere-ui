@@ -90,7 +90,7 @@ export function SocialLinks() {
               </InputGroupAddon>
               <InputGroupInput
                 id="website-url"
-                placeholder="https://yoursite.com"
+                placeholder="https://yoursite.example.com"
               />
             </InputGroup>
           </Field>

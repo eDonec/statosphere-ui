@@ -152,7 +152,7 @@ const Person = ({ gray = false }: { gray?: boolean }) => (
     </Avatar>
     <div class="grid flex-1 text-start text-sm leading-tight">
       <span class="truncate font-medium">Amira Haddad</span>
-      <span class="truncate text-xs text-muted-foreground">m@example.com</span>
+      <span class="truncate text-xs text-muted-foreground">amira@example.com</span>
     </div>
   </>
 );

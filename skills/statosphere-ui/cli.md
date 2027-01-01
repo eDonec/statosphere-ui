@@ -121,7 +121,7 @@ npx @statosphere/ui-cli@latest add button --view
 npx @statosphere/ui-cli@latest add button --view button.tsx
 
 # Works with URLs too.
-npx @statosphere/ui-cli@latest add https://api.npoint.io/abc123 --dry-run
+npx @statosphere/ui-cli@latest add https://items.example.com/abc123 --dry-run
 
 # Works with public GitHub registries too.
 npx @statosphere/ui-cli@latest add owner/repo/item --dry-run
@@ -253,7 +253,7 @@ GitHub registry behavior, see [registry.md](./registry.md).
 ### `registry` — Manage registries
 
 ```bash
-npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json
+npx @statosphere/ui-cli@latest registry add @acme=https://acme.example.com/r/{name}.json
 npx @statosphere/ui-cli@latest registry validate ./registry.json
 ```
 

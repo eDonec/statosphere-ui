@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "@statosphere/ui/icons/lucide";
 
-import { Avatar, AvatarFallback } from "@statosphere/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
 import { Button } from "@statosphere/ui/button";
 import {
   DropdownMenu,
@@ -13,16 +13,19 @@ import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@stato
 
 const people = [
   {
-    username: "clara",
-    email: "clara@example.com",
+    username: "amira",
+    avatar: "/avatars/amira.svg",
+    email: "amira@example.com",
   },
   {
     username: "jonas",
+    avatar: "/avatars/jonas.svg",
     email: "jonas@example.com",
   },
   {
-    username: "omar",
-    email: "omar@example.com",
+    username: "mei",
+    avatar: "/avatars/mei.svg",
+    email: "mei@example.com",
   },
 ];
 
@@ -39,6 +42,7 @@ export default function ItemDropdown() {
               <Item size="xs" class="w-full p-2">
                 <ItemMedia>
                   <Avatar class="size-[--spacing(6.5)]">
+                    <AvatarImage src={person.avatar} alt="" class="grayscale" />
                     <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
                   </Avatar>
                 </ItemMedia>

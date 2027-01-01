@@ -43,7 +43,7 @@ import { getRegistryItems } from "@statosphere/ui-cli/registry"
 const items = await getRegistryItems(["@acme/login-form"], {
   config: {
     registries: {
-      "@acme": "https://acme.com/r/{name}.json",
+      "@acme": "https://acme.example.com/r/{name}.json",
     },
   },
 })

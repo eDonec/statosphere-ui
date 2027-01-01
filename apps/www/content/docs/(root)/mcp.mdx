@@ -12,7 +12,7 @@ Registries are configured in your project's `components.json` file.
 ```json title="components.json" showLineNumbers
 {
   "registries": {
-    "@acme": "https://acme.com/r/{name}.json"
+    "@acme": "https://acme.example.com/r/{name}.json"
   }
 }
 ```
@@ -256,9 +256,9 @@ Configure additional registries in your `components.json`:
 ```json title="components.json" showLineNumbers
 {
   "registries": {
-    "@acme": "https://registry.acme.com/{name}.json",
+    "@acme": "https://registry.acme.example.com/{name}.json",
     "@internal": {
-      "url": "https://internal.company.com/{name}.json",
+      "url": "https://internal.company.example.com/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}"
       }

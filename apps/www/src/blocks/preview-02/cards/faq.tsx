@@ -22,7 +22,7 @@ import {
 
 const GENERAL_QUESTIONS = [
   {
-    q: "How secure is my financial data with Ledger?",
+    q: "How secure is my financial data with Acme?",
     a: "We use bank-level AES-256 encryption, SOC 2 Type II certified infrastructure, and never store your credentials. All connections use read-only access tokens. We are a SEC registered investment advisor.",
   },
   {

@@ -138,6 +138,9 @@ const texts: [string | RegExp, string][] = [
   ["john@example.com", "jonas@example.com"],
   ["artist@studio.inc", "diego@example.com"],
   ["julianduryea_music", "diego_music"],
+  ["@company.com", "@company.example.com"],
+  ["https://yoursite.com", "https://yoursite.example.com"],
+  ["https://app.co/", "https://app.example.com/"],
   ["Netflix Subscription", "Streaming Subscription"],
   ["Uber Technologies", "Taxi Ride"],
   ["Whole Foods Market", "Corner Market"],
@@ -160,9 +163,6 @@ const texts: [string | RegExp, string][] = [
   [/\bcolm:/g, "jonas:"],
   [/\bt\.pedro\b/g, "t.diego"],
   [/\bt\.colm\b/g, "t.jonas"],
-  [/(?<=["@])olivia(?=["@])/g, "clara"],
-  [/(?<=["@])liam(?=["@])/g, "jonas"],
-  [/(?<=["@])noor(?=["@])/g, "omar"],
   ["alex@example.com", "petra@example.com"],
   ["sam@example.com", "samuel@example.com"],
   ['"sarah"', '"mei"'],
@@ -183,10 +183,10 @@ const texts: [string | RegExp, string][] = [
 const rightToLeft: [RegExp, string][] = [
   [/Diego Morales/g, "Omar Benali"],
   [/Jonas Weber|Mei Tanaka/g, "Amira Haddad"],
-  [/(?<=value="@?|")diego(?=")/g, "omar"],
+  [/(?<=[vV]alue="@?|")diego(?=")/g, "omar"],
   [/\bdiego:/g, "omar:"],
   [/\bt\.diego\b/g, "t.omar"],
-  [/(?<=value=")jonas(?=")/g, "amira"],
+  [/(?<=[vV]alue=")jonas(?=")/g, "amira"],
   [/\bjonas:/g, "amira:"],
   [/\bt\.jonas\b/g, "t.amira"],
 ];
@@ -208,6 +208,7 @@ export function recast(source: string, file = ""): string {
       .replace(new RegExp(`${escaped(name)}(?!\\w)`, "g"), ours);
   }
   text = text
+    .replace(new RegExp(`\\b(${Object.keys(handles).join("|")})@(?:vercel|example)\\.com`, "g"), (_, handle: string) => `${handles[handle]}@example.com`)
     .replace(/https:\/\/github\.com\/(\w+)\.png/g, (whole, handle: string) => (handles[handle] ? `/avatars/${handles[handle]}.svg` : whole))
     .replace(/https:\/\/github\.com\/(\$\{\w+\})\.png/g, "/avatars/$1.svg")
     .replaceAll("/avatars/shadcn.jpg", "/avatars/amira.svg")

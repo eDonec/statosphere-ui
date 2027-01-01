@@ -24,7 +24,7 @@ export const User = () => (
         <DropdownMenuLabel class="font-normal">
           <div class="flex flex-col space-y-1">
             <p class="text-sm leading-none font-medium">Amira Haddad</p>
-            <p class="text-xs leading-none text-muted-foreground">m@example.com</p>
+            <p class="text-xs leading-none text-muted-foreground">amira@example.com</p>
           </div>
         </DropdownMenuLabel>
       </DropdownMenuGroup>

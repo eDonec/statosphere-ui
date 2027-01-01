@@ -99,8 +99,8 @@ test("the version of the documentation is switched", async ({ page }) => {
 test("the team is switched, a group unfolds and the sidebar shrinks to its icons", async ({ page }) => {
   await page.goto("/view/vega/sidebar-07/");
   await page.getByRole("button", { name: /Acme Inc/ }).click();
-  await page.getByRole("menuitem", { name: /Evil Corp/ }).click();
-  await expect(page.getByRole("button", { name: /Evil Corp/ })).toBeVisible();
+  await page.getByRole("menuitem", { name: /Acme Labs/ }).click();
+  await expect(page.getByRole("button", { name: /Acme Labs/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Genesis" })).toBeHidden();
   await page.getByRole("button", { name: "Models" }).click();
   await expect(page.getByRole("link", { name: "Genesis" })).toBeVisible();
@@ -149,7 +149,7 @@ test("the preview opens an alert dialog and the ways to clone", async ({ page })
   await expect(page.getByRole("alertdialog")).toBeHidden();
   await page.getByRole("tab", { name: "Local" }).click();
   await page.getByRole("tab", { name: "SSH" }).click();
-  await expect(page.locator("#ssh-url")).toHaveValue("git@github.com:shadcn-ui/ui.git");
+  await expect(page.locator("#ssh-url")).toHaveValue("git@github.com:eDonec/statosphere-ui.git");
 });
 
 test("the settings stand open, and their button opens them again", async ({ page }) => {
@@ -240,8 +240,8 @@ test.describe("dashboard-01", () => {
     await page.keyboard.press("Escape");
     const reviewer = rowsOf(page).filter({ hasText: "Innovation and Advantages" }).locator('[data-slot="select-trigger"]');
     await reviewer.click();
-    await choose(page.getByRole("option", { name: "Jamik Tashpulatov" }).filter({ visible: true }));
-    await expect(reviewer).toContainText("Jamik Tashpulatov");
+    await choose(page.getByRole("option", { name: "Nia Okoro" }).filter({ visible: true }));
+    await expect(reviewer).toContainText("Nia Okoro");
   });
 
   test("opens each section in the drawer", async ({ page }) => {

@@ -92,9 +92,9 @@ directly as `owner/repo` registry sources when the repository has a root
 ```json
 {
   "registries": {
-    "@acme": "https://acme.com/r/{name}.json",
+    "@acme": "https://acme.example.com/r/{name}.json",
     "@private": {
-      "url": "https://private.com/r/{name}.json",
+      "url": "https://private.example.com/r/{name}.json",
       "headers": { "Authorization": "Bearer ${MY_TOKEN}" }
     }
   }
@@ -106,4 +106,4 @@ directly as `owner/repo` registry sources when the repository has a root
 - `${VAR}` references are resolved from environment variables.
 
 There is no directory of community registries. Add one by its URL:
-`npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json`.
+`npx @statosphere/ui-cli@latest registry add @acme=https://acme.example.com/r/{name}.json`.

@@ -355,8 +355,8 @@ Configure registries with URL templates:
 ```json title="components.json"
 {
   "registries": {
-    "@acme": "https://registry.acme.com/{name}.json",
-    "@internal": "https://internal.company.com/{name}.json"
+    "@acme": "https://registry.acme.example.com/{name}.json",
+    "@internal": "https://internal.company.example.com/{name}.json"
   }
 }
 ```
@@ -371,7 +371,7 @@ For private registries that require authentication:
 {
   "registries": {
     "@private": {
-      "url": "https://api.company.com/registry/{name}.json",
+      "url": "https://api.company.example.com/registry/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}",
         "X-API-Key": "${API_KEY}"
@@ -408,13 +408,13 @@ npx @statosphere/ui-cli@latest add @acme/header @internal/auth-utils
   "registries": {
     "@statosphere": "https://ui.statosphere.dev/r/styles/{style}/{name}.json",
     "@company-ui": {
-      "url": "https://registry.company.com/ui/{name}.json",
+      "url": "https://registry.company.example.com/ui/{name}.json",
       "headers": {
         "Authorization": "Bearer ${COMPANY_TOKEN}"
       }
     },
     "@team": {
-      "url": "https://team.company.com/{name}.json",
+      "url": "https://team.company.example.com/{name}.json",
       "params": {
         "team": "frontend",
         "version": "${REGISTRY_VERSION}"

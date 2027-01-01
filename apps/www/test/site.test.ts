@@ -212,10 +212,10 @@ test("the prompt takes a mention once and gives it back", async ({ page }) => {
   await page.goto("/examples/rtl/");
   const board = page.locator("[data-lang=ar]").first();
   await board.getByRole("button", { name: "أضف سياق" }).click();
-  await choose(board.getByRole("option", { name: "maxleiter" }));
-  const chip = board.getByRole("button", { name: "maxleiter" });
+  await choose(board.getByRole("option", { name: "jonas" }));
+  const chip = board.getByRole("button", { name: "jonas" });
   await expect(chip).toBeVisible();
-  await expect(board.getByRole("option", { name: "maxleiter", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
+  await expect(board.getByRole("option", { name: "jonas", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
   await chip.click();
   await expect(chip).toBeHidden();
 });

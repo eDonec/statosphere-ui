@@ -35,6 +35,7 @@ Builds examples of apps/www/src/examples, or of apps/www/src/previews, and the s
   process.exit(1);
 }
 
+const pictures = resolve(import.meta.dirname, "../../apps/www/public");
 const folder = resolve(import.meta.dirname, "../../.tmp/pictures");
 mkdirSync(folder, { recursive: true });
 const styles = values.style === "all" ? readdirSync(resolve(import.meta.dirname, "../../packages/ui/src/styles")).flatMap((file) => /^style-(.+)\.css$/.exec(file)?.[1] ?? []) : values.style.split(",");
@@ -52,7 +53,7 @@ const server = createServer(async (request, response) => {
   const reference = references.get(path);
   try {
     const file = path.endsWith("/") ? `${path}index.html` : path;
-    response.writeHead(200, { "content-type": reference ? types[".html"] : (types[extname(file)] ?? "application/octet-stream") }).end(reference ?? (await readFile(`${dist}${file}`)));
+    response.writeHead(200, { "content-type": reference ? types[".html"] : (types[extname(file)] ?? "application/octet-stream") }).end(reference ?? (await readFile(`${dist}${file}`).catch(() => readFile(`${pictures}${file}`))));
   } catch {
     response.writeHead(404).end();
   }

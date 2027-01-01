@@ -80,7 +80,7 @@ export function InviteTeam() {
           <InputGroup>
             <InputGroupInput
               id="invite-link"
-              value="https://app.co/invite/x8f2k"
+              value="https://app.example.com/invite/x8f2k"
               readonly
             />
             <InputGroupAddon align="inline-end">

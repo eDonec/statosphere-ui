@@ -5,7 +5,11 @@ export async function clipboard(page: Page): Promise<() => Promise<string>> {
   else
     await page.addInitScript(() => {
       let held = "";
-      Object.assign(navigator.clipboard, { writeText: async (text: string) => void (held = text), readText: async () => held });
+      Object.assign(navigator.clipboard, {
+        writeText: async (text: string) => void (held = text),
+        write: async ([item]: ClipboardItem[]) => void (held = await (await item!.getType("text/plain")).text()),
+        readText: async () => held,
+      });
     });
   return () => page.evaluate(() => navigator.clipboard.readText()).then((text) => text.replaceAll("\r\n", "\n"));
 }

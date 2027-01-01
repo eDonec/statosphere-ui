@@ -191,10 +191,10 @@ test("the playground picks a model and a preset, and opens its dialogs", async (
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/examples/playground/");
   await page.getByRole("combobox", { name: "Model" }).click();
-  await page.getByPlaceholder("Search Models...").fill("cushman");
-  await expect(page.getByRole("heading", { name: "code-cushman-001" })).toBeVisible();
+  await page.getByPlaceholder("Search Models...").fill("forge-s");
+  await expect(page.getByRole("heading", { name: "forge-small" })).toBeVisible();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("combobox", { name: "Model" })).toHaveText("code-cushman-001");
+  await expect(page.getByRole("combobox", { name: "Model" })).toHaveText("forge-small");
   await page.getByRole("combobox").filter({ hasText: "Load a preset..." }).click();
   await choose(page.getByRole("option", { name: "Explain code" }));
   await expect(page.getByRole("combobox").filter({ hasText: "Explain code" })).toBeVisible();
@@ -212,10 +212,10 @@ test("the prompt takes a mention once and gives it back", async ({ page }) => {
   await page.goto("/examples/rtl/");
   const board = page.locator("[data-lang=ar]").first();
   await board.getByRole("button", { name: "أضف سياق" }).click();
-  await choose(board.getByRole("option", { name: "jonas" }));
-  const chip = board.getByRole("button", { name: "jonas" });
+  await choose(board.getByRole("option", { name: "عمر بن علي" }));
+  const chip = board.getByRole("button", { name: "عمر بن علي" });
   await expect(chip).toBeVisible();
-  await expect(board.getByRole("option", { name: "jonas", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
+  await expect(board.getByRole("option", { name: "عمر بن علي", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
   await chip.click();
   await expect(chip).toBeHidden();
 });

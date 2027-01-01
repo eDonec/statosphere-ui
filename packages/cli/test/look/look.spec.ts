@@ -52,7 +52,7 @@ async function open(page: Page, selector: string, how: string) {
     .not.toBe(before)
     .catch(() => {});
   await settle(page);
-  if (box) {
+  if (box && (await page.locator("dialog:modal").count()) > 0) {
     await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height / 2);
     await settle(page);
   }

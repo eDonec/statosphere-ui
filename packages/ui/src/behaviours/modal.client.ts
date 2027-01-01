@@ -1,5 +1,5 @@
 import { lock } from "./lock";
-import { leave, triggersOf, whileOpen } from "./while-open";
+import { leave, seen, whileOpen } from "./while-open";
 
 export interface ModalOptions {
   first?: string | false;
@@ -33,6 +33,7 @@ export default (dialog: HTMLDialogElement, { first, last }: ModalOptions) => {
   const { signal } = stop;
   const loose = !!dialog.popover;
   let source: HTMLElement | null = null;
+  let before: HTMLElement | null = null;
   const start = first ? document.getElementById(first) : null;
 
   dialog.tabIndex = -1;
@@ -77,6 +78,13 @@ export default (dialog: HTMLDialogElement, { first, last }: ModalOptions) => {
     { signal },
   );
   dialog.addEventListener(
+    "beforetoggle",
+    ({ target, newState }) => {
+      if (target === dialog && newState === "open") dialog.addEventListener("beforetoggle", () => (before = document.activeElement as HTMLElement | null), { once: true, signal });
+    },
+    { signal, capture: true },
+  );
+  dialog.addEventListener(
     "toggle",
     (event) => {
       count(dialog);
@@ -96,11 +104,8 @@ export default (dialog: HTMLDialogElement, { first, last }: ModalOptions) => {
         else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) dialog.querySelector<HTMLElement>(`[type=radio][name="${CSS.escape((active as HTMLInputElement).name)}"]:checked`)?.focus();
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
-      else if ((active === document.body || dialog.contains(active)) && !loose && source?.checkVisibility()) source.focus({ preventScroll: true });
-      else if (active === document.body && !source?.checkVisibility()) {
-        const around = source?.closest<HTMLElement>("[popover]");
-        if (around) triggersOf(around)[0]?.focus();
-      }
+      else if ((active === document.body || dialog.contains(active)) && !loose && source && seen(source)) source.focus({ preventScroll: true });
+      else if (active === document.body) before?.focus({ preventScroll: true });
       if (!shown) source = null;
     },
     { signal, capture: true },

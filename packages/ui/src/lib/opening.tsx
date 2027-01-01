@@ -35,7 +35,7 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
       const told = asked;
       asked = false;
       const { dataset } = popup;
-      if (told || next === isOpen(popup) || dataset.held === `${next}`) return;
+      if (told || (next === isOpen(popup) && (event.isTrusted || event.type === "cancel")) || dataset.held === `${next}`) return;
       const request = event.cancelable ? event : new Event(event.type, { cancelable: true });
       dataset.asking = "";
       onOpenChange?.(next, request);

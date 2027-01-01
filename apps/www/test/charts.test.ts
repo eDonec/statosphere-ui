@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { choose } from "./choose";
+import { clipboard } from "./clipboard";
 
 const order: Record<string, string> = {
   area: "interactive default linear step legend stacked stacked-expand icons gradient axes",
@@ -52,14 +53,13 @@ for (const type of Object.keys(order)) {
   }
 }
 
-test("a chart of the gallery is copied as a site needs it, from its bar and from the view of its code", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("a chart of the gallery is copied as a site needs it, from its bar and from the view of its code", async ({ page }) => {
+  const copied = await clipboard(page);
   await page.goto("/charts/bar/");
   const figure = page.locator("#chart-bar-default");
-  const copied = () => page.evaluate(() => navigator.clipboard.readText());
   await figure.getByRole("button", { name: "Copy the code" }).first().click();
   await expect.poll(copied).toContain('from "@/components/ui/charts"');
-  const code = (await copied()).replaceAll("\r\n", "\n");
+  const code = await copied();
   const source = readFileSync(`${folder}/chart-bar-default.tsx`, "utf8");
   expect(code.trim().split("\n").length).toBe(source.trim().split("\n").length);
   await page.evaluate(() => navigator.clipboard.writeText(""));
@@ -68,7 +68,7 @@ test("a chart of the gallery is copied as a site needs it, from its bar and from
   await expect(sheet).toBeVisible();
   await expect(sheet).toContainText("chart-bar-default");
   await sheet.getByRole("button", { name: "Copy the code" }).click();
-  await expect.poll(async () => (await copied()).replaceAll("\r\n", "\n")).toBe(code);
+  await expect.poll(copied).toBe(code);
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
 });

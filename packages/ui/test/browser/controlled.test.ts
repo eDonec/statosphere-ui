@@ -158,6 +158,21 @@ test.describe("Select from the page", () => {
     await expect(page.getByTestId("popover")).toBeVisible();
   });
 
+  test("inside a popover the focus is back before the list has told that it closed", async ({ page, visit }) => {
+    await visit("controlled/SelectInPopover");
+    await button(page, "Open select").focus();
+    await page.keyboard.press("Enter");
+    await expect(list(page)).toBeVisible();
+    await page.evaluate(() => {
+      const note = (event: Event): void => {
+        if ((event as ToggleEvent).newState === "closed") Object.assign(window, { focused: document.activeElement?.textContent });
+      };
+      document.addEventListener("toggle", note, true);
+    });
+    await option(page, "Serif").click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { focused?: string }).focused)).toBe("Open select");
+  });
+
   test("reports the end of opening and closing, and nothing at the start", async ({ page, visit, calls }) => {
     await visit("controlled/SelectComplete");
     expect(await calls("done")).toEqual([]);

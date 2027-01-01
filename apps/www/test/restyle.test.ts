@@ -6,6 +6,8 @@ interface Recalculation {
   args: { elementCount?: number };
 }
 
+test.skip(({ browserName }) => browserName !== "chromium", "only Chromium's protocol tells how many elements a change restyles");
+
 async function recalculations(page: Page, act: () => Promise<void>): Promise<number[]> {
   const session = await page.context().newCDPSession(page);
   const events: Recalculation[] = [];

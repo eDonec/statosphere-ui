@@ -136,6 +136,7 @@ test("the table is filtered by name and by kind", async ({ page }) => {
   await page.goto("/");
   const status = section(page).getByRole("status");
   await expect(status).toHaveText(`${sizes.rows.length} components`);
+  await section(page).getByRole("searchbox").scrollIntoViewIfNeeded();
   await section(page).getByRole("searchbox").fill("accord");
   await expect(status).toHaveText("1 component");
   expect(await names(page)).toEqual(["accordion"]);

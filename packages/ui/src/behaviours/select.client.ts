@@ -154,8 +154,9 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     reach();
   };
   const show = (at?: number, told?: boolean): void => ready(() => open(at, told));
+  const giveBack = (): void => (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
   const hide = (): void => {
-    if (!isOpen() || !ask(false)) return;
+    if (own || !isOpen() || !ask(false)) return;
     own = true;
     popup.hidePopover();
     own = false;
@@ -165,11 +166,18 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     to.addEventListener(name, run as EventListener, { signal, capture });
 
   listen(popup, "beforetoggle", (event) => {
-    if (own || event.target !== popup) return;
+    if (event.target !== popup || (own && event.newState === "open")) return;
     if (event.newState === "open") {
       event.preventDefault();
       show();
-    } else back = !ask(false);
+      return;
+    }
+    if (!own) back = !ask(false);
+    if (back || last !== undefined || !popup.contains(document.activeElement)) return;
+    const already = own;
+    own = true;
+    giveBack();
+    own = already;
   });
   listen(popup, "toggle", (event) => {
     if (event.target !== popup) return;
@@ -183,7 +191,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     }
     settle();
     if (last !== undefined) leave(last, trigger);
-    else if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
+    else if (document.activeElement === document.body || popup.contains(document.activeElement)) giveBack();
   });
   clickedOutside(popup, () => [trigger], signal, hide);
   listen(list, "scroll", grow);

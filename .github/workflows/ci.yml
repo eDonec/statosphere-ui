@@ -37,6 +37,10 @@ jobs:
     defaults:
       run:
         shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -46,10 +50,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:www -- --trace retain-on-failure
+        env:
+          ENGINES: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v5
         if: failure()
         with:
-          name: results-pages
+          name: results-pages-${{ matrix.engine }}
           path: test-results/www
 
   browser:
@@ -143,6 +149,10 @@ jobs:
     defaults:
       run:
         shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -151,8 +161,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:look -w @statosphere/ui-cli
+        env:
+          ENGINES: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v5
         if: failure()
         with:
-          name: results-cli-look
+          name: results-cli-look-${{ matrix.engine }}
           path: test-results/look

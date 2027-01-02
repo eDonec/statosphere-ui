@@ -6,6 +6,8 @@ Configuration is read from `components.json`.
 
 > **IMPORTANT:** Only use the flags documented below. Do not invent or guess flags — if a flag isn't listed here, it doesn't exist. The CLI auto-detects the package manager from the project's lockfile; there is no `--package-manager` flag.
 
+> **pnpm:** When the CLI says that pnpm did not run a build script, the files are written and the packages installed. The choice belongs to the user: ask, and after a yes run `pnpm approve-builds <package>`. Do not turn the check off in the settings of pnpm.
+
 ## Contents
 
 - Commands: init, apply, preset, add (dry-run, smart merge), search, view, docs, diff, info, build, registry, migrate, eject, mcp

@@ -117,6 +117,16 @@ pnpm does not take a version that is younger than a day while an older one fits.
 pnpm add "statosphere@^0.12.0"
 ```
 
+### If pnpm did not run a build script
+
+StatoSphere builds with esbuild, and esbuild has a build script. pnpm 11 and later do not run such a script until you allow it, and end the install with `ERR_PNPM_IGNORED_BUILDS`. The packages are installed all the same. A site from `create-stato-site` or from `init --name` allows esbuild from the start. In another site, choose once:
+
+```bash
+pnpm approve-builds
+```
+
+`init` and `add` finish their work in such a site, and name the packages that wait for your choice.
+
 ### By hand
 
 To set everything up by hand, or to use the components from the npm package without copying them, follow [Manual Installation](/docs/installation/manual).

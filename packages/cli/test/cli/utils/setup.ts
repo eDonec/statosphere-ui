@@ -7,7 +7,7 @@ const CLI_DIR = path.resolve(import.meta.dirname, "../../..")
 const ROOT_DIR = path.resolve(CLI_DIR, "../..")
 const FIXTURES_DIR = path.join(CLI_DIR, "test/cli/fixtures/components")
 
-export const WORK_DIR = path.join(ROOT_DIR, ".tmp/cli-tests")
+export const WORK_DIR = process.env.CLI_TESTS ?? path.join(ROOT_DIR, ".tmp/cli-tests")
 export const TEMP_DIR = path.join(WORK_DIR, "projects")
 
 async function addMissing(from: string, to: string) {

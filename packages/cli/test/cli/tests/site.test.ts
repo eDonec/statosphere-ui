@@ -1,15 +1,16 @@
-import { execFileSync } from "node:child_process"
+import { execFile } from "node:child_process"
 import { readFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { promisify } from "node:util"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import fs from "../../../src/fs.ts"
 import { npxStatoUi } from "../utils/helpers.ts"
 import { itOrWaits } from "../utils/waiting.ts"
 
-function run(cwd: string, ...args: string[]) {
-  return execFileSync(process.execPath, args, { cwd, encoding: "utf8" })
+async function run(cwd: string, ...args: string[]) {
+  await promisify(execFile)(process.execPath, args, { cwd, maxBuffer: 2 ** 26 })
 }
 
 describe("a StatoSphere site", () => {
@@ -42,8 +43,8 @@ describe("a StatoSphere site", () => {
     expect(block.exitCode, block.stderr).toBe(0)
 
     const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
-    run(site, stato, "check")
-    run(site, stato, "build")
+    await run(site, stato, "check")
+    await run(site, stato, "build")
 
     const login = await fs.readFile(
       path.join(site, "dist/login/index.html"),
@@ -98,8 +99,8 @@ describe("a StatoSphere site", () => {
       )
 
     const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
-    run(site, stato, "check")
-    run(site, stato, "build")
+    await run(site, stato, "check")
+    await run(site, stato, "build")
     for (const other of others)
       expect(await fs.readFile(path.join(site, `dist/${other}/index.html`), "utf8"), other).toContain('data-slot="chart"')
     const page = await fs.readFile(path.join(site, "dist/visitors/index.html"), "utf8")
@@ -133,8 +134,8 @@ describe("a StatoSphere site", () => {
     )
 
     const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
-    run(site, stato, "check")
-    run(site, stato, "build")
+    await run(site, stato, "check")
+    await run(site, stato, "build")
     expect(await fs.readFile(path.join(site, "dist/card/index.html"), "utf8")).toContain('data-slot="card"')
   }, 600000)
 
@@ -163,8 +164,8 @@ describe("a StatoSphere site", () => {
       expect(await fs.readFile(decided, "utf8")).not.toMatch(/esbuild: true/)
     }
     const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
-    run(site, stato, "check")
-    run(site, stato, "build")
+    await run(site, stato, "check")
+    await run(site, stato, "build")
   }, 600000)
 
   for (const manager of ["npm", "pnpm"]) {
@@ -202,8 +203,8 @@ describe("a StatoSphere site", () => {
         ),
         "dist/cli/main.js"
       )
-      run(web, stato, "check")
-      run(web, stato, "build")
+      await run(web, stato, "check")
+      await run(web, stato, "build")
       expect(await fs.pathExists(path.join(web, "dist/index.html"))).toBe(true)
       expect(await fs.readFile(path.join(web, "dist/card/index.html"), "utf8")).toContain('data-slot="card"')
     }, 600000)

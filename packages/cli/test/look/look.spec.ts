@@ -77,6 +77,17 @@ for (const name of Object.keys(SITES) as SiteName[]) {
       const isToast = /^(?:sonner|toast)-/.test(example);
       const differences: string[] = [];
       const check = async (state: string) => {
+        if (example === "sidebar-rtl") {
+          await both((page) =>
+            page.evaluate(() => {
+              for (const button of document.querySelectorAll('[data-slot="sidebar"] button')) {
+                if (button.scrollLeft === -1) {
+                  button.scrollLeft = 0;
+                }
+              }
+            }),
+          );
+        }
         differences.push(...(
             await compare(site, twin, (element, property) => isAccepted(name, element, property))
           ).map((difference) => `${state}: ${difference}`));

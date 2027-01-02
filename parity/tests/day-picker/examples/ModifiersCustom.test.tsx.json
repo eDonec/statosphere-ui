@@ -2,16 +2,16 @@
   "source": "examples/ModifiersCustom.test.tsx",
   "cases": {
     "2024-06-07T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-07T23:00:00.000Z should have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-08 should have the booked style"
     },
     "2024-06-08T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-08T23:00:00.000Z should have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-09 should have the booked style"
     },
     "2021-06-09T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2021-06-09T23:00:00.000Z should have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-10 should have the booked style"
     },
     "2024-05-31T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-05-31T23:00:00.000Z should have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-01 should not have the booked style"
     }
   }
 }

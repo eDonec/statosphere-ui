@@ -16,7 +16,7 @@ describe("a StatoSphere site", () => {
   let folder: string
 
   beforeAll(async () => {
-    folder = await fs.mkdtemp(path.join(os.tmpdir(), "stato-ui-site-"))
+    folder = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "stato-ui-site-")))
   })
 
   afterAll(async () => {

@@ -53,3 +53,29 @@ for (const [name, { open, outer, inner, role }] of Object.entries(openings))
       expect(await boxOf(page.locator(outer))).toEqual(before);
     }
   });
+
+const ways: Record<string, (page: Page) => Promise<void>> = {
+  "an item of the inner one": (page) => page.getByRole("menuitem", { name: "Save" }).click(),
+  "a press outside": (page) => page.mouse.click(5, 5),
+};
+
+for (const name of ["Context", "Dropdown"] as const)
+  for (const [way, close] of Object.entries(ways))
+    test(`${name}: a menu chooses its place again after ${way} has closed it with its submenu`, async ({ page, visit }) => {
+      const { open, outer, inner } = openings[name]!;
+      await visit(`nested-places/${name}`);
+      const menu = page.locator(outer);
+      const style = () => menu.evaluate((element) => ["position-area", "position-try-fallbacks", "margin", "align-self"].map((name) => (element as HTMLElement).style.getPropertyValue(name)).join());
+      const before = await style();
+      await open(page);
+      await page.getByRole("menuitem", { name: "More" }).click();
+      await expect(page.locator(inner)).toBeVisible();
+      await close(page);
+      await expect(menu).toBeHidden();
+      await expect.poll(style).toBe(before);
+      if (name === "Dropdown") return;
+      await page.mouse.click(30, 30, { button: "right" });
+      const { left, top } = await boxOf(menu);
+      expect(Math.abs(left - 30)).toBeLessThanOrEqual(8);
+      expect(Math.abs(top - 30)).toBeLessThanOrEqual(8);
+    });

@@ -104,5 +104,5 @@ Object.assign(globalThis, {
   ResizeObserver: Watcher,
   MutationObserver: Watcher,
   matchMedia: () => ({ matches: false }),
-  getComputedStyle: () => ({ fontSize: `${fontSize}px` }),
+  getComputedStyle: () => ({ display: "flex", fontSize: `${fontSize}px` }),
 });

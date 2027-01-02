@@ -8,10 +8,12 @@
       "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-09 should have the booked style"
     },
     "2021-06-09T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-10 should have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-10 should have the booked style",
+      "difference": "The original asks for 10 June 2021 in a calendar of June 2024; ours asks for 2024."
     },
     "2024-05-31T23:00:00.000Z should have the booked style": {
-      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-01 should not have the booked style"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersCustom > 2024-06-01 should not have the booked style",
+      "difference": "The original has the same title as the others and expects the class to be absent."
     }
   }
 }

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, posix, relative } from "node:path";
 import { applyEdits, type TextEdit } from "../../src/codemod/edits.ts";
 import { getDescendants, isCallExpression, parseModule } from "../../src/codemod/parse.ts";
@@ -16,6 +16,7 @@ export interface SourceFile {
 
 const KINDS: { from: string; to: string; type: FileType }[] = [
   { from: "ui", to: "ui", type: "registry:ui" },
+  { from: "charts", to: "ui/charts", type: "registry:ui" },
   { from: "lib", to: "lib", type: "registry:lib" },
   { from: "hooks", to: "hooks", type: "registry:hook" },
   { from: "behaviours", to: "lib", type: "registry:lib" },
@@ -97,27 +98,57 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
         ...paths,
         ...sources.map((file) => [`blocks/${name}/${file}`, `blocks/${name}/${file}`] as const),
       ]);
-      return {
-        name,
-        ...details,
-        files: sources.map((file) => {
-          const source = `blocks/${name}/${file}`;
-          const isPage = file === "page.tsx";
-          const type = isPage
-            ? "registry:page"
-            : file.startsWith("lib/")
-              ? "registry:lib"
-              : file.startsWith("hooks/")
-                ? "registry:hook"
-                : "registry:component";
-          return {
-            ...readSource(join(folder, name, file), { source, path: source, type, paths: own }),
-            ...(isPage && { target: `app/${page}/page.tsx` }),
-          };
-        }),
-      };
+      const files = sources.map((file): SourceFile => {
+        const source = `blocks/${name}/${file}`;
+        const isPage = file === "page.tsx";
+        const type = isPage
+          ? "registry:page"
+          : file.startsWith("lib/")
+            ? "registry:lib"
+            : file.startsWith("hooks/")
+              ? "registry:hook"
+              : "registry:component";
+        return {
+          ...readSource(join(folder, name, file), { source, path: source, type, paths: own }),
+          ...(isPage && { target: `app/${page}/page.tsx` }),
+        };
+      });
+      return { name, ...details, files: [...files, ...readPictures(join(folder, "../../public"), files)] };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const PICTURE = /"\/([\w/-]+\.svg)"/g;
+
+function readPictures(folder: string, files: SourceFile[]): SourceFile[] {
+  return [...new Set(files.flatMap(({ code }) => [...code.matchAll(PICTURE)].map(([, name]) => name)))]
+    .filter((name) => existsSync(join(folder, name)))
+    .sort()
+    .map((name) => ({
+      path: `public/${name}`,
+      type: "registry:file",
+      target: `~/public/${name}`,
+      code: readFileSync(join(folder, name), "utf8"),
+      imports: [],
+      packages: [],
+    }));
+}
+
+export function readCharts(folder: string, components: Map<string, SourceFile>): BlockSource[] {
+  const paths = new Map([...components.keys()].map((path) => [path, path]));
+  return listFiles(folder)
+    .filter((file) => file.startsWith("chart-"))
+    .map((file) => {
+      const path = `charts/${file}`;
+      const chart = readSource(join(folder, file), { source: path, path, type: "registry:block", paths });
+      const name = moduleOf(file);
+      return {
+        name,
+        description: /<CardTitle[^>]*>([^<{]+)</.exec(chart.code)?.[1].trim(),
+        categories: ["charts", `charts-${name.split("-")[1]}`],
+        files: [chart],
+      };
+    });
 }
 
 const withoutMenuColor = (code: string) =>
@@ -158,7 +189,7 @@ function readSource(
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: `${PACKAGE}/${wanted}` });
       continue;
     }
-    const resolved = ["", ".ts", ".tsx", ".client.ts"]
+    const resolved = ["", ".ts", ".tsx", ".client.ts", "/index.ts"]
       .map((extension) => `${wanted}${extension}`)
       .find((name) => paths.has(name));
     if (!resolved) {
@@ -169,11 +200,12 @@ function readSource(
     edits.push({
       start: literal.start! + 1,
       end: literal.end! - 1,
-      text: `@/registry/{style}/${target.replace(SOURCE, "")}`,
+      text: `@/registry/{style}/${target.replace(/(?:\/index)?\.tsx?$/, "")}`,
     });
   }
 
-  for (const { openingElement } of getDescendants(tree, t.isJSXElement)) {
+  const icons = getDescendants(tree, t.isImportSpecifier).filter(({ local }) => local.name === "Icon");
+  for (const { openingElement } of icons.length > 0 ? getDescendants(tree, t.isJSXElement) : []) {
     if (
       openingElement.name.type === "JSXIdentifier" &&
       openingElement.name.name === "Icon" &&
@@ -182,15 +214,17 @@ function readSource(
       edits.push({ start: openingElement.name.start!, end: openingElement.name.end!, text: "IconPlaceholder" });
     }
   }
-  for (const specifier of getDescendants(tree, t.isImportSpecifier)) {
-    if (specifier.local.name === "Icon" && specifier.start === specifier.local.start) {
+  for (const specifier of icons) {
+    if (specifier.start === specifier.local.start) {
       edits.push({ start: specifier.start!, end: specifier.end!, text: "IconPlaceholder" });
     }
   }
 
+  const nested = /^(ui|lib)\/.+\//.exec(path);
   return {
     path,
     type,
+    ...(nested && { target: `@${path}` }),
     code: applyEdits(code, edits),
     imports: [...imports].sort(),
     packages: [...packages].filter(mergeableDependencies).sort(),

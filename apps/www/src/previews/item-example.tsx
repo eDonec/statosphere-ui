@@ -1633,7 +1633,7 @@ function ItemFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span class="text-sm text-muted-foreground">
-            Created by Sarah Chen
+            Created by Mei Tanaka
           </span>
         </ItemFooter>
       </Item>
@@ -1717,7 +1717,7 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Project"
+            src="/covers/midnight.svg"
             alt="Project"
             width={40}
             height={40}
@@ -1734,7 +1734,7 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Document"
+            src="/covers/paper.svg"
             alt="Document"
             width={40}
             height={40}
@@ -1754,7 +1754,7 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/File"
+            src="/covers/digital.svg"
             alt="File"
             width={40}
             height={40}
@@ -1781,7 +1781,7 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Project"
+            src="/covers/midnight.svg"
             alt="Project"
             width={40}
             height={40}
@@ -1798,7 +1798,7 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Document"
+            src="/covers/paper.svg"
             alt="Document"
             width={40}
             height={40}
@@ -1818,7 +1818,7 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/File"
+            src="/covers/digital.svg"
             alt="File"
             width={40}
             height={40}
@@ -1845,7 +1845,7 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Project"
+            src="/covers/midnight.svg"
             alt="Project"
             width={40}
             height={40}
@@ -1862,7 +1862,7 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Document"
+            src="/covers/paper.svg"
             alt="Document"
             width={40}
             height={40}
@@ -1882,7 +1882,7 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/File"
+            src="/covers/digital.svg"
             alt="File"
             width={40}
             height={40}
@@ -1909,7 +1909,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Project"
+            src="/covers/midnight.svg"
             alt="Project"
             width={40}
             height={40}
@@ -1923,7 +1923,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Document"
+            src="/covers/paper.svg"
             alt="Document"
             width={40}
             height={40}
@@ -1942,7 +1942,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/File"
+            src="/covers/digital.svg"
             alt="File"
             width={40}
             height={40}
@@ -1966,7 +1966,7 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Project"
+            src="/covers/midnight.svg"
             alt="Project"
             width={40}
             height={40}
@@ -1983,7 +1983,7 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/Document"
+            src="/covers/paper.svg"
             alt="Document"
             width={40}
             height={40}
@@ -2003,7 +2003,7 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <img
-            src="https://avatar.vercel.sh/File"
+            src="/covers/digital.svg"
             alt="File"
             width={40}
             height={40}

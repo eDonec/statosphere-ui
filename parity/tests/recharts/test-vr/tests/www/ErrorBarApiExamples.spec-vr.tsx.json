@@ -1,9 +1,8 @@
 {
   "source": "test-vr/tests/www/ErrorBarApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ErrorBarExample"
-  ]
+  "cases": {
+    "ErrorBarExample": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

@@ -1,11 +1,14 @@
 {
   "source": "test/state/selectors/brushSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectBrushHeight > should return undefined when called out of Recharts context",
-    "selectBrushHeight > should return 0 when called with initial state",
-    "selectBrushHeight > should return brush height if set"
-  ]
+  "cases": {
+    "selectBrushHeight > should return undefined when called out of Recharts context": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "selectBrushHeight > should return 0 when called with initial state": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "selectBrushHeight > should return brush height if set": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

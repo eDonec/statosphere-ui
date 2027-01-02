@@ -51,7 +51,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 1,
     title: "The New Vanguard of Minimalist Architecture",
-    author: "Elena Rostova",
+    author: "Petra Novak",
     published: "Oct 12",
     pageviews: "45.2k",
     avgTime: "04:15",
@@ -59,15 +59,15 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 2,
     title: "Autumn Sartorial Code: Deconstructed Classics",
-    author: "Julian Vance",
+    author: "Omar Benali",
     published: "Oct 05",
     pageviews: "38.9k",
     avgTime: "03:42",
   },
   {
     rank: 3,
-    title: "Interview: Director Sofia Coppola on The Aesthetics of Isolation",
-    author: "Marcus Trent",
+    title: "Interview: A Film Director on The Aesthetics of Isolation",
+    author: "Jonas Weber",
     published: "Sep 28",
     pageviews: "31.4k",
     avgTime: "06:20",
@@ -75,7 +75,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 4,
     title: "Sourcing Ceramics from Kyoto's Oldest Kilns",
-    author: "Sarah Lin",
+    author: "Hana Kim",
     published: "Oct 18",
     pageviews: "22.1k",
     avgTime: "02:55",
@@ -83,7 +83,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 5,
     title: "Field Notes from Copenhagen Design Week",
-    author: "Noah Bennett",
+    author: "Samuel Adeyemi",
     published: "Oct 21",
     pageviews: "19.7k",
     avgTime: "03:18",
@@ -91,7 +91,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 6,
     title: "A Studio Visit with Milan's Most Elusive Lighting Designer",
-    author: "Claire Duval",
+    author: "Clara Dubois",
     published: "Oct 09",
     pageviews: "17.4k",
     avgTime: "04:02",
@@ -99,7 +99,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 7,
     title: "Collecting the New Avant-Garde in Contemporary Furniture",
-    author: "Tommy Rhodes",
+    author: "Diego Morales",
     published: "Sep 30",
     pageviews: "15.9k",
     avgTime: "03:36",
@@ -107,7 +107,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 8,
     title: "Inside Lisbon's Quiet Culinary Renaissance",
-    author: "Amara Iqbal",
+    author: "Amira Haddad",
     published: "Oct 14",
     pageviews: "14.2k",
     avgTime: "05:08",
@@ -115,7 +115,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 9,
     title: "Why Slow Interiors Are Defining the Next Luxury Wave",
-    author: "Henry Vale",
+    author: "Ravi Nair",
     published: "Oct 03",
     pageviews: "12.7k",
     avgTime: "03:11",
@@ -123,7 +123,7 @@ const EDITORIAL_ROWS: EditorialRow[] = [
   {
     rank: 10,
     title: "The Return of Print: Independent Magazine Covers to Watch",
-    author: "Mina Okafor",
+    author: "Hana Kim",
     published: "Sep 26",
     pageviews: "11.3k",
     avgTime: "02:49",

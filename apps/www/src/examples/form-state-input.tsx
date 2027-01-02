@@ -45,7 +45,7 @@ export default function FormStateInput() {
                 onInput={(event) => (username = event.currentTarget.value)}
                 aria-invalid={error !== ""}
                 aria-describedby="form-state-username-help form-state-username-error"
-                placeholder="shadcn"
+                placeholder="amira"
                 autocomplete="username"
               />
               <FieldDescription id="form-state-username-help">

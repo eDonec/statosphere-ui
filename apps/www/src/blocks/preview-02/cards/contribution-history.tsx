@@ -1,5 +1,21 @@
+import { Bar, BarChart, XAxis } from "@statosphere/ui/charts"
+
+import { Badge } from "@statosphere/ui/badge"
 import { Button } from "@statosphere/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@statosphere/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 import {
   Item,
   ItemContent,
@@ -12,11 +28,17 @@ const chartData = [
   { month: "Feb", amount: 900 },
   { month: "Mar", amount: 1300 },
   { month: "Apr", amount: 750 },
+  { month: "May", amount: 1400 },
 ]
 
-export function ContributionHistory() {
-  const maxAmount = Math.max(...chartData.map((item) => item.amount))
+const chartConfig = {
+  amount: {
+    label: "Contribution",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
 
+export function ContributionHistory() {
   return (
     <Card>
       <CardHeader>
@@ -24,26 +46,30 @@ export function ContributionHistory() {
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
       <CardContent>
-        <div
-          class="flex h-[200px] w-full items-end gap-3"
-          role="img"
-          aria-label="Last 6 months of contribution activity"
-        >
-          {chartData.map((item, index) => (
-            <div
-              class="flex h-full flex-1 flex-col justify-end gap-2"
-            >
-              <div
-                data-index={index}
-                class="min-h-2 rounded-lg data-[index=0]:bg-chart-1 data-[index=1]:bg-chart-2 data-[index=2]:bg-chart-3 data-[index=3]:bg-chart-4 data-[index=4]:bg-chart-5"
-                style={{ height: `${(item.amount / maxAmount) * 100}%` }}
-              />
-              <span class="text-center text-xs text-muted-foreground">
-                {item.month}
-              </span>
-            </div>
-          ))}
-        </div>
+        <ChartContainer config={chartConfig} class="h-[200px] w-full style-lyra:**:[rect]:[clip-path:none]! style-sera:**:[rect]:[clip-path:none]!">
+          <BarChart
+            accessibilityLayer
+            data={chartData}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+          >
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              tickMargin={8}
+              axisLine={false}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel class="min-w-40" />}
+            />
+            <Bar
+              dataKey="amount"
+              fill="var(--color-amount)"
+              radius={[6, 6, 0, 0]}
+              maxBarSize={40}
+            />
+          </BarChart>
+        </ChartContainer>
       </CardContent>
       <CardContent>
         <div class="grid w-full grid-cols-1 gap-3 md:grid-cols-2">

@@ -1,34 +1,83 @@
 {
   "source": "test/cartesian/getTicks.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getTicks > ticks are always shown if there is space > preserveEnd",
-    "getTicks > ticks are always shown if there is space > preserveStart",
-    "getTicks > ticks are shown if there is space when displayed at an angle > preserveEnd",
-    "getTicks > ticks are shown if there is space when displayed at an angle > preserveStart",
-    "getTicks > The interval is respected > interval 7 works",
-    "getTicks > The interval is respected > interval 2 works",
-    "getTicks > The interval is respected > interval 1 works",
-    "getTicks > The interval is respected > interval 0 works",
-    "getTicks > The interval is respected > interval preserveStartEnd works",
-    "getTicks > The interval is respected > interval preserveStart works",
-    "getTicks > The interval is respected > interval preserveEnd works",
-    "getTicks > The interval is respected > interval equidistantPreserveStart works",
-    "getTicks > The interval is respected > interval -1 works",
-    "getTicks > The interval is respected > interval undefined works",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 20",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 20",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 20",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 20",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 5",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 5",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 5",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 5",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 1",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 1",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 1",
-    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 1"
-  ]
+  "cases": {
+    "getTicks > ticks are always shown if there is space > preserveEnd": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > ticks are always shown if there is space"
+    },
+    "getTicks > ticks are always shown if there is space > preserveStart": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
+    "getTicks > ticks are shown if there is space when displayed at an angle > preserveEnd": {
+      "excluded": "Labels at an angle. No chart of shadcn turns them, and the axis takes no angle."
+    },
+    "getTicks > ticks are shown if there is space when displayed at an angle > preserveStart": {
+      "excluded": "Labels at an angle. No chart of shadcn turns them, and the axis takes no angle."
+    },
+    "getTicks > The interval is respected > interval 7 works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval 2 works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval 1 works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval 0 works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval preserveStartEnd works": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd"
+    },
+    "getTicks > The interval is respected > interval preserveStart works": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
+    "getTicks > The interval is respected > interval preserveEnd works": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks end with interval = preserveEnd"
+    },
+    "getTicks > The interval is respected > interval equidistantPreserveStart works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval -1 works": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > The interval is respected > interval undefined works": {
+      "excluded": "interval=\"preserveStart\" or none. No chart of shadcn has it: the axis takes \"preserveEnd\", which is the default, and \"preserveStartEnd\"."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 20": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 20": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 20": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 20": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '11111111111111', '2', '3', '4' ] and tick step of 1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '22222222222222', '3', '4' ] and tick step of 1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '33333333333333', '4' ] and tick step of 1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTicks > Equidistant ticks are shown depending on label width and space between ticks > equidistantPreserveStart spaces nicely for [ '1', '2', '3', '44444444444444' ] and tick step of 1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

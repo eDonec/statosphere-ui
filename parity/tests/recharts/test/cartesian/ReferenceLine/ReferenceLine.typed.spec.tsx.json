@@ -1,12 +1,17 @@
 {
   "source": "test/cartesian/ReferenceLine/ReferenceLine.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ReferenceLine with strong typing > with all implicit types > should render ReferenceLine with implicit coordinate types",
-    "ReferenceLine with strong typing > with explicit ReferenceLine type parameters > should allow matching explicit coordinate types",
-    "ReferenceLine with strong typing > with explicit ReferenceLine type parameters > should show errors when explicit coordinate types do not match",
-    "ReferenceLine event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "ReferenceLine with strong typing > with all implicit types > should render ReferenceLine with implicit coordinate types": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceLine with strong typing > with explicit ReferenceLine type parameters > should allow matching explicit coordinate types": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceLine with strong typing > with explicit ReferenceLine type parameters > should show errors when explicit coordinate types do not match": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceLine event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

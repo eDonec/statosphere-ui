@@ -1,10 +1,11 @@
 {
   "source": "test/chart/LineChart.multiseries.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "LineChart with multiple data series > useActiveTooltipDataPoints",
-    "LineChart with multiple data series > should activate dots on both lines when hovering over the chart"
-  ]
+  "cases": {
+    "LineChart with multiple data series > useActiveTooltipDataPoints": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "LineChart with multiple data series > should activate dots on both lines when hovering over the chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

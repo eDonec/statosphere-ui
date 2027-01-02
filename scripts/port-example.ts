@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { recast } from "../parity/cast.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const preview = process.argv.includes("--preview");
@@ -78,6 +79,6 @@ for (const name of process.argv.slice(2).filter((argument) => !argument.startsWi
     console.log(`${name} is there already`);
     continue;
   }
-  writeFileSync(target, port(readFileSync(`${from}/${name}.tsx`, "utf8")));
+  writeFileSync(target, port(recast(readFileSync(`${from}/${name}.tsx`, "utf8"), name)));
   console.log(`${name} is a first draft: read it, then check it`);
 }

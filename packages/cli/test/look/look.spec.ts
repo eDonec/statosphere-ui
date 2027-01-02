@@ -6,6 +6,7 @@ import { getExamples, isOpening, SITES, type SiteName } from "./pages.ts";
 const MOST = 24;
 const TRIGGERS =
   '[data-slot$="-trigger"]:not([data-slot$="sub-trigger"]), [popovertarget], [commandfor], [aria-haspopup], [role="combobox"]';
+const STARTS_LATE: Record<string, string> = { "progress-demo": '[role="progressbar"][aria-valuenow="66"]' };
 const SUB_TRIGGER = '[data-slot$="-sub-trigger"]:visible';
 
 const addressOf = (site: string, example: string) => `${process.env[`LOOK_${site}`]}/look/${example}/`;
@@ -39,6 +40,8 @@ const markTriggers = (page: Page, isToast: boolean) =>
 async function open(page: Page, selector: string, how: string) {
   const before = await countOpen(page);
   const target = page.locator(selector).first();
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
   if (how === "hover") {
     await target.hover();
   } else {
@@ -49,6 +52,10 @@ async function open(page: Page, selector: string, how: string) {
     .not.toBe(before)
     .catch(() => {});
   await settle(page);
+  if (box && (await page.locator("dialog:modal").count()) > 0) {
+    await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height / 2);
+    await settle(page);
+  }
   return (await countOpen(page)) > before;
 }
 
@@ -63,6 +70,7 @@ test.beforeEach(({ context }) => stayLocal(context));
 for (const name of Object.keys(SITES) as SiteName[]) {
   for (const example of getExamples(name)) {
     test(`${name} > ${example} looks like the page made with @statosphere/ui`, async ({ browser, contextOptions, page: site }) => {
+      test.slow(example === "corners", "it loads its page 44 times on each side");
       const context = await browser.newContext(contextOptions);
       await stayLocal(context);
       const twin = await context.newPage();
@@ -70,6 +78,17 @@ for (const name of Object.keys(SITES) as SiteName[]) {
       const isToast = /^(?:sonner|toast)-/.test(example);
       const differences: string[] = [];
       const check = async (state: string) => {
+        if (example === "sidebar-rtl") {
+          await both((page) =>
+            page.evaluate(() => {
+              for (const button of document.querySelectorAll('[data-slot="sidebar"] button')) {
+                if (button.scrollLeft === -1) {
+                  button.scrollLeft = 0;
+                }
+              }
+            }),
+          );
+        }
         differences.push(...(
             await compare(site, twin, (element, property) => isAccepted(name, element, property))
           ).map((difference) => `${state}: ${difference}`));
@@ -78,6 +97,9 @@ for (const name of Object.keys(SITES) as SiteName[]) {
         await both(async (page) => {
           await page.goto(addressOf(page === site ? name : `${name}-package`, example));
           await page.mouse.move(0, 0);
+          if (STARTS_LATE[example]) {
+            await page.locator(STARTS_LATE[example]).waitFor();
+          }
           await settle(page);
         });
         const [triggers, others] = await both((page) => markTriggers(page, isToast));

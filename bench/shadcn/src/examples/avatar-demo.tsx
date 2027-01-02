@@ -12,38 +12,38 @@ export default function AvatarDemo() {
     <div className="flex flex-row flex-wrap items-center gap-6 md:gap-12">
       <Avatar>
         <AvatarImage
-          src="https://github.com/shadcn.png"
-          alt="@shadcn"
+          src="/avatars/amira.svg"
+          alt="@amira"
           className="grayscale"
         />
-        <AvatarFallback>CN</AvatarFallback>
+        <AvatarFallback>AH</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage
-          src="https://github.com/evilrabbit.png"
-          alt="@evilrabbit"
+          src="/avatars/mei.svg"
+          alt="@mei"
         />
-        <AvatarFallback>ER</AvatarFallback>
+        <AvatarFallback>MT</AvatarFallback>
         <AvatarBadge className="bg-green-600 dark:bg-green-800" />
       </Avatar>
       <AvatarGroup className="grayscale">
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/maxleiter.png"
-            alt="@maxleiter"
+            src="/avatars/jonas.svg"
+            alt="@jonas"
           />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarFallback>JW</AvatarFallback>
         </Avatar>
         <Avatar>
           <AvatarImage
-            src="https://github.com/evilrabbit.png"
-            alt="@evilrabbit"
+            src="/avatars/mei.svg"
+            alt="@mei"
           />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarFallback>MT</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>

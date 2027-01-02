@@ -45,6 +45,7 @@ const translations = {
     paymentMethod: "Payment Method",
     secureTransactions: "All transactions are secure and encrypted",
     nameOnCard: "Name on Card",
+    holder: "Amira Haddad",
     cardNumber: "Card Number",
     cardNumberDescription: "Enter your 16-digit card number",
     month: "Month",
@@ -75,6 +76,7 @@ const translations = {
     paymentMethod: "طريقة الدفع",
     secureTransactions: "جميع المعاملات آمنة ومشفرة",
     nameOnCard: "الاسم على البطاقة",
+    holder: "أميرة حداد",
     cardNumber: "رقم البطاقة",
     cardNumberDescription: "أدخل رقم البطاقة المكون من 16 رقمًا",
     month: "الشهر",
@@ -123,7 +125,7 @@ export default function FieldRtl() {
             <FieldGroup>
               <Field>
                 <FieldLabel for="checkout-7j9-card-name-43j-rtl">{t.nameOnCard}</FieldLabel>
-                <Input id="checkout-7j9-card-name-43j-rtl" placeholder="Evil Rabbit" required />
+                <Input id="checkout-7j9-card-name-43j-rtl" placeholder={t.holder} required />
               </Field>
               <Field>
                 <FieldLabel for="checkout-7j9-card-number-uw1-rtl">{t.cardNumber}</FieldLabel>

@@ -1,3 +1,4 @@
+import { SectionChart } from "./section-chart"
 import { Button } from "@statosphere/ui/button"
 import {
   DrawerClose,
@@ -46,9 +47,9 @@ const statuses = [
 ]
 
 const reviewers = [
-  { label: "Eddie Lake", value: "Eddie Lake" },
-  { label: "Jamik Tashpulatov", value: "Jamik Tashpulatov" },
-  { label: "Emily Whalen", value: "Emily Whalen" },
+  { label: "Jonas Weber", value: "Jonas Weber" },
+  { label: "Nia Okoro", value: "Nia Okoro" },
+  { label: "Mei Tanaka", value: "Mei Tanaka" },
 ]
 
 export function SectionEditor({ item }: { item: Section }) {
@@ -87,6 +88,7 @@ export function SectionEditor({ item }: { item: Section }) {
         </DrawerDescription>
       </DrawerHeader>
       <div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
+        <SectionChart />
         <form
           class="flex flex-col gap-4"
           onSubmit={(event) => event.preventDefault()}

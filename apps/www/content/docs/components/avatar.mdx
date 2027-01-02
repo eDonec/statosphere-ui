@@ -3,7 +3,7 @@ title: Avatar
 description: An image element with a fallback for representing the user.
 ---
 
-<ComponentPreview name="avatar-demo" previewClassName="h-72" />
+<ComponentPreview name="avatar-demo" previewClassName="min-h-72" />
 
 ## Installation
 
@@ -17,10 +17,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 ```tsx showLineNumbers
 <Avatar>
-  <AvatarImage src="https://github.com/shadcn.png" />
-  <AvatarFallback>CN</AvatarFallback>
+  <AvatarImage src="/avatars/amira.svg" />
+  <AvatarFallback>AH</AvatarFallback>
 </Avatar>
 ```
+
+Put the picture at `public/avatars/amira.svg` first, or write the path of a picture that you have. The build stops when no file has the path in `src`.
 
 ## Composition
 
@@ -50,7 +52,7 @@ AvatarGroup
 
 ## Basic
 
-A basic avatar component with an image and a fallback.
+A basic avatar component with an image and a fallback. Under **View Code**, each preview on this page carries its drawing, so you can copy it as it is. The fallback shows when a picture does not load in the browser.
 
 <ComponentPreview name="avatar-basic" />
 
@@ -60,12 +62,12 @@ Use the `AvatarBadge` component to add a badge to the avatar. The badge is posit
 
 <ComponentPreview name="avatar-badge" />
 
-Use the `class` prop to add custom styles to the badge such as custom colors, sizes, etc.
+Use the `class` prop to add custom styles to the badge such as custom colors, sizes, etc. Here too, `src` needs a picture that your site has.
 
 ```tsx showLineNumbers
 <Avatar>
-  <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-  <AvatarFallback>CN</AvatarFallback>
+  <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+  <AvatarFallback>AH</AvatarFallback>
   <AvatarBadge class="bg-green-600 dark:bg-green-800" />
 </Avatar>
 ```
@@ -110,7 +112,7 @@ You can use the `Avatar` component as a trigger for a dropdown menu.
 
 To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
-<ComponentPreview name="avatar-rtl" direction="rtl" previewClassName="h-72" />
+<ComponentPreview name="avatar-rtl" direction="rtl" previewClassName="min-h-72" />
 
 ## API Reference
 

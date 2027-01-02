@@ -1,11 +1,14 @@
 {
   "source": "www/test/utils/LocaleUtils.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getLocaleType > should return default locale if the params are empty",
-    "getLocaleType > should return the locale from params",
-    "getLocaleType > should return default locale for unsupported locale"
-  ]
+  "cases": {
+    "getLocaleType > should return default locale if the params are empty": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "getLocaleType > should return the locale from params": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "getLocaleType > should return default locale for unsupported locale": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

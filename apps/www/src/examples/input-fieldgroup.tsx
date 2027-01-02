@@ -7,7 +7,7 @@ export default function InputFieldgroup() {
     <FieldGroup>
       <Field>
         <FieldLabel for="fieldgroup-name">Name</FieldLabel>
-        <Input id="fieldgroup-name" placeholder="Jordan Lee" />
+        <Input id="fieldgroup-name" placeholder="Hana Kim" />
       </Field>
       <Field>
         <FieldLabel for="fieldgroup-email">Email</FieldLabel>

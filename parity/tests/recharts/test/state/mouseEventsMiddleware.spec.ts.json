@@ -1,11 +1,14 @@
 {
   "source": "test/state/mouseEventsMiddleware.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "mouseClickMiddleware > should run immediately without requestAnimationFrame",
-    "mouseClickMiddleware > should handle multiple clicks without canceling each other",
-    "mouseMoveMiddleware > should debounce rapid mousemove events using requestAnimationFrame"
-  ]
+  "cases": {
+    "mouseClickMiddleware > should run immediately without requestAnimationFrame": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "mouseClickMiddleware > should handle multiple clicks without canceling each other": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    },
+    "mouseMoveMiddleware > should debounce rapid mousemove events using requestAnimationFrame": {
+      "excluded": "Tests how the store of Recharts delays events before React renders. There is no store: the tooltip is moved by the browser's own pointer events, which the \"Tooltip visibility\" cases assert."
+    }
+  }
 }

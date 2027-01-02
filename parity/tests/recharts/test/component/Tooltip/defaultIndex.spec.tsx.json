@@ -1,19 +1,43 @@
 {
   "source": "test/component/Tooltip/defaultIndex.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "defaultIndex > in BarChart > should select tooltip payload",
-    "defaultIndex > in BarChart > should update the payload after mouse hover",
-    "defaultIndex > in BarChart > should render tooltip before user interaction",
-    "defaultIndex > in LineChart with multiple XAxes > should select tooltip axis ticks",
-    "defaultIndex > in LineChart with multiple XAxes > should select active label",
-    "defaultIndex > in LineChart with multiple XAxes > should render tooltip before user interaction",
-    "defaultIndex > in PieChart > should select active index as the default",
-    "defaultIndex > in PieChart > should render sectors",
-    "defaultIndex > in PieChart > should update the active index after mouse hover",
-    "defaultIndex > in PieChart > should select tooltip payload",
-    "defaultIndex > in PieChart > should update the payload after mouse hover"
-  ]
+  "cases": {
+    "defaultIndex > in BarChart > should select tooltip payload": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "defaultIndex > in BarChart > should update the payload after mouse hover": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should update the payload after mouse hover"
+    },
+    "defaultIndex > in BarChart > should render tooltip before user interaction": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+    },
+    "defaultIndex > in LineChart with multiple XAxes > should select tooltip axis ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "defaultIndex > in LineChart with multiple XAxes > should select active label": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "defaultIndex > in LineChart with multiple XAxes > should render tooltip before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "defaultIndex > in PieChart > should select active index as the default": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "defaultIndex > in PieChart > should render sectors": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "defaultIndex > in PieChart > should update the active index after mouse hover": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "defaultIndex > in PieChart > should select tooltip payload": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "defaultIndex > in PieChart > should update the payload after mouse hover": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    }
+  }
 }

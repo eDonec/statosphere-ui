@@ -6,6 +6,8 @@ Configuration is read from `components.json`.
 
 > **IMPORTANT:** Only use the flags documented below. Do not invent or guess flags — if a flag isn't listed here, it doesn't exist. The CLI auto-detects the package manager from the project's lockfile; there is no `--package-manager` flag.
 
+> **pnpm:** When the CLI says that pnpm did not run a build script, the files are written and the packages installed. The choice belongs to the user: ask, and after a yes run `pnpm approve-builds <package>`. Do not turn the check off in the settings of pnpm.
+
 ## Contents
 
 - Commands: init, apply, preset, add (dry-run, smart merge), search, view, docs, diff, info, build, registry, migrate, eject, mcp
@@ -121,7 +123,7 @@ npx @statosphere/ui-cli@latest add button --view
 npx @statosphere/ui-cli@latest add button --view button.tsx
 
 # Works with URLs too.
-npx @statosphere/ui-cli@latest add https://api.npoint.io/abc123 --dry-run
+npx @statosphere/ui-cli@latest add https://items.example.com/abc123 --dry-run
 
 # Works with public GitHub registries too.
 npx @statosphere/ui-cli@latest add owner/repo/item --dry-run
@@ -205,7 +207,7 @@ Displays project info and `components.json` configuration. Run this first to dis
 | ------------------ | --------- | -------------------------------------------------------------------- |
 | `framework`        | `string`  | `StatoSphere`, or `Manual` when the project does not depend on it    |
 | `frameworkName`    | `string`  | `statosphere` or `manual`                                            |
-| `frameworkVersion` | `string`  | Framework version (e.g. `0.12.0`)                                    |
+| `frameworkVersion` | `string`  | Framework version (e.g. `0.12.2`)                                    |
 | `srcDirectory`     | `boolean` | Whether the project uses a `src/` directory                          |
 | `tailwindVersion`  | `string`  | `"v3"` or `"v4"`. Components need `"v4"`                             |
 | `tailwindConfig`   | `string`  | Path to the Tailwind config file, usually `null`                     |
@@ -253,7 +255,7 @@ GitHub registry behavior, see [registry.md](./registry.md).
 ### `registry` — Manage registries
 
 ```bash
-npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json
+npx @statosphere/ui-cli@latest registry add @acme=https://acme.example.com/r/{name}.json
 npx @statosphere/ui-cli@latest registry validate ./registry.json
 ```
 

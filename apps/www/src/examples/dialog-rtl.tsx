@@ -21,6 +21,7 @@ const texts = {
     description:
       "Make changes to your profile here. Click save when you're done.",
     name: "Name",
+    fullName: "Omar Benali",
     username: "Username",
     cancel: "Cancel",
     saveChanges: "Save changes",
@@ -31,6 +32,7 @@ const texts = {
     description:
       "قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.",
     name: "الاسم",
+    fullName: "عمر بن علي",
     username: "اسم المستخدم",
     cancel: "إلغاء",
     saveChanges: "حفظ التغييرات",
@@ -59,11 +61,11 @@ export default function DialogRtl() {
           <FieldGroup>
             <Field>
               <Label for="name-1">{t.name}</Label>
-              <Input id="name-1" name="name" value="Pedro Duarte" />
+              <Input id="name-1" name="name" value={t.fullName} />
             </Field>
             <Field>
               <Label for="username-1">{t.username}</Label>
-              <Input id="username-1" name="username" value="@peduarte" />
+              <Input id="username-1" name="username" value="@omar" />
             </Field>
           </FieldGroup>
           <DialogFooter>

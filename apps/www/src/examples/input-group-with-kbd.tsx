@@ -46,7 +46,7 @@ export default function InputGroupWithKbd() {
       <Field>
         <FieldLabel for="input-username-26">Username</FieldLabel>
         <InputGroup>
-          <InputGroupInput id="input-username-26" value="shadcn" />
+          <InputGroupInput id="input-username-26" value="amira" />
           <InputGroupAddon align="inline-end">
             <div class="flex size-4 items-center justify-center rounded-full bg-green-500 dark:bg-green-800">
               <CheckIcon class="size-3 text-white" />
@@ -92,7 +92,7 @@ export default function InputGroupWithKbd() {
       <Field data-disabled="true">
         <FieldLabel for="input-group-29">Loading (&quot;data-disabled=&quot;true&quot;)</FieldLabel>
         <InputGroup>
-          <InputGroupInput id="input-group-29" disabled value="shadcn" />
+          <InputGroupInput id="input-group-29" disabled value="amira" />
           <InputGroupAddon align="inline-end">
             <Spinner />
           </InputGroupAddon>

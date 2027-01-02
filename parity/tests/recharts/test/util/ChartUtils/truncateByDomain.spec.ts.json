@@ -1,18 +1,35 @@
 {
   "source": "test/util/ChartUtils/truncateByDomain.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "truncateByDomain > should return value without change if domain is '{ domain: [] }'",
-    "truncateByDomain > should return value without change if domain is '{ domain: [ 1 ] }'",
-    "truncateByDomain > should return value without change if domain is \"{ domain: [ '', '' ] }\"",
-    "truncateByDomain > should return value if it fits the domain",
-    "truncateByDomain > should return value if it same as the domain",
-    "truncateByDomain > should truncate when value overflows from both ends",
-    "truncateByDomain > should truncate when value is larger than domain",
-    "truncateByDomain > should truncate when value is smaller than domain",
-    "truncateByDomain > should not change value if domain has NaN in it",
-    "truncateByDomain > should return domain if value has NaN in it"
-  ]
+  "cases": {
+    "truncateByDomain > should return value without change if domain is '{ domain: [] }'": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should return value without change if domain is '{ domain: [ 1 ] }'": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should return value without change if domain is \"{ domain: [ '', '' ] }\"": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should return value if it fits the domain": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should return value if it same as the domain": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should truncate when value overflows from both ends": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should truncate when value is larger than domain": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should truncate when value is smaller than domain": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should not change value if domain has NaN in it": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "truncateByDomain > should return domain if value has NaN in it": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

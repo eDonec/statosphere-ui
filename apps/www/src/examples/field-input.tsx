@@ -7,7 +7,7 @@ export default function FieldInput() {
       <FieldGroup>
         <Field>
           <FieldLabel for="username">Username</FieldLabel>
-          <Input id="username" type="text" placeholder="Max Leiter" />
+          <Input id="username" type="text" placeholder="Jonas Weber" />
           <FieldDescription>Choose a unique username for your account.</FieldDescription>
         </Field>
         <Field>

@@ -19,7 +19,7 @@ const alone = /^\/(view|preview)\//;
 const designer = /^\/(create|typeset)\//;
 const docs = /^\/docs\//;
 const soft = /^\/(blocks|examples)\//;
-const styledByPage = /^\/(|404\/|(colors|examples|blocks|create|typeset|sera)\/.*)$/;
+const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset|sera)\/.*)$/;
 const withSonner =
   /^\/(colors|examples\/(dashboard|playground)|preview\/(combobox|input-group|sonner)-example|docs\/components\/(drawer|sonner)|view\/[^/]+\/dashboard-01)\//;
 const withToasts = /^\/(preview\/toast-example|docs\/components\/toast)\//;

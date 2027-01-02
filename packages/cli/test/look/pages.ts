@@ -29,3 +29,14 @@ export const getExamples = (site: SiteName) => [
     )
     .sort(),
 ];
+
+export const CHARTS = {
+  "chart-area-interactive": { ".recharts-area-curve": 2 },
+  "chart-bar-interactive": { ".recharts-bar-rectangle": 91 },
+  "chart-line-default": { ".recharts-line-curve": 1 },
+  "chart-pie-interactive": { ".recharts-pie-sector": 5 },
+  "chart-pie-simple": { ".recharts-pie-sector": 5 },
+  "chart-radar-default": { ".recharts-radar .recharts-polygon": 1, ".recharts-polar-angle-axis-tick": 6 },
+  "chart-radial-simple": { ".recharts-radial-bar-sector": 5 },
+  "chart-tooltip-default": { ".recharts-bar-rectangle": 12 },
+};

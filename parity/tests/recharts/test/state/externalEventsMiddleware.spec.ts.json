@@ -1,15 +1,26 @@
 {
   "source": "test/state/externalEventsMiddleware.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "externalEventsMiddleware > should not call handler when handler is undefined",
-    "externalEventsMiddleware > should call handler with state and event after requestAnimationFrame triggers",
-    "externalEventsMiddleware > should persist the event for React 16 users",
-    "externalEventsMiddleware > should cancel previous animation frame when dispatched multiple times with same event type",
-    "externalEventsMiddleware > should NOT cancel animation frames for different event types",
-    "externalEventsMiddleware > should handle multiple handlers with different events",
-    "externalEventsMiddleware > should have access to currentTarget in the async handler even if it is nullified on the original event"
-  ]
+  "cases": {
+    "externalEventsMiddleware > should not call handler when handler is undefined": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should call handler with state and event after requestAnimationFrame triggers": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should persist the event for React 16 users": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should cancel previous animation frame when dispatched multiple times with same event type": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should NOT cancel animation frames for different event types": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should handle multiple handlers with different events": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "externalEventsMiddleware > should have access to currentTarget in the async handler even if it is nullified on the original event": {
+      "excluded": "Event handlers on chart elements, never used."
+    }
+  }
 }

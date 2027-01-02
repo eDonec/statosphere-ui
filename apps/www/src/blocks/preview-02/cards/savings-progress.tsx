@@ -1,14 +1,85 @@
+import { Label, Pie, PieChart } from "@statosphere/ui/charts"
+
 import { Card, CardContent, CardFooter } from "@statosphere/ui/card"
-import { Progress } from "@statosphere/ui/progress"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 import { Separator } from "@statosphere/ui/separator"
+
+const chartData = [
+  { name: "saved", value: 24000, fill: "var(--color-saved)" },
+  { name: "remaining", value: 6000, fill: "var(--color-remaining)" },
+]
+
+const chartConfig = {
+  saved: {
+    label: "Saved",
+    color: "var(--chart-2)",
+  },
+  remaining: {
+    label: "Remaining",
+    color: "var(--chart-1)",
+  },
+} satisfies ChartConfig
 
 export function SavingsProgress() {
   return (
     <Card>
-      <CardContent class="flex flex-col gap-2">
-        <span class="text-2xl font-bold tabular-nums">$24,000</span>
-        <Progress value={80} aria-label="Saved" />
-        <span class="text-xs text-muted-foreground">80% of $30,000</span>
+      <CardContent>
+        <ChartContainer
+          config={chartConfig}
+          class="mx-auto aspect-square max-h-[220px]"
+        >
+          <PieChart>
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={70}
+              outerRadius={95}
+              strokeWidth={0}
+              startAngle={90}
+              endAngle={-270}
+            >
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text
+                        x={viewBox.cx}
+                        y={viewBox.cy}
+                        text-anchor="middle"
+                        dominant-baseline="middle"
+                      >
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) - 12}
+                          class="fill-foreground text-2xl font-bold"
+                        >
+                          $24,000
+                        </tspan>
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) + 12}
+                          class="fill-muted-foreground text-xs"
+                        >
+                          80% of $30,000
+                        </tspan>
+                      </text>
+                    )
+                  }
+                }}
+              />
+            </Pie>
+          </PieChart>
+        </ChartContainer>
       </CardContent>
       <CardFooter class="flex-col gap-0">
         <div class="flex w-full items-center justify-between py-3">

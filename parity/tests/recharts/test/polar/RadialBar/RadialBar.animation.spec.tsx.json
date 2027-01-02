@@ -1,15 +1,32 @@
 {
   "source": "test/polar/RadialBar/RadialBar.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "RadialBar animation > with isAnimationActive=false > should render all bars without animation",
-    "RadialBar animation > initial animation with simple props > should render paths with animation",
-    "RadialBar animation > when changing dataKey prop > should animate the bar paths",
-    "RadialBar animation > when the RadialBar has a key prop to force re-animation > should re-run the initial animation from the beginning",
-    "RadialBar animation > tests that change data array > should animate from 2 to 3 bars",
-    "RadialBar animation > when the radial bar element hides during the animation > should not crash when the bar hides during the animation",
-    "RadialBar animation > when the radial bar element hides during the animation > should restart the animation from the beginning when the bar appears again"
-  ]
+  "cases": {
+    "RadialBar animation > with isAnimationActive=false > should render all bars without animation": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the slices open once, and not with reduced motion",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
+    "RadialBar animation > initial animation with simple props > should render paths with animation": {
+      "covered": [
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > opening starts with nothing and grows to the values",
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > radial bars with round corners open too"
+      ]
+    },
+    "RadialBar animation > when changing dataKey prop > should animate the bar paths": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones",
+      "difference": "A bar that is new stands in its place at once. Recharts lets it grow."
+    },
+    "RadialBar animation > when the RadialBar has a key prop to force re-animation > should re-run the initial animation from the beginning": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a chart that comes back opens from the beginning"
+    },
+    "RadialBar animation > tests that change data array > should animate from 2 to 3 bars": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones",
+      "difference": "A bar that is new stands in its place at once. Recharts lets it grow."
+    },
+    "RadialBar animation > when the radial bar element hides during the animation > should not crash when the bar hides during the animation": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a chart that comes back opens from the beginning"
+    },
+    "RadialBar animation > when the radial bar element hides during the animation > should restart the animation from the beginning when the bar appears again": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a chart that comes back opens from the beginning"
+    }
+  }
 }

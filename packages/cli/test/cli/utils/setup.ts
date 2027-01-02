@@ -7,7 +7,7 @@ const CLI_DIR = path.resolve(import.meta.dirname, "../../..")
 const ROOT_DIR = path.resolve(CLI_DIR, "../..")
 const FIXTURES_DIR = path.join(CLI_DIR, "test/cli/fixtures/components")
 
-export const WORK_DIR = path.join(ROOT_DIR, ".tmp/cli-tests")
+export const WORK_DIR = process.env.CLI_TESTS ?? path.join(ROOT_DIR, ".tmp/cli-tests")
 export const TEMP_DIR = path.join(WORK_DIR, "projects")
 
 async function addMissing(from: string, to: string) {
@@ -37,7 +37,7 @@ export default async function setup() {
     await fs.copy(authored, blocks)
   }
   await addMissing(path.join(FIXTURES_DIR, "blocks"), blocks)
-  await buildRegistry({ components, blocks, output })
+  await buildRegistry({ components, blocks, charts: path.join(ROOT_DIR, "apps/www/src/charts"), output })
 
   await fs.copy(path.join(FIXTURES_DIR, "../registry"), path.join(WORK_DIR, "fixtures/registry"))
   const index = path.join(output, "registries.json")

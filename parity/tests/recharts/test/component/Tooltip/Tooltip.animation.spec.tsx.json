@@ -1,16 +1,53 @@
 {
   "source": "test/component/Tooltip/Tooltip.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip animation > with default content > when tooltip is displayed first time > should select isActive: true",
-    "Tooltip animation > with default content > when tooltip is displayed first time > should animate towards the final position",
-    "Tooltip animation > with default content > when tooltip is displayed first time > should start at 0,0",
-    "Tooltip animation > with default content > when tooltip hides, and then shows again > should animate towards the final position",
-    "Tooltip animation > with custom content > when tooltip is displayed first time > should select isActive: true",
-    "Tooltip animation > with custom content > when tooltip is displayed first time > should animate towards the final position",
-    "Tooltip animation > with custom content > when tooltip is displayed first time > should start at 0,0",
-    "Tooltip animation > with custom content > when tooltip hides, and then shows again > should animate towards the final position"
-  ]
+  "cases": {
+    "Tooltip animation > with default content > when tooltip is displayed first time > should select isActive: true": {
+      "excluded": "Reads whether the tooltip is open from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "Tooltip animation > with default content > when tooltip is displayed first time > should animate towards the final position": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    },
+    "Tooltip animation > with default content > when tooltip is displayed first time > should start at 0,0": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    },
+    "Tooltip animation > with default content > when tooltip hides, and then shows again > should animate towards the final position": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    },
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should select isActive: true": {
+      "excluded": "Reads whether the tooltip is open from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should animate towards the final position": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    },
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should start at 0,0": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    },
+    "Tooltip animation > with custom content > when tooltip hides, and then shows again > should animate towards the final position": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a tooltip that opens again does not come from its old place",
+        "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the tooltip glides to the next row and opens in its place"
+      ],
+      "difference": "Recharts places a tooltip that opens at 0,0 and lets it fly in, or sends it from its old place. Ours opens at its row and glides from row to row, as Recharts does while the pointer moves."
+    }
+  }
 }

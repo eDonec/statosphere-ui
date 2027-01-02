@@ -23,7 +23,7 @@ export default function FieldResponsive() {
                 <FieldLabel for="name">Name</FieldLabel>
                 <FieldDescription>Provide your full name for identification</FieldDescription>
               </FieldContent>
-              <Input id="name" placeholder="Evil Rabbit" required />
+              <Input id="name" placeholder="Mei Tanaka" required />
             </Field>
             <Field orientation="responsive">
               <Button type="submit">Submit</Button>

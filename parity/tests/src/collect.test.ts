@@ -30,6 +30,8 @@ test("lists every case in the order in which it is written", () => {
     "twice (2)",
     "never",
     "later",
+    "from [ [Function (anonymous)], 100 ]",
+    "from [ [Function least], 5 ]",
     "names nothing inside",
     "only in a browser",
     "fixture %s",

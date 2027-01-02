@@ -1,14 +1,23 @@
 {
   "source": "test-vr/tests/www/ChartSizing.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ChartWithoutSize",
-    "StaticDimensionChart",
-    "SizeInPercentChart",
-    "SizeInStyleChart",
-    "ResponsiveChart",
-    "ResponsiveContainerResponsiveChart"
-  ]
+  "cases": {
+    "ChartWithoutSize": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    },
+    "StaticDimensionChart": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    },
+    "SizeInPercentChart": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    },
+    "SizeInStyleChart": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    },
+    "ResponsiveChart": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    },
+    "ResponsiveContainerResponsiveChart": {
+      "excluded": "The chart's own responsive and style props; shadcn always uses the container."
+    }
+  }
 }

@@ -1,15 +1,26 @@
 {
   "source": "test/state/selectors/selectBaseAxis.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectBaseAxis > should return undefined when called out of Recharts context",
-    "selectBaseAxis > should return implicit XAxis when called with initial state",
-    "selectBaseAxis > should return implicit YAxis when called with initial state",
-    "selectBaseAxis > should return implicit ZAxis when called with initial state",
-    "selectBaseAxis > should return implicit PolarAngleAxis when called with initial state",
-    "selectBaseAxis > should return implicit RadiusAxis when called with initial state",
-    "selectBaseAxis > should be stable between renders"
-  ]
+  "cases": {
+    "selectBaseAxis > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should return implicit XAxis when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should return implicit YAxis when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should return implicit ZAxis when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should return implicit PolarAngleAxis when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should return implicit RadiusAxis when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectBaseAxis > should be stable between renders": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
+  }
 }

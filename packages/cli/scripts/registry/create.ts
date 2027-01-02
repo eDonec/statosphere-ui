@@ -10,12 +10,13 @@ import { type RegistryItem, registryItemSchema } from "../../src/schema/schema.t
 import { mergeClassTemplates } from "./classes.ts";
 import { describe, getBlockItems, getComponentItems, type SourceItem, styleItems } from "./items.ts";
 import { writeLooks } from "./looks.ts";
-import { readBlocks, readComponents } from "./source.ts";
+import { readBlocks, readCharts, readComponents } from "./source.ts";
 import { readStyleMap } from "./styles.ts";
 
 export interface RegistryOptions {
   components: string;
   blocks?: string;
+  charts?: string;
   styles?: string[];
 }
 
@@ -34,12 +35,15 @@ export function readLooks(folder: string) {
   return { files: new Set(sources.keys()), ...transformer(folder, (path) => sources.get(path)!.code) };
 }
 
-export function createRegistry({ components: folder, blocks, styles }: RegistryOptions) {
+export function createRegistry({ components: folder, blocks, charts, styles }: RegistryOptions) {
   const files = readComponents(folder);
   const componentItems = getComponentItems(files);
-  const items = [...componentItems, ...(blocks ? getBlockItems(readBlocks(blocks, files), componentItems) : [])];
+  const pages = [...(blocks ? readBlocks(blocks, files) : []), ...(charts ? readCharts(charts, files) : [])];
+  const items = [...componentItems, ...getBlockItems(pages, componentItems)];
   const sources = new Map(items.flatMap((source) => source.files).map((file) => [file.path, file]));
   const { transform } = transformer(folder, (path) => sources.get(path)!.code);
+  const contentOf = (path: string, style: string) =>
+    sources.get(path)!.type === "registry:file" ? sources.get(path)!.code : transform(path, style);
   const written = new Map<string, () => string>();
   const put = (path: string, value: () => unknown) => written.set(path, () => `${JSON.stringify(value(), null, 2)}\n`);
   const fixed: RegistryItem[] = [...fonts, ...THEMES];
@@ -58,7 +62,7 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
       putItem(item.name, () => item);
     }
     for (const source of items) {
-      putItem(source.item.name, () => withFiles(source, name, (path) => transform(path, name)));
+      putItem(source.item.name, () => withFiles(source, name, (path) => contentOf(path, name)));
     }
     for (const item of fixed) {
       putItem(item.name, () => item);

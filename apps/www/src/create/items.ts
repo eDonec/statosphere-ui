@@ -13,6 +13,7 @@ import ButtonGroupExample from "../previews/button-group-example";
 import CalendarExample from "../previews/calendar-example";
 import CardExample from "../previews/card-example";
 import CarouselExample from "../previews/carousel-example";
+import ChartExample from "../previews/chart-example";
 import CheckboxExample from "../previews/checkbox-example";
 import CodeBlockExample from "../previews/code-block-example";
 import CollapsibleExample from "../previews/collapsible-example";
@@ -84,6 +85,7 @@ export const items: Readonly<Record<string, Item>> = {
   "calendar-example": { title: "Calendar", kind: "example", Shown: CalendarExample },
   "card-example": { title: "Card", kind: "example", Shown: CardExample },
   "carousel-example": { title: "Carousel", kind: "example", Shown: CarouselExample },
+  "chart-example": { title: "Chart", kind: "example", Shown: ChartExample },
   "checkbox-example": { title: "Checkbox", kind: "example", Shown: CheckboxExample },
   "code-block-example": { title: "Code Block", kind: "example", Shown: CodeBlockExample },
   "collapsible-example": { title: "Collapsible", kind: "example", Shown: CollapsibleExample },

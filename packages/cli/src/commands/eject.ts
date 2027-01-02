@@ -11,6 +11,7 @@ import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
 import { SITE_URL } from "../registry/constants.ts";
 import { execa } from "../run.ts";
+import { runPackageManager } from "../run-package-manager.ts";
 import { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
 import { handleError } from "../utils/handle-error.ts";
@@ -199,7 +200,7 @@ async function removeCliDependency(cwd: string) {
       await execa("npm", ["uninstall", "@statosphere/ui-cli"], { cwd });
       break;
     case "pnpm":
-      await execa("pnpm", ["remove", "@statosphere/ui-cli"], { cwd });
+      await runPackageManager("pnpm", ["remove", "@statosphere/ui-cli"], { cwd });
       break;
     case "yarn":
       await execa("yarn", ["remove", "@statosphere/ui-cli"], { cwd });

@@ -1,54 +1,154 @@
 {
   "source": "test/chart/AccessibilityLayer.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When chart receives focus, show the tooltip for the first point",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > accessibilityLayer works, even without *Axis elements",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Chart updates when it receives left/right arrow keystrokes",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Tooltip closes when chart loses focus",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Left/right arrow pays attention to if the XAxis is reversed",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should start with tooltip not visible",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should select smaller data array when the button is clicked",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > When chart updates and some data get removed, keyboard interaction state should update too",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When chart is forced to rerender without a redraw, arrow keys still work",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When a tooltip is removed, the AccessibilityLayer does not throw",
-    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation",
-    "AccessibilityLayer with accessibilityLayer=true > PieChart > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=true > PieChart > does not show tooltip using keyboard",
-    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > tooltip does not show when chart receives focus",
-    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > Chart does not update when it receives left/right arrow keystrokes",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When chart receives focus, show the tooltip for the first point",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > accessibilityLayer works, even without *Axis elements",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Chart updates when it receives left/right arrow keystrokes",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Tooltip closes when chart loses focus",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Left/right arrow pays attention to if the XAxis is reversed",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should start with tooltip not visible",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should select smaller data array when the button is clicked",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > When chart updates and some data get removed, keyboard interaction state should update too",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When chart is forced to rerender without a redraw, arrow keys still work",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When a tooltip is removed, the AccessibilityLayer does not throw",
-    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation",
-    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > does not show tooltip using keyboard",
-    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > Add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > tooltip does not show when chart receives focus",
-    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > Chart does not update when it receives left/right arrow keystrokes",
-    "AccessibilityLayer with accessibilityLayer=false > AreaChart > does not add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=false > AreaChart > does not show tooltip using keyboard",
-    "AccessibilityLayer with accessibilityLayer=false > FunnelChart > does not add tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=false > FunnelChart > does not show tooltip using keyboard",
-    "AccessibilityLayer with accessibilityLayer=false > PieChart > does not tabindex and role to the svg element",
-    "AccessibilityLayer with accessibilityLayer=false > PieChart > does not show tooltip using keyboard",
-    "AreaChart horizontal > When chart receives focus, show the tooltip for the first point",
-    "AreaChart horizontal > when arrow right is pressed, tooltip moves to second data point",
-    "AreaChart horizontal > should stay on the first index after pressing left",
-    "AreaChart horizontal > after it arrives at the end of the available data and then press arrow right again, it will continue showing the last item",
-    "AreaChart vertical > When chart receives focus, show the tooltip for the first point",
-    "Multiple charts navigation > Tooltip closes when tabbing away from one chart to another"
-  ]
+  "cases": {
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Add tabindex and role to the svg element": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Add tabindex and role",
+      "difference": "The role and the tab stop lie on the plot, because there is no SVG root."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When chart receives focus, show the tooltip for the first point": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart receives focus, show the tooltip for the first point"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > accessibilityLayer works, even without *Axis elements": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > works, even without *Axis elements"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Chart updates when it receives left/right arrow keystrokes": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Tooltip closes when chart loses focus": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Tooltip closes when chart loses focus"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > Left/right arrow pays attention to if the XAxis is reversed": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should start with tooltip not visible": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should select smaller data array when the button is clicked": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > changing data prop in the middle of keyboard interaction > When chart updates and some data get removed, keyboard interaction state should update too": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When chart is forced to rerender without a redraw, arrow keys still work": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > When a tooltip is removed, the AccessibilityLayer does not throw": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > PieChart > Add tabindex and role to the svg element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > Static scanning for accessibility markup issues"
+    },
+    "AccessibilityLayer with accessibilityLayer=true > PieChart > does not show tooltip using keyboard": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > Add tabindex and role to the svg element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > tooltip does not show when chart receives focus": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=true > FunnelChart > Chart does not update when it receives left/right arrow keystrokes": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Add tabindex and role to the svg element": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Add tabindex and role",
+      "difference": "The role and the tab stop lie on the plot, because there is no SVG root."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When chart receives focus, show the tooltip for the first point": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart receives focus, show the tooltip for the first point"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > accessibilityLayer works, even without *Axis elements": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > works, even without *Axis elements"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Chart updates when it receives left/right arrow keystrokes": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Tooltip closes when chart loses focus": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Tooltip closes when chart loses focus"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > Left/right arrow pays attention to if the XAxis is reversed": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should start with tooltip not visible": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > should select smaller data array when the button is clicked": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > changing data prop in the middle of keyboard interaction > When chart updates and some data get removed, keyboard interaction state should update too": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart updates and some data get removed, keyboard interaction state should update too"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When chart is forced to rerender without a redraw, arrow keys still work": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > When a tooltip is removed, the AccessibilityLayer does not throw": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > Add tabindex and role to the svg element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > Static scanning for accessibility markup issues"
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > does not show tooltip using keyboard": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > Add tabindex and role to the svg element": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > tooltip does not show when chart receives focus": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=undefined > FunnelChart > Chart does not update when it receives left/right arrow keystrokes": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > AreaChart > does not add tabindex and role to the svg element": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > AreaChart > does not show tooltip using keyboard": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > FunnelChart > does not add tabindex and role to the svg element": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > FunnelChart > does not show tooltip using keyboard": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > PieChart > does not tabindex and role to the svg element": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AccessibilityLayer with accessibilityLayer=false > PieChart > does not show tooltip using keyboard": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "AreaChart horizontal > When chart receives focus, show the tooltip for the first point": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > When chart receives focus, show the tooltip for the first point"
+    },
+    "AreaChart horizontal > when arrow right is pressed, tooltip moves to second data point": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Chart updates when it receives left/right arrow keystrokes",
+        "packages/ui/test/browser/chart.test.ts > Chart > the keyboard moves through the rows and announces them"
+      ]
+    },
+    "AreaChart horizontal > should stay on the first index after pressing left": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Chart updates when it receives left/right arrow keystrokes",
+        "packages/ui/test/browser/chart.test.ts > Chart > the keyboard moves through the rows and announces them"
+      ]
+    },
+    "AreaChart horizontal > after it arrives at the end of the available data and then press arrow right again, it will continue showing the last item": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Chart updates when it receives left/right arrow keystrokes",
+        "packages/ui/test/browser/chart.test.ts > Chart > the keyboard moves through the rows and announces them"
+      ]
+    },
+    "AreaChart vertical > When chart receives focus, show the tooltip for the first point": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Multiple charts navigation > Tooltip closes when tabbing away from one chart to another": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Tooltip closes when tabbing away from one chart to another"
+    }
+  }
 }

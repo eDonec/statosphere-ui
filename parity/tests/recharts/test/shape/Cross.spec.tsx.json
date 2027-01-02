@@ -1,11 +1,14 @@
 {
   "source": "test/shape/Cross.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Cross /> > Render 1 path in Cross",
-    "<Cross /> > Don't render any path when props is invalid",
-    "<Cross /> > Renders path with default values when no props are provided"
-  ]
+  "cases": {
+    "<Cross /> > Render 1 path in Cross": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Cross /> > Don't render any path when props is invalid": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Cross /> > Renders path with default values when no props are provided": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

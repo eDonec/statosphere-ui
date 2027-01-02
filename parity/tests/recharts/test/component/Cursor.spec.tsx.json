@@ -1,15 +1,29 @@
 {
   "source": "test/component/Cursor.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Cursor > Internal component > should render a custom cursor",
-    "Cursor > Internal component > should render rectangle cursor for bar chart",
-    "Cursor > Internal component > should render sector cursor for radial layout charts",
-    "Cursor > Connected component > should render curve cursor by default",
-    "Cursor > Connected component > should render a custom cursor",
-    "Cursor > Connected component > should render cross cursor for scatter chart",
-    "Cursor > Connected component > should render sector cursor for radial layout charts"
-  ]
+  "cases": {
+    "Cursor > Internal component > should render a custom cursor": {
+      "excluded": "A component as cursor. No chart of shadcn has one: cursor takes true or false."
+    },
+    "Cursor > Internal component > should render rectangle cursor for bar chart": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart"
+    },
+    "Cursor > Internal component > should render sector cursor for radial layout charts": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring"
+    },
+    "Cursor > Connected component > should render curve cursor by default": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+      ]
+    },
+    "Cursor > Connected component > should render a custom cursor": {
+      "excluded": "A component as cursor. No chart of shadcn has one: cursor takes true or false."
+    },
+    "Cursor > Connected component > should render cross cursor for scatter chart": {
+      "excluded": "The scatter chart, which shadcn never uses."
+    },
+    "Cursor > Connected component > should render sector cursor for radial layout charts": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring"
+    }
+  }
 }

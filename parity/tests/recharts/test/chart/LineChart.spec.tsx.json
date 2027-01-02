@@ -1,69 +1,201 @@
 {
   "source": "test/chart/LineChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<LineChart /> > Render 1 line in simple LineChart",
-    "<LineChart /> > Renders the same 1 line but smaller when LineChart has <XAxis /> and <YAxis />",
-    "<LineChart /> > renders two lines with two axes",
-    "<LineChart /> > Sets title and description correctly",
-    "<LineChart /> > curve type > should render d=M80,350L90,336.25C100,322.5,120,295,140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,370,33.75L380,20 when curve type=basis",
-    "<LineChart /> > curve type > should render d=M140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,320,88.75C280,130,180,240,140,281.25C100,322.5,120,295,140,281.25 when curve type=basisClosed",
-    "<LineChart /> > curve type > should render d=M140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5 when curve type=basisOpen",
-    "<LineChart /> > curve type > should render d=M80,350C110,350,110,267.5,140,267.5C170,267.5,170,267.5,200,267.5C230,267.5,230,185,260,185C290,185,290,102.5,320,102.5C350,102.5,350,20,380,20 when curve type=bumpX",
-    "<LineChart /> > curve type > should render d=M80,350C80,308.75,140,308.75,140,267.5C140,267.5,200,267.5,200,267.5C200,226.25,260,226.25,260,185C260,143.75,320,143.75,320,102.5C320,61.25,380,61.25,380,20 when curve type=bumpY",
-    "<LineChart /> > curve type > should render d=M80,350C110,350,110,267.5,140,267.5C170,267.5,170,267.5,200,267.5C230,267.5,230,185,260,185C290,185,290,102.5,320,102.5C350,102.5,350,20,380,20 when curve type=bump",
-    "<LineChart /> > curve type > should render d=M80,350L140,267.5L200,267.5L260,185L320,102.5L380,20 when curve type=linear",
-    "<LineChart /> > curve type > should render d=M80,350L140,267.5L200,267.5L260,185L320,102.5L380,20Z when curve type=linearClosed",
-    "<LineChart /> > curve type > should render d=M80,350C100,313.158,120,276.316,140,267.5C160,258.684,180,277.895,200,267.5C220,257.105,240,217.105,260,185C280,152.895,300,128.684,320,102.5C340,76.316,360,48.158,380,20 when curve type=natural",
-    "<LineChart /> > curve type > should render d=M80,350C100,308.75,120,267.5,140,267.5C160,267.5,180,267.5,200,267.5C220,267.5,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotoneX",
-    "<LineChart /> > curve type > should render d=M80,350C90,322.5,100,295,140,267.5C140,267.5,200,267.5,200,267.5C240,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotoneY",
-    "<LineChart /> > curve type > should render d=M80,350C100,308.75,120,267.5,140,267.5C160,267.5,180,267.5,200,267.5C220,267.5,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotone",
-    "<LineChart /> > curve type > should render d=M80,350L110,350L110,267.5L170,267.5L170,267.5L230,267.5L230,185L290,185L290,102.5L350,102.5L350,20L380,20 when curve type=step",
-    "<LineChart /> > curve type > should render d=M80,350L80,267.5L140,267.5L140,267.5L200,267.5L200,185L260,185L260,102.5L320,102.5L320,20L380,20 when curve type=stepBefore",
-    "<LineChart /> > curve type > should render d=M80,350L140,350L140,267.5L200,267.5L200,267.5L260,267.5L260,185L320,185L320,102.5L380,102.5L380,20 when curve type=stepAfter",
-    "<LineChart /> > Render smooth curve when type of Line is monotone",
-    "<LineChart /> > Render two paths when connectNulls is false",
-    "<LineChart /> > Render one path when connectNulls is true",
-    "<LineChart /> > Renders customized active dot when activeDot is set to be a ReactElement",
-    "<LineChart /> > Renders 1 dot no line when the length of data is 1",
-    "<LineChart /> > Renders 6 labels when label = true",
-    "<LineChart /> > Renders 6 labels when label is a function",
-    "<LineChart /> > Adds a tick and datapoint when adding values to data array in state",
-    "<LineChart /> > Renders 6 labels when label is a react element",
-    "<LineChart /> > Renders 6 dots when dot = true",
-    "<LineChart /> > Renders 6 dots when dot is a function",
-    "<LineChart /> > Renders 6 dots when dot is a react element",
-    "<LineChart /> > click on Curve should invoke onClick callback",
-    "<LineChart /> > should show tooltip cursor on MouseEnter and MouseMove and hide on MouseLeave",
-    "<LineChart /> > Should update the line chart when the brush changes",
-    "<LineChart /> > Tooltip integration > should select tooltip payload",
-    "<LineChart /> > Render a line with clipDot option on the dot and expect attributes not to be NaN",
-    "<LineChart /> > LineChart - test ref access > should allow access to the main SVG through the ref prop forwarded from CategoricalChart",
-    "<LineChart /> > LineChart layout context > should provide viewBox",
-    "<LineChart /> > LineChart layout context > should provide clipPathId",
-    "<LineChart /> > LineChart layout context > should provide width",
-    "<LineChart /> > LineChart layout context > should provide height",
-    "<LineChart /> and various data sources > should render chart with one line and data on root chart",
-    "<LineChart /> and various data sources > should render chart with three lines and data on root chart",
-    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart",
-    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart with allowDuplicateCategory",
-    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart - with a custom domain perhaps?",
-    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart - with a custom domain and allowDuplicateCategory=false",
-    "<LineChart /> and various data sources > should render the same chart when the different data are defined on Line elements and not on the chart",
-    "<LineChart /> and various data sources > should render chart where some data are defined on the line and some on the chart",
-    "<LineChart /> - Pure Rendering > should only render Line once when the mouse enters and moves",
-    "<LineChart /> - Pure Rendering > should only render Line once when the brush moves but doesn't change start/end indices",
-    "<LineChart /> - Pure Rendering with legend > should only render Line once when the mouse enters and moves",
-    "<LineChart /> - Pure Rendering with legend > should only render Line once when the brush moves but doesn't change start/end indices",
-    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=index > should show tooltips for both charts MouseEnter and hide on MouseLeave/Escape",
-    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=undefined > should show tooltips for both charts MouseEnter and hide on MouseLeave/Escape",
-    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=value > should show tooltips for both charts on MouseEnter and hide on MouseLeave",
-    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=value but with the other example reported in https://github.com/recharts/recharts/issues/5740 > should show tooltips for both charts on MouseEnter and hide on MouseLeave",
-    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=<function> > should show tooltips for both charts on MouseEnter and hide on MouseLeave",
-    "<LineChart /> with dataKey as a function > should use the return value as data points",
-    "<LineChart /> with dataKey as a function > should call the function and give it the latest data",
-    "<LineChart /> with dataKey as a function > reproducing https://github.com/recharts/recharts/issues/4935"
-  ]
+  "cases": {
+    "<LineChart /> > Render 1 line in simple LineChart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart"
+    },
+    "<LineChart /> > Renders the same 1 line but smaller when LineChart has <XAxis /> and <YAxis />": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > should render rectangles in horizontal Bar",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop"
+      ],
+      "difference": "The room that both axes take is the same for every kind of chart, and is asserted with bars."
+    },
+    "<LineChart /> > renders two lines with two axes": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > Sets title and description correctly": {
+      "excluded": "The title and desc props of the SVG root. No chart of shadcn sets them and there is no SVG root. A chart takes aria-label, which \"a chart has the name it is given\" asserts."
+    },
+    "<LineChart /> > curve type > should render d=M80,350L90,336.25C100,322.5,120,295,140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,370,33.75L380,20 when curve type=basis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,320,88.75C280,130,180,240,140,281.25C100,322.5,120,295,140,281.25 when curve type=basisClosed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M140,281.25C160,267.5,180,267.5,200,253.75C220,240,240,212.5,260,185C280,157.5,300,130,320,102.5 when curve type=basisOpen": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350C110,350,110,267.5,140,267.5C170,267.5,170,267.5,200,267.5C230,267.5,230,185,260,185C290,185,290,102.5,320,102.5C350,102.5,350,20,380,20 when curve type=bumpX": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350C80,308.75,140,308.75,140,267.5C140,267.5,200,267.5,200,267.5C200,226.25,260,226.25,260,185C260,143.75,320,143.75,320,102.5C320,61.25,380,61.25,380,20 when curve type=bumpY": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350C110,350,110,267.5,140,267.5C170,267.5,170,267.5,200,267.5C230,267.5,230,185,260,185C290,185,290,102.5,320,102.5C350,102.5,350,20,380,20 when curve type=bump": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350L140,267.5L200,267.5L260,185L320,102.5L380,20 when curve type=linear": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=linear"
+    },
+    "<LineChart /> > curve type > should render d=M80,350L140,267.5L200,267.5L260,185L320,102.5L380,20Z when curve type=linearClosed": {
+      "excluded": "The curve type linearClosed, which shadcn never uses. A line takes linear, natural, monotone and the steps."
+    },
+    "<LineChart /> > curve type > should render d=M80,350C100,313.158,120,276.316,140,267.5C160,258.684,180,277.895,200,267.5C220,257.105,240,217.105,260,185C280,152.895,300,128.684,320,102.5C340,76.316,360,48.158,380,20 when curve type=natural": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=natural"
+    },
+    "<LineChart /> > curve type > should render d=M80,350C100,308.75,120,267.5,140,267.5C160,267.5,180,267.5,200,267.5C220,267.5,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotoneX": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=monotone"
+    },
+    "<LineChart /> > curve type > should render d=M80,350C90,322.5,100,295,140,267.5C140,267.5,200,267.5,200,267.5C240,240,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotoneY": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350C100,308.75,120,267.5,140,267.5C160,267.5,180,267.5,200,267.5C220,267.5,240,212.5,260,185C280,157.5,300,130,320,102.5C340,75,360,47.5,380,20 when curve type=monotone": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=monotone"
+    },
+    "<LineChart /> > curve type > should render d=M80,350L110,350L110,267.5L170,267.5L170,267.5L230,267.5L230,185L290,185L290,102.5L350,102.5L350,20L380,20 when curve type=step": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=step"
+    },
+    "<LineChart /> > curve type > should render d=M80,350L80,267.5L140,267.5L140,267.5L200,267.5L200,185L260,185L260,102.5L320,102.5L320,20L380,20 when curve type=stepBefore": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > curve type > should render d=M80,350L140,350L140,267.5L200,267.5L200,267.5L260,267.5L260,185L320,185L320,102.5L380,102.5L380,20 when curve type=stepAfter": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > Render smooth curve when type of Line is monotone": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > draws the curve of type=monotone"
+    },
+    "<LineChart /> > Render two paths when connectNulls is false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render two paths when connectNulls is false"
+    },
+    "<LineChart /> > Render one path when connectNulls is true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> > Renders customized active dot when activeDot is set to be a ReactElement": {
+      "excluded": "An element as activeDot, which Recharts clones. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "<LineChart /> > Renders 1 dot no line when the length of data is 1": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 1 dot no line when the length of data is 1"
+    },
+    "<LineChart /> > Renders 6 labels when label = true": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true"
+    },
+    "<LineChart /> > Renders 6 labels when label is a function": {
+      "excluded": "A function or an element as label. No area, bar or line of shadcn has one: LabelList takes the place, the look and a formatter for the text."
+    },
+    "<LineChart /> > Adds a tick and datapoint when adding values to data array in state": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > New data > Adds a tick and datapoint when adding values to data array in state"
+    },
+    "<LineChart /> > Renders 6 labels when label is a react element": {
+      "excluded": "A function or an element as label. No area, bar or line of shadcn has one: LabelList takes the place, the look and a formatter for the text."
+    },
+    "<LineChart /> > Renders 6 dots when dot = true": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 dots when dot = true"
+    },
+    "<LineChart /> > Renders 6 dots when dot is a function": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 dots when dot is a function"
+    },
+    "<LineChart /> > Renders 6 dots when dot is a react element": {
+      "excluded": "Recharts clones a React element and adds props to it. There is no element to clone here: the prop takes a function that gets the values, and the case with a function is ported."
+    },
+    "<LineChart /> > click on Curve should invoke onClick callback": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<LineChart /> > should show tooltip cursor on MouseEnter and MouseMove and hide on MouseLeave": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> > Should update the line chart when the brush changes": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> > Tooltip integration > should select tooltip payload": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<LineChart /> > Render a line with clipDot option on the dot and expect attributes not to be NaN": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "<LineChart /> > LineChart - test ref access > should allow access to the main SVG through the ref prop forwarded from CategoricalChart": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<LineChart /> > LineChart layout context > should provide viewBox": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<LineChart /> > LineChart layout context > should provide clipPathId": {
+      "excluded": "Asserts an id that React makes up or passes on for a clip path. There is no clip path with an id here."
+    },
+    "<LineChart /> > LineChart layout context > should provide width": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<LineChart /> > LineChart layout context > should provide height": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<LineChart /> and various data sources > should render chart with one line and data on root chart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render string data correctly"
+      ]
+    },
+    "<LineChart /> and various data sources > should render chart with three lines and data on root chart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Render 1 line in simple LineChart",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render string data correctly"
+      ]
+    },
+    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart with allowDuplicateCategory": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart - with a custom domain perhaps?": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> and various data sources > should render the chart when the same data are defined on Line elements and not on the chart - with a custom domain and allowDuplicateCategory=false": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "<LineChart /> and various data sources > should render the same chart when the different data are defined on Line elements and not on the chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> and various data sources > should render chart where some data are defined on the line and some on the chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<LineChart /> - Pure Rendering > should only render Line once when the mouse enters and moves": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> - Pure Rendering > should only render Line once when the brush moves but doesn't change start/end indices": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> - Pure Rendering with legend > should only render Line once when the mouse enters and moves": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> - Pure Rendering with legend > should only render Line once when the brush moves but doesn't change start/end indices": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=index > should show tooltips for both charts MouseEnter and hide on MouseLeave/Escape": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=undefined > should show tooltips for both charts MouseEnter and hide on MouseLeave/Escape": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=value > should show tooltips for both charts on MouseEnter and hide on MouseLeave": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=value but with the other example reported in https://github.com/recharts/recharts/issues/5740 > should show tooltips for both charts on MouseEnter and hide on MouseLeave": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<LineChart /> - Rendering two line charts with syncId > when syncMethod=<function> > should show tooltips for both charts on MouseEnter and hide on MouseLeave": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<LineChart /> with dataKey as a function > should use the return value as data points": {
+      "excluded": "A function as dataKey. No chart of shadcn has one: the part names a field of the row, so that its colour and label can be found in the config. New rows are asserted by \"new data move the curves, the labels and the tooltip\"."
+    },
+    "<LineChart /> with dataKey as a function > should call the function and give it the latest data": {
+      "excluded": "A function as dataKey. No chart of shadcn has one: the part names a field of the row, so that its colour and label can be found in the config. New rows are asserted by \"new data move the curves, the labels and the tooltip\"."
+    },
+    "<LineChart /> with dataKey as a function > reproducing https://github.com/recharts/recharts/issues/4935": {
+      "excluded": "A function as dataKey. No chart of shadcn has one: the part names a field of the row, so that its colour and label can be found in the config. New rows are asserted by \"new data move the curves, the labels and the tooltip\"."
+    }
+  }
 }

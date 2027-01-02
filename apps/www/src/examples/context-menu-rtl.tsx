@@ -35,8 +35,8 @@ const texts = {
     showBookmarks: "Show Bookmarks",
     showFullUrls: "Show Full URLs",
     people: "People",
-    pedro: "Pedro Duarte",
-    colm: "Colm Tuite",
+    omar: "Omar Benali",
+    amira: "Amira Haddad",
   },
   ar: {
     rightClick: "انقر بزر الماوس الأيمن هنا",
@@ -54,8 +54,8 @@ const texts = {
     showBookmarks: "إظهار الإشارات المرجعية",
     showFullUrls: "إظهار عناوين URL الكاملة",
     people: "الأشخاص",
-    pedro: "Pedro Duarte",
-    colm: "Colm Tuite",
+    omar: "عمر بن علي",
+    amira: "أميرة حداد",
   },
 };
 
@@ -119,10 +119,10 @@ export default function ContextMenuRtl() {
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuRadioGroup defaultValue="pedro">
+          <ContextMenuRadioGroup defaultValue="omar">
             <ContextMenuLabel>{t.people}</ContextMenuLabel>
-            <ContextMenuRadioItem value="pedro">{t.pedro}</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">{t.colm}</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="omar">{t.omar}</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="amira">{t.amira}</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent>

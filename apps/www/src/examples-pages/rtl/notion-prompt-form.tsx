@@ -53,12 +53,17 @@ import {
   TooltipTrigger,
 } from "@statosphere/ui/tooltip";
 
-const people = ["shadcn", "maxleiter", "evilrabbit"];
+const avatars: Record<string, string> = {
+  "أميرة حداد": "amira",
+  "عمر بن علي": "omar",
+  "صوفيا لندغرين": "sofia",
+};
+const people = Object.keys(avatars);
 
 const MentionIcon = ({ title }: { title: string }) =>
-  people.includes(title) ? (
+  avatars[title] ? (
     <Avatar class="size-4">
-      <AvatarImage src={`https://github.com/${title}.png`} alt="" />
+      <AvatarImage src={`/avatars/${avatars[title]}.svg`} alt="" />
       <AvatarFallback>{title[0]}</AvatarFallback>
     </Avatar>
   ) : (
@@ -210,10 +215,10 @@ function Scope() {
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <Avatar class="size-4">
-                <AvatarImage src="https://github.com/shadcn.png" alt="" />
-                <AvatarFallback>CN</AvatarFallback>
+                <AvatarImage src="/avatars/amira.svg" alt="" />
+                <AvatarFallback>AH</AvatarFallback>
               </Avatar>
-              shadcn
+              أميرة حداد
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent
               class="w-72 rounded-lg p-0"
@@ -233,7 +238,7 @@ function Scope() {
                           value={user}
                         >
                           <Avatar class="size-4">
-                            <AvatarImage src={`https://github.com/${user}.png`} alt="" />
+                            <AvatarImage src={`/avatars/${avatars[user]}.svg`} alt="" />
                             <AvatarFallback>
                               {user[0]}
                             </AvatarFallback>

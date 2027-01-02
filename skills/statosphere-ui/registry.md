@@ -28,7 +28,7 @@ The root registry file should define registry metadata and either `items` or
 {
   "$schema": "https://ui.statosphere.dev/schema/registry.json",
   "name": "acme",
-  "homepage": "https://acme.com",
+  "homepage": "https://acme.example.com",
   "items": [
     {
       "name": "absolute-url",
@@ -61,7 +61,7 @@ Use `include` to keep large registries modular.
 {
   "$schema": "https://ui.statosphere.dev/schema/registry.json",
   "name": "acme",
-  "homepage": "https://acme.com",
+  "homepage": "https://acme.example.com",
   "include": ["registry/ui/registry.json", "registry/blocks/registry.json"]
 }
 ```
@@ -163,7 +163,7 @@ File rules:
 {
   "name": "login-form",
   "type": "registry:block",
-  "registryDependencies": ["button", "@acme/input", "acme/ui/card#v1.2.0"],
+  "registryDependencies": ["button", "@acme/input", "eDonec/ui/card#v1.2.0"],
   "files": [
     {
       "path": "blocks/login-form.tsx",
@@ -195,12 +195,12 @@ When reasoning about a registry item string, classify it first.
 | `@acme/ui/button`                   | namespace | Item `ui/button` from configured registry `@acme`.           |
 | `https://example.com/r/button.json` | url       | Built registry item JSON at that URL.                        |
 | `./button.json`                     | file      | Built registry item JSON on disk.                            |
-| `acme/ui/button`                    | github    | Item `button` from GitHub repo `acme/ui`.                    |
-| `acme/ui/forms/login#main`          | github    | Item `forms/login` from GitHub repo `acme/ui` at ref `main`. |
+| `eDonec/ui/button`                    | github    | Item `button` from GitHub repo `eDonec/ui`.                    |
+| `eDonec/ui/forms/login#main`          | github    | Item `forms/login` from GitHub repo `eDonec/ui` at ref `main`. |
 
 For namespace and GitHub addresses, slashful item names are allowed and are item
 names, not file paths. Addresses ending in `.json` keep file-address
-precedence, so `acme/ui/data/schema.json` is treated as a file path, not a
+precedence, so `eDonec/ui/data/schema.json` is treated as a file path, not a
 GitHub item address.
 
 ## GitHub Registries

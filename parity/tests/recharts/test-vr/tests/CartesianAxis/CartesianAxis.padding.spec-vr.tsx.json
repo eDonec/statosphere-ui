@@ -1,16 +1,29 @@
 {
   "source": "test-vr/tests/CartesianAxis/CartesianAxis.padding.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "padding with Area > default",
-    "padding with Area > no-gap",
-    "padding with Area > gap",
-    "padding with Area > custom padding",
-    "padding with Bar > default",
-    "padding with Bar > no-gap",
-    "padding with Bar > gap",
-    "padding with Bar > custom padding"
-  ]
+  "cases": {
+    "padding with Area > default": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Area > no-gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Area > gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Area > custom padding": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Bar > default": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Bar > no-gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Bar > gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "padding with Bar > custom padding": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

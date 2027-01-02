@@ -287,7 +287,7 @@ npx @statosphere/ui-cli@latest view owner/repo/item
 
 ## Detailed References
 
-- [rules/statosphere.md](./rules/statosphere.md): StatoSphere instead of React: state, handlers, `render`, links as buttons, Select, ToggleGroup, Slider, Tabs, porting a React item
+- [rules/statosphere.md](./rules/statosphere.md): StatoSphere instead of React: state, handlers, `render`, links as buttons, Select, ToggleGroup, Slider, Tabs, charts, porting a React item
 - [rules/forms.md](./rules/forms.md): FieldGroup, Field, InputGroup, ToggleGroup, FieldSet, validation states
 - [rules/composition.md](./rules/composition.md): Groups, overlays, Card, Tabs, Avatar, Alert, Empty, Toast, Separator, Skeleton, Badge, Button loading
 - [rules/icons.md](./rules/icons.md): data-icon, icon sizing, icons as components

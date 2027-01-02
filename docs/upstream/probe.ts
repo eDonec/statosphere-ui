@@ -119,6 +119,74 @@ const probes: Probe[] = [
     },
     closed: "2",
   },
+  {
+    report: "fixed-part-with-a-function-ships-script",
+    files: ([parts = "", fixed = "", live = ""]) => ({ "src/parts.tsx": parts, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator('script[type="module"]').count(),
+    closed: 0,
+  },
+  {
+    report: "component-in-a-pattern-of-a-list",
+    files: ([code = ""]) => ({ "src/pages/index.tsx": code }),
+    see: (on) => on.locator("ul").click().then(() => on.locator("i").allTextContents()),
+    closed: ["a1", "b1"],
+  },
+  {
+    report: "part-that-returns-only-null",
+    files: ([code = ""]) => ({ "src/pages/index.tsx": code }),
+    see: (on) => on.locator("main").count(),
+    closed: 1,
+  },
+  {
+    report: "context-beside-a-function",
+    files: ([both = "", page = ""]) => ({ "src/both.ts": both, "src/pages/index.tsx": page }),
+    see: (on) => on.locator("button").click().then(() => on.locator("button").textContent()),
+    closed: "100%",
+  },
+  {
+    report: "fixed-list-refused-for-a-live-one",
+    files: ([list = "", fixed = "", live = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li").allTextContents(),
+    closed: ["other", "second"],
+  },
+  {
+    report: "derived-list-beside-a-live-prop",
+    files: ([list = "", index = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": index }),
+    see: (on) => press(on, "Next").then(() => on.locator("li:visible").allTextContents()),
+    closed: ["4"],
+  },
+  {
+    report: "optional-function-beside-a-live-list",
+    files: ([list = "", fixed = "", live = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li b").allTextContents(),
+    closed: ["0", "1"],
+  },
+  {
+    report: "optional-function-in-a-live-row",
+    files: ([list = "", index = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": index }),
+    see: async (on) => {
+      const before = await on.locator("li:not([hidden]) b").allTextContents();
+      await press(on, "Next");
+      return [before, await on.locator("li:not([hidden]) b").allTextContents()];
+    },
+    closed: [["1"], ["2"]],
+  },
+  {
+    report: "passed-on-before-it-arrives",
+    files: ([list = "", index = "", live = ""]) => ({ "src/parts/list.tsx": list, "src/pages/index.tsx": index, "src/pages/live.tsx": live }),
+    see: async (on) => {
+      const before = await on.locator("p").innerText();
+      await press(on, "First");
+      return [before, await on.locator("p").innerText()];
+    },
+    closed: ["1 of 2", "0 of 2"],
+  },
+  {
+    report: "chosen-function-called-with-a-spread",
+    files: ([list = "", index = "", live = ""]) => ({ "src/parts/list.tsx": list, "src/pages/index.tsx": index, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li b").allTextContents(),
+    closed: ["1", "2"],
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

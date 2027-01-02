@@ -46,8 +46,8 @@ declare global {
 const pageSizes = [10, 20, 30, 40, 50]
 
 const reviewers = [
-  { label: "Eddie Lake", value: "Eddie Lake" },
-  { label: "Jamik Tashpulatov", value: "Jamik Tashpulatov" },
+  { label: "Jonas Weber", value: "Jonas Weber" },
+  { label: "Nia Okoro", value: "Nia Okoro" },
 ]
 
 const views = [

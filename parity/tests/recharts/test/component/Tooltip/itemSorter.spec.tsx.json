@@ -1,79 +1,258 @@
 {
   "source": "test/component/Tooltip/itemSorter.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should select tooltipPayloadConfigurations",
-    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in ComposedChart > without name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in ComposedChart > without name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in ComposedChart > without name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in ComposedChart > without name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in ComposedChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in ComposedChart > with name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in ComposedChart > with name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in ComposedChart > with name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in ComposedChart > with name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in ComposedChart > with name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in ComposedChart > with name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in ComposedChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in PieChart > when itemSorter is undefined > should render only one item in the Tooltip so there is nothing to sort",
-    "itemSorter in PieChart > when itemSorter is undefined > should select payload with only one item so there is nothing to sort",
-    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in RadarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in RadarChart > without name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in RadarChart > without name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in RadarChart > without name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in RadarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in RadarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in RadarChart > with name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in RadarChart > with name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in stacked BarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in stacked BarChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter is undefined > should render payload sorted by name",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in stacked AreaChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter is undefined > should render payload by name",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter is undefined > should select payload sorted by name",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`dataKey` > should render sorted payload",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`value` > should render sorted payload",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`name` > should render sorted payload",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter is a function > should render sorted payload",
-    "itemSorter in stacked AreaChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument"
-  ]
+  "cases": {
+    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should select tooltipPayloadConfigurations": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in ComposedChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in PieChart > when itemSorter is undefined > should render only one item in the Tooltip so there is nothing to sort": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "itemSorter in PieChart > when itemSorter is undefined > should select payload with only one item so there is nothing to sort": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked BarChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter is undefined > should render payload by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > indicators, labels and icons",
+        "packages/ui/test/browser/chart.test.ts > Chart > the pointer shows the nearest row, and leaving hides it"
+      ],
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, which the store hands over unsorted. Ours does as shadcn's does, and the order is asserted."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`value` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter=`name` > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter is a function > should render sorted payload": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "itemSorter in stacked AreaChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    }
+  }
 }

@@ -39,7 +39,7 @@ export function AccountAccess() {
             <Input
               id="email-address"
               type="email"
-              placeholder="artist@studio.inc"
+              placeholder="diego@example.com"
             />
           </Field>
           <Field>

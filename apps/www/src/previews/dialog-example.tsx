@@ -90,14 +90,14 @@ function DialogWithForm() {
             <FieldGroup>
               <Field>
                 <FieldLabel for="name-1">Name</FieldLabel>
-                <Input id="name-1" name="name" value="Pedro Duarte" />
+                <Input id="name-1" name="name" value="Diego Morales" />
               </Field>
               <Field>
                 <FieldLabel for="username-1">Username</FieldLabel>
                 <Input
                   id="username-1"
                   name="username"
-                  value="@peduarte"
+                  value="@diego"
                 />
               </Field>
             </FieldGroup>
@@ -417,7 +417,7 @@ function DialogChatSettings() {
                     <FieldSet>
                       <FieldLabel>Responses</FieldLabel>
                       <FieldDescription>
-                        Get notified when ChatGPT responds to requests that take
+                        Get notified when the assistant responds to requests that take
                         time, like research or image generation.
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
@@ -515,7 +515,7 @@ function DialogChatSettings() {
                             Enable customizations
                           </FieldLabel>
                           <FieldDescription>
-                            Enable customizations to make ChatGPT more
+                            Enable customizations to make the assistant more
                             personalized.
                           </FieldDescription>
                         </FieldContent>

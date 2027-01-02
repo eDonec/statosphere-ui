@@ -19,6 +19,7 @@ import { validateRegistryConfigForItems } from "../registry/validator.ts";
 import { rawConfigSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { handleError } from "../utils/handle-error.ts";
+import { print } from "../utils/print.ts";
 import { ensureRegistriesInConfig } from "../utils/registries.ts";
 
 const searchOptionsSchema = z.object({
@@ -163,7 +164,7 @@ export const search = new Command()
       const allRegistriesFailed = searchAllConfigured && results.errors?.length === registriesToSearch.length;
 
       if (opts.json) {
-        console.log(JSON.stringify(results, null, 2));
+        await print(JSON.stringify(results, null, 2));
       } else {
         printSearchResults(results, {
           query: options.query,

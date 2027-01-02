@@ -147,12 +147,12 @@ const square = "h-8 w-8 rounded-lg after:rounded-lg *:[img]:rounded-lg";
 const Person = ({ gray = false }: { gray?: boolean }) => (
   <>
     <Avatar class={gray ? `${square} grayscale` : square}>
-      <AvatarImage src="/avatars/shadcn.jpg" alt="shadcn" />
-      <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+      <AvatarImage src="/avatars/amira.svg" alt="Amira Haddad" />
+      <AvatarFallback class="rounded-lg">AH</AvatarFallback>
     </Avatar>
     <div class="grid flex-1 text-start text-sm leading-tight">
-      <span class="truncate font-medium">shadcn</span>
-      <span class="truncate text-xs text-muted-foreground">m@example.com</span>
+      <span class="truncate font-medium">Amira Haddad</span>
+      <span class="truncate text-xs text-muted-foreground">amira@example.com</span>
     </div>
   </>
 );

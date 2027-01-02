@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
+import { carry } from "./carry";
 import { stylesheet } from "./highlight";
 import { install, published } from "./install";
 import { markdown } from "./markdown";
@@ -148,7 +149,7 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
       parts,
       example: (name) => {
         const path = examples.get(name);
-        if (path) return load(path);
+        if (path) return load(path).then(async (found) => ({ ...found, code: await carry(found.code, async (picture) => (await load(join(root, "public", picture))).code) }));
         missing.add(name);
         return Promise.resolve(undefined);
       },

@@ -1,12 +1,17 @@
 {
   "source": "test-vr/tests/RadarChart/RadarChart.datatypes.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "number angle type with explicit domain",
-    "number angle type with default domain",
-    "category angle type",
-    "should be correct angle with odd number of points"
-  ]
+  "cases": {
+    "number angle type with explicit domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "number angle type with default domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "category angle type": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "should be correct angle with odd number of points": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

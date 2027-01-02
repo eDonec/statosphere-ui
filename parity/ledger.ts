@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { propsOf } from "./base-ui.ts";
-import { exists, list, type Module, parse, read, root, walk } from "./source.ts";
+import { needsOf } from "./needs.ts";
+import { exists, list, parse, read, root, walk } from "./source.ts";
 
 const app = ".reference/ui/apps/v4";
 const bare = (path: string): string => path.replace(/^.*\//, "").replace(/\.\w+$/, "");
@@ -17,41 +17,7 @@ export interface Item {
 const items: Item[] = [];
 const add = (kind: string, name: string, from: string, needs: Record<string, string>): void => void items.push({ id: `${kind}/${name}`, kind, from: from.replace(".reference/ui/", ""), needs });
 
-function component(name: string, module: Module): void {
-  const needs: Record<string, string> = { file: "" };
-  const imported = new Map(
-    [...module.text.matchAll(/import \{([^}]*)\} from "@base-ui\/react(?:\/([\w-]+))?"/g)].flatMap(([, list, page]) =>
-      list!.split(",").map((item) => {
-        const [original, local] = item.trim().split(" as ");
-        return [local ?? original!, page ?? original!.toLowerCase()] as const;
-      }),
-    ),
-  );
-  for (const exported of module.exports) needs[`export:${exported}`] = "";
-  for (const [title, groups] of Object.entries(module.variants))
-    for (const [group, values] of Object.entries(groups)) for (const value of values) needs[`variant:${title}.${group}=${value}`] = "";
-  for (const exported of module.exports) {
-    const part = module.parts[exported];
-    if (!part) continue;
-    for (const slot of part.slots) needs[`slot:${exported}=${slot}`] = "";
-    for (const look of part.classes) needs[`class:${exported}=${look}`] = "";
-    for (const [prop, value] of Object.entries(part.props)) if (prop !== "className" && prop !== "children") needs[`prop:${exported}.${prop}`] = value;
-    const described = part.annotation || part.text;
-    const picked = new Set<string>();
-    for (const [, local, piece, chosen] of described.matchAll(/Pick<\s*(\w+)\.(\w+)\.Props,([^>]*)>/g)) {
-      const known = propsOf(imported.get(local!) ?? "", piece!);
-      for (const [, prop] of chosen!.matchAll(/"(\w+)"/g)) needs[`prop:${exported}.${prop}`] ??= known[prop!] ?? "";
-      picked.add(`${local}.${piece}`);
-    }
-    for (const [, local, piece] of described.matchAll(/(\w+)\.(\w+)(?:\.Props)?\b/g)) {
-      if (picked.has(`${local}.${piece}`) || !imported.has(local!) || (part.annotation && !part.annotation.includes(`${local}.${piece}`))) continue;
-      for (const [prop, type] of Object.entries(propsOf(imported.get(local!)!, piece!))) if (!["className", "style", "children"].includes(prop)) needs[`prop:${exported}.${prop}`] ??= type;
-    }
-  }
-  add("ui", name, `${app}/registry/bases/base/ui/${name}.tsx`, needs);
-}
-
-for (const name of names(`${app}/registry/bases/base/ui`)) component(name, parse(`${app}/registry/bases/base/ui/${name}.tsx`));
+for (const name of names(`${app}/registry/bases/base/ui`)) add("ui", name, `${app}/registry/bases/base/ui/${name}.tsx`, needsOf(parse(`${app}/registry/bases/base/ui/${name}.tsx`)));
 for (const name of names(`${app}/registry/bases/base/hooks`, ".ts")) add("hook", name, `${app}/registry/bases/base/hooks/${name}.ts`, { file: "" });
 for (const path of list(`${app}/registry/bases/base/lib`).filter((file) => !file.startsWith("_"))) add("lib", bare(path), `${app}/registry/bases/base/lib/${path}`, { file: "" });
 for (const name of names(`${app}/examples/base`)) add("example", name, `${app}/examples/base/${name}.tsx`, { file: "" });

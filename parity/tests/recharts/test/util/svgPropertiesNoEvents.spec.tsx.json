@@ -1,30 +1,71 @@
 {
   "source": "test/util/svgPropertiesNoEvents.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "svgPropertiesNoEvents > should return an empty object when called with an empty object",
-    "svgPropertiesNoEvents > should allow only SVG properties and exclude event handlers",
-    "svgPropertiesNoEvents > should return an empty object when no SVG properties are present",
-    "svgPropertiesNoEvents > should handle an empty object",
-    "svgPropertiesNoEvents > should refine the type to only allow SVG properties",
-    "svgPropertiesNoEvents > should include data-* attributes",
-    "svgPropertiesNoEvents > should exclude symbols and numbers as keys",
-    "svgPropertiesNoEventsFromUnknown > should filter element props if given a ReactElement",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed null",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed undefined",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed true",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed false",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed %s",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed string",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed 1",
-    "svgPropertiesNoEventsFromUnknown > should return null when passed %s (2)",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return null type when passed a boolean",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return null type when passed a function",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed a non-specific ReactElement",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed a non-specific ReactElement (2)",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed an object",
-    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should accept union types and return only SVG properties"
-  ]
+  "cases": {
+    "svgPropertiesNoEvents > should return an empty object when called with an empty object": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should allow only SVG properties and exclude event handlers": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should return an empty object when no SVG properties are present": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should handle an empty object": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should refine the type to only allow SVG properties": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should include data-* attributes": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEvents > should exclude symbols and numbers as keys": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should filter element props if given a ReactElement": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed null": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed undefined": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed true": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed false": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed %s": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed string": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed 1": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > should return null when passed %s (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return null type when passed a boolean": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return null type when passed a function": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed a non-specific ReactElement": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed a non-specific ReactElement (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should return SVGProps type when passed an object": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "svgPropertiesNoEventsFromUnknown > type matching ActiveDotType > should accept union types and return only SVG properties": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

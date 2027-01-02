@@ -1,22 +1,47 @@
 {
   "source": "test/cartesian/getEquidistantTicks.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getEquidistantTicks > should return empty array if no ticks are passed",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first.",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (2)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (3)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (4)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (5)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (6)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (7)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (8)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (9)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (10)",
-    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (11)",
-    "getEquidistantPreserveEndTicks > should return empty array if no ticks are passed",
-    "getEquidistantPreserveEndTicks > should skip ticks to satisfy minTickGap while preserving the end tick"
-  ]
+  "cases": {
+    "getEquidistantTicks > should return empty array if no ticks are passed": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first.": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (2)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (3)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (4)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (5)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (6)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (7)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (8)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (9)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (10)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (11)": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantPreserveEndTicks > should return empty array if no ticks are passed": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getEquidistantPreserveEndTicks > should skip ticks to satisfy minTickGap while preserving the end tick": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

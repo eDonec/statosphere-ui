@@ -29,11 +29,19 @@ export async function settle(page: Page) {
     await document.fonts.ready;
     await frame();
     await frame();
-    for (let round = 0; round < 3; round++) {
-      const running = document.getAnimations().filter((animation) => isTimed(animation) && !isEndless(animation));
+    const isShown = (animation: Animation) =>
+      (animation.effect as KeyframeEffect | null)?.target?.checkVisibility({ visibilityProperty: true }) ?? false;
+    const end = performance.now() + 10_000;
+    for (let round = 0; performance.now() < end; round++) {
+      const running = document
+        .getAnimations()
+        .filter((animation) => isTimed(animation) && !isEndless(animation) && animation.playState === "running" && isShown(animation));
+      if (round >= 3 && running.length === 0) {
+        break;
+      }
       await Promise.race([
         Promise.all(running.map((animation) => animation.finished.catch(() => {}))),
-        new Promise((done) => setTimeout(done, 1500)),
+        new Promise((done) => setTimeout(done, 500)),
       ]);
       await frame();
     }
@@ -47,7 +55,9 @@ export async function settle(page: Page) {
   });
 }
 
-async function read(page: Page) {
+export type Look = Awaited<ReturnType<typeof read>>;
+
+export async function read(page: Page) {
   return page.evaluate(() => {
     const ids = new Map<string, string>();
     const nameOf = (id: string) => ids.get(id) ?? ids.set(id, `--${ids.size}`).get(id)!;
@@ -55,13 +65,19 @@ async function read(page: Page) {
       value
         .replaceAll(/url\("?https?:[^)]*\)/g, "url(asset)")
         .replaceAll(/(?<![\w-])--[\w-]+/g, nameOf);
+    const isStale = (element: Element, part?: string) =>
+      !part &&
+      navigator.userAgent.includes("Firefox") &&
+      element.matches("[popover]:popover-open") &&
+      getComputedStyle(element).animationName !== "none" &&
+      element.getAnimations().length === 0;
     const stylesOf = (element: Element, part?: string) => {
       const style = getComputedStyle(element, part);
       const isMissing = /^::(?:before|after)$/.test(part ?? "") && /^(?:none|normal)$/.test(style.content);
       return isMissing
         ? []
         : Array.from(style)
-            .filter((name) => !name.startsWith("--"))
+            .filter((name) => !name.startsWith("--") && !(isStale(element, part) && /^(?:opacity|transform)$/.test(name)))
             .map((name) => `${part ?? ""}${name}: ${plain(style.getPropertyValue(name))}`);
     };
     const hash = (text: string) => {
@@ -75,6 +91,9 @@ async function read(page: Page) {
       (element) => !element.closest("script, style, template") && !element.parentElement?.closest("svg"),
     );
     window.look = elements.map((element) => {
+      if (element.closest("[popover]:not(:popover-open), dialog:not([open], :popover-open)") && !element.checkVisibility({ visibilityProperty: true })) {
+        return "display: closed";
+      }
       const box = element.getBoundingClientRect();
       const place = (["x", "y", "width", "height"] as const).map(
         (side) => `box-${side}: ${Math.round(box[side] * 4) / 4}`,
@@ -106,8 +125,9 @@ export async function compare(
   site: Page,
   twin: Page,
   isAccepted: (element: string, property: string) => boolean,
+  taken?: [Look, Look],
 ): Promise<string[]> {
-  const [own, other] = await Promise.all([read(site), read(twin)]);
+  const [own, other] = taken ?? (await Promise.all([read(site), read(twin)]));
   const length = Math.max(own.names.length, other.names.length);
   const at = Array.from({ length }, (_, index) => index).find((index) => own.names[index] !== other.names[index]);
   if (at !== undefined) {

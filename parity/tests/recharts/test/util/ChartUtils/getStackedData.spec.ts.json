@@ -1,34 +1,84 @@
 {
   "source": "test/util/ChartUtils/getStackedData.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getStackedData > should return empty array if there is no data",
-    "getStackedData > should return empty array if there is some data but no data keys",
-    "getStackedData > should return one empty array for each dataKey even if it is not part of the data",
-    "getStackedData > should return one empty array for each data key even if it is not part of the data",
-    "getStackedData > with offset expand > should stack numerical data",
-    "getStackedData > with offset expand > should stack data when dataKey is a function",
-    "getStackedData > with offset none > should stack numerical data",
-    "getStackedData > with offset none > should stack data when dataKey is a function",
-    "getStackedData > with offset positive > should stack numerical data",
-    "getStackedData > with offset positive > should stack data when dataKey is a function",
-    "getStackedData > with offset sign > should stack numerical data",
-    "getStackedData > with offset sign > should stack data when dataKey is a function",
-    "getStackedData > with offset silhouette > should stack numerical data",
-    "getStackedData > with offset silhouette > should stack data when dataKey is a function",
-    "getStackedData > with offset wiggle > should stack numerical data",
-    "getStackedData > with offset wiggle > should stack data when dataKey is a function",
-    "getStackedData > should stack numerical data with offset: none",
-    "getStackedData > should stack numerical data with offset: sign",
-    "getStackedData > with offset: positive should ignore all negative data points",
-    "getStackedData > should stack data when dataKey is a function with offset: none",
-    "getStackedData > offset: positive should turn data that are not numbers to zero",
-    "getStackedData > offset: sign should turn data that are not numbers to zero",
-    "getStackedData > offsetSign should mutate data in place",
-    "getStackedData > stacking numbers encoded as strings produces numbers",
-    "getStackedData > stacking strings that are not numbers produces NaN - this is a bug if you ask me, we should reject non-numerical data",
-    "getStackedData > should stack ranged data"
-  ]
+  "cases": {
+    "getStackedData > should return empty array if there is no data": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should return empty array if there is no data"
+    },
+    "getStackedData > should return empty array if there is some data but no data keys": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should return empty array if there is some data but no data keys"
+    },
+    "getStackedData > should return one empty array for each dataKey even if it is not part of the data": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should return one empty array for each data key even if it is not part of the data"
+    },
+    "getStackedData > should return one empty array for each data key even if it is not part of the data": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should return one empty array for each data key even if it is not part of the data"
+    },
+    "getStackedData > with offset expand > should stack numerical data": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > with offset expand > should stack numerical data"
+    },
+    "getStackedData > with offset expand > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset none > should stack numerical data": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none"
+    },
+    "getStackedData > with offset none > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset positive > should stack numerical data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset positive > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset sign > should stack numerical data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset sign > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset silhouette > should stack numerical data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset silhouette > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset wiggle > should stack numerical data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset wiggle > should stack data when dataKey is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > should stack numerical data with offset: none": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none"
+    },
+    "getStackedData > should stack numerical data with offset: sign": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > with offset: positive should ignore all negative data points": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > should stack data when dataKey is a function with offset: none": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > offset: positive should turn data that are not numbers to zero": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > offset: sign should turn data that are not numbers to zero": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getStackedData > offsetSign should mutate data in place": {
+      "excluded": "Calls offsetSign, a function inside Recharts, by itself. There is no such function here. stackOffset=\"sign\" is never set by shadcn."
+    },
+    "getStackedData > stacking numbers encoded as strings produces numbers": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getStackedData > stacking numbers encoded as strings produces numbers"
+    },
+    "getStackedData > stacking strings that are not numbers produces NaN - this is a bug if you ask me, we should reject non-numerical data": {
+      "covered": "packages/ui/test/unit/chart.test.ts > getStackedData > stacking strings that are not numbers counts them as nothing",
+      "difference": "Recharts returns NaN and says in the case that this is a fault. Ours counts such a value as nothing."
+    },
+    "getStackedData > should stack ranged data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

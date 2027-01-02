@@ -1,31 +1,74 @@
 {
   "source": "test/cartesian/ReferenceLine/ReferenceLine.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<ReferenceLine /> > Renders 1 line in each ReferenceLine",
-    "<ReferenceLine /> > Renders 1 line in ReferenceLine in vertical barchart",
-    "<ReferenceLine /> > Renders line segment in ReferenceLine when segment is set",
-    "<ReferenceLine /> > Don't renders 1 line in ReferenceLine when no x or y is set",
-    "<ReferenceLine /> > Don't render any line or label when reference line is outside domain in ReferenceLine",
-    "<ReferenceLine /> > Render line and label when ifOverflow is extendDomain in ReferenceLine",
-    "<ReferenceLine /> > Render line and label when ifOverflow is \"extendDomain\" in ReferenceLine",
-    "<ReferenceLine /> > Render 1 line and 1 label when label is set to be a function in ReferenceLine",
-    "<ReferenceLine /> > Don't Render 1 label when label=true",
-    "<ReferenceLine /> > Render custom label when label is set to react element",
-    "<ReferenceLine /> > should not render anything when used without any axes",
-    "<ReferenceLine /> > should not render anything when rendered without YAxis",
-    "<ReferenceLine /> > should not render anything when rendered without XAxis",
-    "<ReferenceLine /> > should not render anything when passed in invalid xAxisId",
-    "<ReferenceLine /> > should not render anything when passed in invalid yAxisId",
-    "<ReferenceLine /> > should not render anything when rendered alone, outside of context",
-    "<ReferenceLine /> > should not return anything when rendered as a nested child",
-    "<ReferenceLine /> > should render one line when there is a duplicated category",
-    "<ReferenceLine /> > extends the domain when ifOverflow=\"extendDomain\" and y value is out of normal bounds",
-    "<ReferenceLine /> > state integration > should report its settings to Redux state, and remove it after removing from DOM",
-    "<ReferenceLine /> > state integration > should report segment prop to Redux state",
-    "<ReferenceLine /> > panorama > should render two ReferenceLines in a Brush panorama",
-    "<ReferenceLine /> > events > should fire event handlers when provided"
-  ]
+  "cases": {
+    "<ReferenceLine /> > Renders 1 line in each ReferenceLine": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Renders 1 line in ReferenceLine in vertical barchart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Renders line segment in ReferenceLine when segment is set": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Don't renders 1 line in ReferenceLine when no x or y is set": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Don't render any line or label when reference line is outside domain in ReferenceLine": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Render line and label when ifOverflow is extendDomain in ReferenceLine": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Render line and label when ifOverflow is \"extendDomain\" in ReferenceLine": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Render 1 line and 1 label when label is set to be a function in ReferenceLine": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Don't Render 1 label when label=true": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > Render custom label when label is set to react element": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when used without any axes": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when rendered without YAxis": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when rendered without XAxis": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when passed in invalid xAxisId": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when passed in invalid yAxisId": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not render anything when rendered alone, outside of context": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should not return anything when rendered as a nested child": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > should render one line when there is a duplicated category": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > extends the domain when ifOverflow=\"extendDomain\" and y value is out of normal bounds": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > state integration > should report its settings to Redux state, and remove it after removing from DOM": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > state integration > should report segment prop to Redux state": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > panorama > should render two ReferenceLines in a Brush panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<ReferenceLine /> > events > should fire event handlers when provided": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

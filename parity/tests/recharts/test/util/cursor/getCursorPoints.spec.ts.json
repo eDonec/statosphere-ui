@@ -1,15 +1,37 @@
 {
   "source": "test/util/cursor/getCursorPoints.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getCursorPoints > horizontal layout > should return coordinates based on X dimension",
-    "getCursorPoints > vertical layout > should return coordinates based on Y dimension",
-    "getCursorPoints > centric layout > should return undefined if cx or cy is not defined",
-    "getCursorPoints > centric layout > should return cartesian coordinates",
-    "getCursorPoints > centric layout > should ignore offset",
-    "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined",
-    "getCursorPoints > radial layout > should call getRadialCursorPoints"
-  ]
+  "cases": {
+    "getCursorPoints > horizontal layout > should return coordinates based on X dimension": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+      ],
+      "difference": "The cursor is an element placed by CSS. Its place is asserted."
+    },
+    "getCursorPoints > vertical layout > should return coordinates based on Y dimension": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+      ],
+      "difference": "The cursor is an element placed by CSS. Its place is asserted."
+    },
+    "getCursorPoints > centric layout > should return undefined if cx or cy is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getCursorPoints > centric layout > should return cartesian coordinates": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a radar shows the nearest row with its cursor and a dot on each web",
+      "difference": "The cursor starts in the middle and ends at the rim. CSS places it, so no function has the two points."
+    },
+    "getCursorPoints > centric layout > should ignore offset": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a radar shows the nearest row with its cursor and a dot on each web",
+      "difference": "The cursor starts in the middle and ends at the rim. CSS places it, so no function has the two points."
+    },
+    "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getCursorPoints > radial layout > should call getRadialCursorPoints": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring",
+      "difference": "The function that is called is inside. The arc that it draws is asserted."
+    }
+  }
 }

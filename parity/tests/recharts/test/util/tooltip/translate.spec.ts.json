@@ -1,41 +1,184 @@
 {
   "source": "test/util/tooltip/translate.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getTooltipTranslateXY dimension x > when position is defined > should return position",
-    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number outside of viewBox",
-    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed",
-    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number outside of viewBox even when offset is negative",
-    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed (2)",
-    "getTooltipTranslateXY dimension x > when reverseDirection: true > should return viewBox.dimension if it is larger",
-    "getTooltipTranslateXY dimension x > when reverseDirection: true > should return calculated number if viewBox is smaller",
-    "getTooltipTranslateXY dimension x > when tooltip fits inside viewBox > should return calculated translate",
-    "getTooltipTranslateXY dimension x > when tooltip is outside the viewBox > should try to fit translate inside the viewBox",
-    "getTooltipTranslateXY dimension x > when tooltip has negative offset > should try to fit translate inside the viewBox",
-    "getTooltipTranslateXY dimension y > when position is defined > should return position",
-    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number outside of viewBox",
-    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed",
-    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number outside of viewBox even when offset is negative",
-    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed (2)",
-    "getTooltipTranslateXY dimension y > when reverseDirection: true > should return viewBox.dimension if it is larger",
-    "getTooltipTranslateXY dimension y > when reverseDirection: true > should return calculated number if viewBox is smaller",
-    "getTooltipTranslateXY dimension y > when tooltip fits inside viewBox > should return calculated translate",
-    "getTooltipTranslateXY dimension y > when tooltip is outside the viewBox > should try to fit translate inside the viewBox",
-    "getTooltipTranslateXY dimension y > when tooltip has negative offset > should try to fit translate inside the viewBox",
-    "getTranslateTransform > with translate3d > should generate transform string with prefixes",
-    "getTranslateTransform > without translate3d > should generate transform string with prefixes",
-    "getTooltipCSSClassName > should return only base class if nothing is defined",
-    "getTooltipCSSClassName > should add `right` if translateX is bigger than coordinate.x",
-    "getTooltipCSSClassName > should add `left` if translateX is smaller than coordinate.x",
-    "getTooltipCSSClassName > should add `bottom` if translateY is bigger than coordinate.y",
-    "getTooltipCSSClassName > should add `top` if translateY is smaller than coordinate.y",
-    "getTooltipTranslate > should hide the tooltip when tooltip box size is negative or zero",
-    "getTooltipTranslate > should hide the tooltip if coordinate is undefined",
-    "getTooltipTranslate > should compute and prefix the transform based on width and height",
-    "getTooltipTranslate > should return CSS classes",
-    "getTooltipTranslate > when offsetTop and offsetLeft are different > should apply different offsets to x and y axes",
-    "getTooltipTranslate > when offsetTop and offsetLeft are different > should handle negative offsetTop with positive offsetLeft"
-  ]
+  "cases": {
+    "getTooltipTranslateXY dimension x > when position is defined > should return position": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number outside of viewBox": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number outside of viewBox even when offset is negative": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension x > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed (2)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension x > when reverseDirection: true > should return viewBox.dimension if it is larger": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension x > when reverseDirection: true > should return calculated number if viewBox is smaller": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension x > when tooltip fits inside viewBox > should return calculated translate": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension x > when tooltip is outside the viewBox > should try to fit translate inside the viewBox": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension x > when tooltip has negative offset > should try to fit translate inside the viewBox": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when position is defined > should return position": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number outside of viewBox": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number outside of viewBox even when offset is negative": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when allowEscapeViewBox: true > should return number even outside of viewBox when reversed (2)": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTooltipTranslateXY dimension y > when reverseDirection: true > should return viewBox.dimension if it is larger": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension y > when reverseDirection: true > should return calculated number if viewBox is smaller": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension y > when tooltip fits inside viewBox > should return calculated translate": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension y > when tooltip is outside the viewBox > should try to fit translate inside the viewBox": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslateXY dimension y > when tooltip has negative offset > should try to fit translate inside the viewBox": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getTranslateTransform > with translate3d > should generate transform string with prefixes": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTranslateTransform > without translate3d > should generate transform string with prefixes": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipCSSClassName > should return only base class if nothing is defined": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipCSSClassName > should add `right` if translateX is bigger than coordinate.x": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipCSSClassName > should add `left` if translateX is smaller than coordinate.x": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipCSSClassName > should add `bottom` if translateY is bigger than coordinate.y": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipCSSClassName > should add `top` if translateY is smaller than coordinate.y": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > should hide the tooltip when tooltip box size is negative or zero": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > should hide the tooltip if coordinate is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > should compute and prefix the transform based on width and height": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > should return CSS classes": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > when offsetTop and offsetLeft are different > should apply different offsets to x and y axes": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > turns to the other side where it has no room",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Should move when the mouse moves"
+      ],
+      "difference": "A function in Recharts, a sum in the stylesheet here. The places that come out are asserted in the page."
+    },
+    "getTooltipTranslate > when offsetTop and offsetLeft are different > should handle negative offsetTop with positive offsetLeft": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

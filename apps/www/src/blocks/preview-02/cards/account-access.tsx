@@ -34,7 +34,7 @@ export function AccountAccess() {
             <Input
               id="email-address"
               type="email"
-              value="artist@studio.inc"
+              value="diego@example.com"
             />
           </Field>
           <Field>

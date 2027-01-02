@@ -1,25 +1,58 @@
 {
   "source": "test/util/scale/getTickValuesFixedDomain.test.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "returns fewer ticks than requested for close values",
-    "of unequal values of positive integer",
-    "of unequal values of negative to positive integer & has odd ticks",
-    "of unequal values of negative integer",
-    "of unequal values of min is bigger than max & has odd ticks",
-    "of unequal values of min is bigger than max & has even ticks",
-    "of unequal values of float [-4.10389, 0.59414, 7]",
-    "when allowDecimals is false of unequal values of float [-0.10389, 0.59414, 7] should not produce duplicates in the output",
-    "of unequal values of float [-4.10389, 0.59414, 7] not allow decimals",
-    "of unequal values of integers [0, 14, 5]",
-    "of unequal values of integers [0, 1e+100, 6]",
-    "of unequal values of Infinity values [-Infinity, Infinity, 5]",
-    "of unequal values of Infinity values [-100, Infinity, 5]",
-    "of unequal values of Infinity values [-Infinity, 100, 5]",
-    "of equal values of positive integer",
-    "of equal values of Infinity",
-    "of equal values of -Infinity"
-  ]
+  "cases": {
+    "returns fewer ticks than requested for close values": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > returns fewer ticks than requested for close values"
+    },
+    "of unequal values of positive integer": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of positive integer"
+    },
+    "of unequal values of negative to positive integer & has odd ticks": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of negative to positive integer & has odd ticks"
+    },
+    "of unequal values of negative integer": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of negative integer"
+    },
+    "of unequal values of min is bigger than max & has odd ticks": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "Recharts turns the ticks round when the ends are given the wrong way round. An axis is turned with reversed, as in shadcn, and that is asserted."
+    },
+    "of unequal values of min is bigger than max & has even ticks": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "Recharts turns the ticks round when the ends are given the wrong way round. An axis is turned with reversed, as in shadcn, and that is asserted."
+    },
+    "of unequal values of float [-4.10389, 0.59414, 7]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of float [-4.10389, 0.59414, 7]"
+    },
+    "when allowDecimals is false of unequal values of float [-0.10389, 0.59414, 7] should not produce duplicates in the output": {
+      "excluded": "allowDecimals={false}, which shadcn never sets. The axis does not take it."
+    },
+    "of unequal values of float [-4.10389, 0.59414, 7] not allow decimals": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "of unequal values of integers [0, 14, 5]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of integers [0, 14, 5]"
+    },
+    "of unequal values of integers [0, 1e+100, 6]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of integers [0, 1e+100, 6]"
+    },
+    "of unequal values of Infinity values [-Infinity, Infinity, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "of unequal values of Infinity values [-100, Infinity, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "of unequal values of Infinity values [-Infinity, 100, 5]": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "of equal values of positive integer": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of equal values of positive integer"
+    },
+    "of equal values of Infinity": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    },
+    "of equal values of -Infinity": {
+      "excluded": "An end of the domain that is infinite. Infinite values are left out before the ticks are counted, which \"infinite values are left out like missing ones\" asserts, so none can arrive."
+    }
+  }
 }

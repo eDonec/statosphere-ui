@@ -31,13 +31,13 @@ import {
 import { Icon } from "@statosphere/ui/icons"
 
 const users = [
-  "shadcn",
-  "maxleiter",
-  "evilrabbit",
-  "pranathip",
-  "jorgezreik",
-  "shuding",
-  "rauchg",
+  "amira",
+  "jonas",
+  "mei",
+  "diego",
+  "nia",
+  "sofia",
+  "ravi",
 ]
 
 export function AssignIssue() {
@@ -80,7 +80,7 @@ export function AssignIssue() {
                     <ComboboxChip>
                       <Avatar class="size-4">
                         <AvatarImage
-                          src={`https://github.com/${username}.png`}
+                          src={`/avatars/${username}.svg`}
                           alt={username}
                         />
                         <AvatarFallback>{username.charAt(0)}</AvatarFallback>
@@ -104,7 +104,7 @@ export function AssignIssue() {
                 <ComboboxItem value={username}>
                   <Avatar class="size-5">
                     <AvatarImage
-                      src={`https://github.com/${username}.png`}
+                      src={`/avatars/${username}.svg`}
                       alt={username}
                     />
                     <AvatarFallback>{username.charAt(0)}</AvatarFallback>

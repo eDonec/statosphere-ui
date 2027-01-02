@@ -303,12 +303,12 @@ function ContextMenuWithRadio() {
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuLabel>People</ContextMenuLabel>
-            <ContextMenuRadioGroup defaultValue="pedro">
-              <ContextMenuRadioItem value="pedro">
-                Pedro Duarte
+            <ContextMenuRadioGroup defaultValue="diego">
+              <ContextMenuRadioItem value="diego">
+                Diego Morales
               </ContextMenuRadioItem>
-              <ContextMenuRadioItem value="colm">
-                Colm Tuite
+              <ContextMenuRadioItem value="jonas">
+                Jonas Weber
               </ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuGroup>

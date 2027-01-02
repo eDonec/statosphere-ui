@@ -8,13 +8,13 @@ export default function InputGroupLabel() {
   return (
     <div class="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput id="email" placeholder="olivia" />
+        <InputGroupInput id="email" placeholder="amira" />
         <InputGroupAddon>
           <Label for="email">@</Label>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="email-2" placeholder="olivia@example.com" />
+        <InputGroupInput id="email-2" placeholder="amira@example.com" />
         <InputGroupAddon align="block-start">
           <Label for="email-2" class="text-foreground">
             Email

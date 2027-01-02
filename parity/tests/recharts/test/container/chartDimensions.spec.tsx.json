@@ -1,37 +1,93 @@
 {
   "source": "test/container/chartDimensions.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Chart dimensions > simple chart > should select accessibility layer",
-    "Chart dimensions > simple chart > should return chart width",
-    "Chart dimensions > simple chart > should return chart height",
-    "Chart dimensions > simple chart > should return chart offset",
-    "Chart dimensions > simple chart > should return clipPath ID",
-    "Chart dimensions > simple chart > should render 1 clipPath",
-    "Chart dimensions > simple chart > should select all brush dimensions = 0",
-    "Chart dimensions > simple chart > should render one root Surface",
-    "Chart dimensions > simple chart > should render title and desc",
-    "Chart dimensions > simple chart > should always say that the chart is not panorama",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select accessibility layer",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render title and desc",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart width",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart height",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart offset",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return clipPath ID",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render 1 clipPath",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select clipPath ID of the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select brush dimensions",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render two surfaces, one for main chart and another for panorama",
-    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should always say that the chart is not panorama",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select accessibility layer",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart width from the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart height from the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart offset from the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return clipPath ID from the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select clipPath ID of the main chart",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select brush dimensions",
-    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should always say that the chart is panorama"
-  ]
+  "cases": {
+    "Chart dimensions > simple chart > should select accessibility layer": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > AccessibilityLayer > Add tabindex and role",
+      "difference": "A setting in the store of Recharts. What it does is asserted in the page."
+    },
+    "Chart dimensions > simple chart > should return chart width": {
+      "excluded": "Reads the measured size of the chart. No script measures here: CSS lays the chart out, so it follows its box, which \"ResponsiveContainer > should resize when its box changes\" asserts."
+    },
+    "Chart dimensions > simple chart > should return chart height": {
+      "excluded": "Reads the measured size of the chart. No script measures here: CSS lays the chart out, so it follows its box, which \"ResponsiveContainer > should resize when its box changes\" asserts."
+    },
+    "Chart dimensions > simple chart > should return chart offset": {
+      "excluded": "Reads the measured size of the chart. No script measures here: CSS lays the chart out, so it follows its box, which \"ResponsiveContainer > should resize when its box changes\" asserts."
+    },
+    "Chart dimensions > simple chart > should return clipPath ID": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "Chart dimensions > simple chart > should render 1 clipPath": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "Chart dimensions > simple chart > should select all brush dimensions = 0": {
+      "excluded": "The Brush and its small second chart, which shadcn never uses."
+    },
+    "Chart dimensions > simple chart > should render one root Surface": {
+      "excluded": "Reads the measured size of the chart. No script measures here: CSS lays the chart out, so it follows its box, which \"ResponsiveContainer > should resize when its box changes\" asserts."
+    },
+    "Chart dimensions > simple chart > should render title and desc": {
+      "excluded": "The title and desc props of the SVG root. No chart of shadcn sets them and there is no SVG root. A chart takes aria-label, which \"a chart has the name it is given\" asserts."
+    },
+    "Chart dimensions > simple chart > should always say that the chart is not panorama": {
+      "excluded": "The Brush and its small second chart, which shadcn never uses."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select accessibility layer": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render title and desc": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart width": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart height": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart offset": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return clipPath ID": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render 1 clipPath": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select clipPath ID of the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select brush dimensions": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render two surfaces, one for main chart and another for panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should always say that the chart is not panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select accessibility layer": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart width from the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart height from the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart offset from the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return clipPath ID from the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select clipPath ID of the main chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select brush dimensions": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should always say that the chart is panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

@@ -208,7 +208,7 @@ export function CodespacesCard() {
             <Separator class="-mx-2 my-2 w-auto!" />
             <div class="p-1.5 text-xs text-muted-foreground">
               Codespace usage for this repository is paid for by{" "}
-              <span class="font-medium">shadcn</span>.
+              <span class="font-medium">amira</span>.
             </div>
           </TabsContent>
           <TabsContent value="local">
@@ -274,7 +274,7 @@ export function CodespacesCard() {
                       </InputGroupAddon>
                       <InputGroupInput
                         id="https-url"
-                        value="https://github.com/shadcn-ui/ui.git"
+                        value="https://github.com/eDonec/statosphere-ui.git"
                         readonly
                       />
                     </InputGroup>
@@ -302,7 +302,7 @@ export function CodespacesCard() {
                       </InputGroupAddon>
                       <InputGroupInput
                         id="ssh-url"
-                        value="git@github.com:shadcn-ui/ui.git"
+                        value="git@github.com:eDonec/statosphere-ui.git"
                         readonly
                       />
                     </InputGroup>
@@ -330,7 +330,7 @@ export function CodespacesCard() {
                       </InputGroupAddon>
                       <InputGroupInput
                         id="cli-command"
-                        value="gh repo clone shadcn-ui/ui"
+                        value="gh repo clone eDonec/statosphere-ui"
                         readonly
                       />
                     </InputGroup>

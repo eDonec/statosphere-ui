@@ -1,11 +1,14 @@
 {
   "source": "test/shape/Trapezoid.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Trapezoid /> > Render 1 Trapezoid in simple Trapezoid",
-    "<Trapezoid /> > Render 1 Trapezoid with animation in simple Trapezoid",
-    "<Trapezoid /> > Don't render any Trapezoid when props are invalid"
-  ]
+  "cases": {
+    "<Trapezoid /> > Render 1 Trapezoid in simple Trapezoid": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Trapezoid /> > Render 1 Trapezoid with animation in simple Trapezoid": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Trapezoid /> > Don't render any Trapezoid when props are invalid": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

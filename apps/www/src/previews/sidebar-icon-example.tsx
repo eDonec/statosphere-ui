@@ -49,9 +49,9 @@ import { Icon } from "@statosphere/ui/icons";
 export default function SidebarIconExample() {
   const data = {
     user: {
-      name: "shadcn",
-      email: "m@example.com",
-      avatar: "/avatars/shadcn.jpg",
+      name: "Amira Haddad",
+      email: "amira@example.com",
+      avatar: "/avatars/amira.svg",
     },
     teams: [
       {
@@ -63,7 +63,7 @@ export default function SidebarIconExample() {
         plan: "Startup",
       },
       {
-        name: "Evil Corp.",
+        name: "Acme Labs",
         plan: "Free",
       },
     ],
@@ -378,7 +378,7 @@ export default function SidebarIconExample() {
                 >
                   <Avatar>
                     <AvatarImage src={data.user.avatar} alt={data.user.name} />
-                    <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+                    <AvatarFallback class="rounded-lg">AH</AvatarFallback>
                   </Avatar>
                   <div class="grid flex-1 text-left text-sm leading-tight">
                     <span class="truncate font-medium">
@@ -404,7 +404,7 @@ export default function SidebarIconExample() {
                               src={data.user.avatar}
                               alt={data.user.name}
                             />
-                            <AvatarFallback>CN</AvatarFallback>
+                            <AvatarFallback>AH</AvatarFallback>
                           </Avatar>
                         </ItemMedia>
                         <ItemContent>

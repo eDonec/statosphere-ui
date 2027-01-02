@@ -1,32 +1,80 @@
 {
   "source": "test/component/Text.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Text /> > Does not wrap long text if enough width",
-    "<Text /> > renders number children",
-    "<Text /> > renders boolean children",
-    "<Text /> > renders the string \"NaN\" when children is NaN",
-    "<Text /> > Renders nothing when children is null",
-    "<Text /> > Renders nothing when children is undefined",
-    "<Text /> > renders object object when children are React elements",
-    "<Text /> > Wraps long text if not enough width",
-    "<Text /> > Wraps long text if styled but would have had enough room",
-    "<Text /> > Does not perform word length calculation if width or scaleToFit props not set",
-    "<Text /> > Render 0 successfully when width is specified",
-    "<Text /> > Render 0 successfully when width is not specified",
-    "<Text /> > Renders nothing when x or y is a percentage",
-    "<Text /> > Don't Render text when x or y is NaN",
-    "<Text /> > Only split contents on breaking spaces",
-    "<Text /> > maxLines > does not do anything when maxLines are not exceeded",
-    "<Text /> > maxLines > limits the output to maxLines",
-    "<Text /> > maxLines > adds an ellipsis at the end of the truncated line",
-    "getWordsByLines > returns the original text if it does not overflow",
-    "getWordsByLines > returns the original text if it does not overflow and an additional character is narrower than the suffix",
-    "getWordsByLines > truncates the text if it overflows and find the largest string with ellipsis that fits",
-    "scaleToFit=true > scales text to fit the width",
-    "scaleToFit=true > does not scale text to fit if width is not provided",
-    "scaleToFit=true > should not throw errors if no children are provided"
-  ]
+  "cases": {
+    "<Text /> > Does not wrap long text if enough width": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "<Text /> > renders number children": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "Labels are elements of the page. A number, also 0, is written as it is."
+    },
+    "<Text /> > renders boolean children": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > renders the string \"NaN\" when children is NaN": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > Renders nothing when children is null": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > Renders nothing when children is undefined": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > renders object object when children are React elements": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > Wraps long text if not enough width": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "<Text /> > Wraps long text if styled but would have had enough room": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "<Text /> > Does not perform word length calculation if width or scaleToFit props not set": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "<Text /> > Render 0 successfully when width is specified": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "Labels are elements of the page. A number, also 0, is written as it is."
+    },
+    "<Text /> > Render 0 successfully when width is not specified": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "Labels are elements of the page. A number, also 0, is written as it is."
+    },
+    "<Text /> > Renders nothing when x or y is a percentage": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > Don't Render text when x or y is NaN": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "<Text /> > Only split contents on breaking spaces": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "<Text /> > maxLines > does not do anything when maxLines are not exceeded": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Text /> > maxLines > limits the output to maxLines": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Text /> > maxLines > adds an ellipsis at the end of the truncated line": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getWordsByLines > returns the original text if it does not overflow": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "getWordsByLines > returns the original text if it does not overflow and an additional character is narrower than the suffix": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "getWordsByLines > truncates the text if it overflows and find the largest string with ellipsis that fits": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
+    "scaleToFit=true > scales text to fit the width": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "scaleToFit=true > does not scale text to fit if width is not provided": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "scaleToFit=true > should not throw errors if no children are provided": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

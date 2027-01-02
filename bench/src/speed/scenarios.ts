@@ -56,6 +56,10 @@ export const scenarios: Readonly<Record<string, readonly Step[]>> = {
     { id: "choose", action: "Choose a day", input: "mouse press", from: "click", act: { first: press({ on: days, name: "15" }), later: press({ on: days, name: "18" }) }, seen: { first: { kind: "styled", selector: days, properties: ["background-color"], text: "15" }, later: { kind: "styled", selector: days, properties: ["background-color"], text: "18" } } },
   ],
   carousel: [{ id: "next", action: "Show the next slide", input: "mouse press", from: "click", act: press({ on: slot("carousel-next") }), seen: { kind: "moved", selector: slot("carousel-item") } }],
+  chart: [
+    { id: "tooltip", action: "Show the tooltip", input: "pointer enters", from: "pointerover", act: { do: "enter", on: slot("chart"), nth: 0 }, seen: shown(".recharts-tooltip-wrapper", "Page Views"), after: [{ do: "away" }] },
+    { id: "choose", action: "Show the other series", input: "mouse press", from: "click", act: { first: press({ on: `${here} button`, nth: 1 }), later: press({ on: `${here} button`, nth: 0 }) }, seen: { kind: "redrawn", selector: ".recharts-bar-rectangle .recharts-rectangle" } },
+  ],
   checkbox: [{ id: "toggle", action: "Tick the box", input: "mouse press", from: "click", act: press({ on: slot("checkbox"), nth: 0 }), seen: looks("background-color"), after: again({ on: slot("checkbox"), nth: 0 }) }],
   collapsible: section(button("Toggle details"), "collapsible-content", "Shipping address"),
   combobox: [

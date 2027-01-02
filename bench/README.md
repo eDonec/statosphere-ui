@@ -12,7 +12,7 @@ Every component of StatoSphere UI against the same component of shadcn/ui: how m
 
 The versions are in both result files. Those of shadcn's side are fixed by `shadcn/package-lock.json`, and `shadcn/taken.json` holds the day its CLI was run.
 
-Both sides show the same example: shadcn's own from its documentation, and our port of it. A few texts of shadcn's examples were changed to ours, so that both pages say the same.
+Both sides show the same example: shadcn's own from its documentation, and our port of it. A few texts of shadcn's examples were changed to ours, so that both pages say the same. The names and the pictures in them are those of `parity/cast.ts`.
 
 What we changed on both sides, for the same conditions:
 
@@ -25,7 +25,7 @@ On shadcn's side, `next/link` and `next/image` are a plain link and a plain imag
 
 `npm run bench -w bench` writes `results.json`. Each size is there minified, with gzip and with Brotli.
 
-- **Script**: what the component's page loads, including our small inline script. React and React DOM are left out on shadcn's side and stand on a line of their own, `react`.
+- **Script**: what the component's page loads, including the scripts written into the page and the data that the build writes there for them, on both sides. React and React DOM are left out on shadcn's side and stand on a line of their own, `react`.
 - **Style**: what the component adds to the base stylesheet. The base is a line of its own, `base`.
 - **HTML**: the document.
 - **Page**: all of it together, with React and the base, as a visitor downloads it.
@@ -50,6 +50,7 @@ The time from the input until the first frame that shows the result is ready to 
 
 - Something that opens is in the window, not hidden, and its opacity is above 0. An animation counts from its first visible frame, not from its end.
 - Something that closes has begun to fade, has moved, or is gone.
+- The first bar of a chart has another height. Recharts puts new elements in the place of the old bars, so the bar is looked up again in each frame, on both sides.
 - A control has changed its colour, a list its number of entries, a field its text.
 
 The same code, `src/speed/observer.ts`, watches both sides. A sample in which the result was there before the input, or did not come within 5 seconds, stops the run.
@@ -71,13 +72,13 @@ The same code, `src/speed/observer.ts`, watches both sides. A sample in which th
 
 ### The verdict
 
-The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published. There are 180 comparisons, so at 99% one or two of them can be wrong by chance.
+The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published. There are 188 comparisons, so at 99% one or two of them can be wrong by chance.
 
 ### Checking the clock
 
 `npm run speed:verify -w bench` records a trace of the browser beside the benchmark, for six components that open something. It prints the benchmark's number, the moment the trace says that frame was handed on for display, and the first picture in which the place of the popup looks different. Run it after `npm run speed`, which builds the pages.
 
-On 31 December 2026, right after the published run and in the same conditions, 60 samples of the first opening on the slowed processor were traced. The frame was handed on 1.2 to 4.9 ms after the benchmark's number on our side (2.4 in the middle), and 1.0 to 3.9 ms on shadcn's (2.2). An earlier check, drawn by the processor, gave 0.4 to 6.2 ms.
+On 31 December 2026, right after the run for 0.1.2 and in the same conditions, 60 samples of the first opening on the slowed processor were traced. The frame was handed on 1.2 to 4.9 ms after the benchmark's number on our side (2.4 in the middle), and 1.0 to 3.9 ms on shadcn's (2.2). An earlier check, drawn by the processor, gave 0.4 to 6.2 ms.
 
 The picture of a dialog or a sheet comes later than the number on both sides, because they fade or slide in and the first frames are faint or at the edge.
 
@@ -105,6 +106,10 @@ Without the card, the blurred background behind a dialog or a sheet takes most o
 - Painting, and the smoothness of an animation after its first visible frame.
 - Touch, other browsers, and real phones. A slowed desktop processor is not a phone.
 - Components that do not react to a visitor, or leave the work to the browser. `speed.json` gives the reason for each.
+
+## The script of the website
+
+`www.json` holds the script of all pages of this website. The files that a page loads and the scripts written into the page have a limit each, so that nothing can move from one to the other unseen, and pages with a chart have limits of their own.
 
 ## Running it
 

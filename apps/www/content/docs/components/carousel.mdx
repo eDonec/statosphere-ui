@@ -3,7 +3,7 @@ title: Carousel
 description: A carousel with motion and swipe.
 ---
 
-<ComponentPreview name="carousel-demo" previewClassName="h-80 sm:h-[32rem]" />
+<ComponentPreview name="carousel-demo" previewClassName="min-h-80 sm:min-h-[32rem]" />
 
 ## About
 
@@ -122,7 +122,7 @@ To set the spacing between the items, use a `ps-[VALUE]` utility on the `<Carous
 
 Use the `orientation` prop to set the orientation of the carousel.
 
-<ComponentPreview name="carousel-orientation" previewClassName="h-[32rem]" />
+<ComponentPreview name="carousel-orientation" previewClassName="min-h-[32rem]" />
 
 ```tsx showLineNumbers
 <Carousel orientation="vertical">
@@ -157,7 +157,7 @@ You can pass options to the carousel using the `opts` prop. See [Options](#carou
 
 Use the `onApi` prop to get an instance of the carousel API. It is called once, when the carousel has started.
 
-<ComponentPreview name="carousel-api" previewClassName="sm:h-[32rem]" />
+<ComponentPreview name="carousel-api" previewClassName="sm:min-h-[32rem]" />
 
 ```tsx showLineNumbers {1-5,13-19}
 import {
@@ -251,13 +251,13 @@ A plugin is a [behaviour](https://www.statosphere.dev/docs/) with its options. T
 | `stopOnMouseEnter` | `boolean` | `false` |
 | `stopOnLastSnap` | `boolean` | `false` |
 
-<ComponentPreview name="carousel-plugin" previewClassName="sm:h-[32rem]" />
+<ComponentPreview name="carousel-plugin" previewClassName="sm:min-h-[32rem]" />
 
 ## RTL
 
 To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
-<ComponentPreview name="carousel-rtl" direction="rtl" previewClassName="h-80 sm:h-[32rem]" />
+<ComponentPreview name="carousel-rtl" direction="rtl" previewClassName="min-h-80 sm:min-h-[32rem]" />
 
 When localizing the carousel for RTL languages, you need to set the `direction` option in the `opts` prop to match the text direction. This ensures the carousel scrolls in the correct direction.
 

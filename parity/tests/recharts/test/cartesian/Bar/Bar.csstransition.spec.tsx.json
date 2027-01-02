@@ -1,11 +1,14 @@
 {
   "source": "test/cartesian/Bar/Bar.csstransition.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Bar CSS transitions > width activeBar=false > should ignore mouse events and only render inactive shapes - this is performance optimization",
-    "Bar CSS transitions > width activeBar=true > should render active shapes on mouse over to give it a chance to start its CSS transition",
-    "Bar CSS transitions > width activeBar=true > should call the shape renderer with isActive=true for active bars"
-  ]
+  "cases": {
+    "Bar CSS transitions > width activeBar=false > should ignore mouse events and only render inactive shapes - this is performance optimization": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar CSS transitions > width activeBar=true > should render active shapes on mouse over to give it a chance to start its CSS transition": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar CSS transitions > width activeBar=true > should call the shape renderer with isActive=true for active bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

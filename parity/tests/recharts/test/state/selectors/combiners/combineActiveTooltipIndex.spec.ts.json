@@ -1,12 +1,17 @@
 {
   "source": "test/state/selectors/combiners/combineActiveTooltipIndex.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "combineActiveTooltipIndex > returns null when the hovered datum falls outside the provided numeric domain",
-    "combineActiveTooltipIndex > clamps the index to visible entries and still honors the numeric domain guard",
-    "combineActiveTooltipIndex > keeps categorical axes interactive because categorical domains are ignored by the guard",
-    "combineActiveTooltipIndex > returns the original index when it cannot be coerced into a finite number"
-  ]
+  "cases": {
+    "combineActiveTooltipIndex > returns null when the hovered datum falls outside the provided numeric domain": {
+      "excluded": "Calls combineActiveTooltipIndex, a function inside Recharts, by itself. There is no such function here. The row under the pointer is held between the first and the last one, which \"Should move when the mouse moves\" and \"should show the last item when defaultIndex is same or larger than the data.length\" assert."
+    },
+    "combineActiveTooltipIndex > clamps the index to visible entries and still honors the numeric domain guard": {
+      "excluded": "Calls combineActiveTooltipIndex, a function inside Recharts, by itself. There is no such function here. The row under the pointer is held between the first and the last one, which \"Should move when the mouse moves\" and \"should show the last item when defaultIndex is same or larger than the data.length\" assert."
+    },
+    "combineActiveTooltipIndex > keeps categorical axes interactive because categorical domains are ignored by the guard": {
+      "excluded": "Calls combineActiveTooltipIndex, a function inside Recharts, by itself. There is no such function here. The row under the pointer is held between the first and the last one, which \"Should move when the mouse moves\" and \"should show the last item when defaultIndex is same or larger than the data.length\" assert."
+    },
+    "combineActiveTooltipIndex > returns the original index when it cannot be coerced into a finite number": {
+      "excluded": "Calls combineActiveTooltipIndex, a function inside Recharts, by itself. There is no such function here. The row under the pointer is held between the first and the last one, which \"Should move when the mouse moves\" and \"should show the last item when defaultIndex is same or larger than the data.length\" assert."
+    }
+  }
 }

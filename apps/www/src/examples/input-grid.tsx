@@ -6,11 +6,11 @@ export default function InputGrid() {
     <FieldGroup class="grid max-w-sm grid-cols-2">
       <Field>
         <FieldLabel for="first-name">First Name</FieldLabel>
-        <Input id="first-name" placeholder="Jordan" />
+        <Input id="first-name" placeholder="Hana" />
       </Field>
       <Field>
         <FieldLabel for="last-name">Last Name</FieldLabel>
-        <Input id="last-name" placeholder="Lee" />
+        <Input id="last-name" placeholder="Kim" />
       </Field>
     </FieldGroup>
   );

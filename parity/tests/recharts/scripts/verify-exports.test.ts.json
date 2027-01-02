@@ -1,10 +1,11 @@
 {
   "source": "scripts/verify-exports.test.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Public API Exports > should not export forbidden types",
-    "Public API Exports > should export all reachable types (strong reachability)"
-  ]
+  "cases": {
+    "Public API Exports > should not export forbidden types": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "Public API Exports > should export all reachable types (strong reachability)": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

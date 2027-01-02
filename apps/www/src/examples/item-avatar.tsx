@@ -10,12 +10,12 @@ export default function ItemAvatar() {
       <Item variant="outline">
         <ItemMedia>
           <Avatar class="size-10">
-            <AvatarImage src="https://github.com/evilrabbit.png" />
-            <AvatarFallback>ER</AvatarFallback>
+            <AvatarImage src="/avatars/mei.svg" />
+            <AvatarFallback>MT</AvatarFallback>
           </Avatar>
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Evil Rabbit</ItemTitle>
+          <ItemTitle>Mei Tanaka</ItemTitle>
           <ItemDescription>Last seen 5 months ago</ItemDescription>
         </ItemContent>
         <ItemActions>
@@ -28,16 +28,16 @@ export default function ItemAvatar() {
         <ItemMedia>
           <div class="flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale">
             <Avatar class="hidden sm:flex">
-              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+              <AvatarFallback>AH</AvatarFallback>
             </Avatar>
             <Avatar class="hidden sm:flex">
-              <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-              <AvatarFallback>LR</AvatarFallback>
+              <AvatarImage src="/avatars/jonas.svg" alt="@jonas" />
+              <AvatarFallback>JW</AvatarFallback>
             </Avatar>
             <Avatar>
-              <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-              <AvatarFallback>ER</AvatarFallback>
+              <AvatarImage src="/avatars/mei.svg" alt="@mei" />
+              <AvatarFallback>MT</AvatarFallback>
             </Avatar>
           </div>
         </ItemMedia>

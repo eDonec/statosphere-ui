@@ -54,7 +54,7 @@ export function SocialLinks() {
               </InputGroupAddon>
               <InputGroupInput
                 id="instagram-handle"
-                value="@julianduryea_music"
+                value="@diego_music"
               />
             </InputGroup>
           </Field>
@@ -90,7 +90,7 @@ export function SocialLinks() {
               </InputGroupAddon>
               <InputGroupInput
                 id="website-url"
-                placeholder="https://yoursite.com"
+                placeholder="https://yoursite.example.com"
               />
             </InputGroup>
           </Field>

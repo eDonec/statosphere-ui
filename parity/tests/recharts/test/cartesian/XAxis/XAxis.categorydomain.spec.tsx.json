@@ -1,44 +1,113 @@
 {
   "source": "test/cartesian/XAxis/XAxis.categorydomain.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "categorical domain > should list items as literals and do not sort",
-    "categorical domain > should reverse ticks",
-    "categorical domain > should replace domain of duplicates with array indexes when allowDuplicatedCategory=undefined",
-    "categorical domain > should replace domain of duplicates with array indexes when allowDuplicatedCategory=true",
-    "categorical domain > should remove duplicates from the end when allowDuplicatedCategory=false",
-    "categorical domain > should ignore tickCount = undefined",
-    "categorical domain > should ignore tickCount = 0",
-    "categorical domain > should ignore tickCount = -1",
-    "categorical domain > should ignore tickCount = 3",
-    "categorical domain > should ignore tickCount = 7",
-    "categorical domain > should ignore tickCount = 100",
-    "categorical domain > should ignore tickCount = Infinity",
-    "categorical domain > should ignore tickCount = NaN",
-    "categorical domain > should ignore user provided domain undefined",
-    "categorical domain > should ignore user provided domain [ 0, 100 ]",
-    "categorical domain > should ignore user provided domain [ 'Winter', 'Summer' ]",
-    "categorical domain > should ignore user provided domain [ '200', '400', '500', '200' ]",
-    "categorical domain > should ignore user provided domain [ '200', '260', '400', '280', '500', '200', '100', '600' ]",
-    "categorical domain > allowDecimals=true > should have no effect whatsoever on small numbers",
-    "categorical domain > allowDecimals=true > should have no effect whatsoever on decimal numbers",
-    "categorical domain > allowDecimals=false > should have no effect whatsoever on small numbers",
-    "categorical domain > allowDecimals=false > should have no effect whatsoever on decimal numbers",
-    "categorical domain > allowDecimals=undefined > should have no effect whatsoever on small numbers",
-    "categorical domain > allowDecimals=undefined > should have no effect whatsoever on decimal numbers",
-    "categorical domain > when data is defined on multiple graphical elements > should merge and display domain of all data",
-    "categorical domain > when data is defined on multiple graphical elements > should merge and display domain of all data, and remove duplicates, even when the duplicates are defined on different elements",
-    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=true",
-    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=false",
-    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=undefined",
-    "categorical domain > interval > should display all ticks when interval = 0",
-    "categorical domain > interval > should display every second tick when interval = 1",
-    "categorical domain > interval > should display every third tick when interval = 2",
-    "categorical domain > interval > should attempt to show the ticks start with interval = preserveStart",
-    "categorical domain > interval > should attempt to show the ticks end with interval = preserveEnd",
-    "categorical domain > interval > should attempt to show the ticks start and end with interval = preserveStartEnd",
-    "categorical domain > interval > should do ... same thing as preserveStart? with interval = equidistantPreserveStart"
-  ]
+  "cases": {
+    "categorical domain > should list items as literals and do not sort": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+    },
+    "categorical domain > should reverse ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should reverse ticks"
+    },
+    "categorical domain > should replace domain of duplicates with array indexes when allowDuplicatedCategory=undefined": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes"
+    },
+    "categorical domain > should replace domain of duplicates with array indexes when allowDuplicatedCategory=true": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes"
+    },
+    "categorical domain > should remove duplicates from the end when allowDuplicatedCategory=false": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > should ignore tickCount = undefined": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+    },
+    "categorical domain > should ignore tickCount = 0": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = 0"
+    },
+    "categorical domain > should ignore tickCount = -1": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = -1"
+    },
+    "categorical domain > should ignore tickCount = 3": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = 3"
+    },
+    "categorical domain > should ignore tickCount = 7": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = 7"
+    },
+    "categorical domain > should ignore tickCount = 100": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = 100"
+    },
+    "categorical domain > should ignore tickCount = Infinity": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = Infinity"
+    },
+    "categorical domain > should ignore tickCount = NaN": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore tickCount = NaN"
+    },
+    "categorical domain > should ignore user provided domain undefined": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore user provided domain"
+    },
+    "categorical domain > should ignore user provided domain [ 0, 100 ]": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore user provided domain"
+    },
+    "categorical domain > should ignore user provided domain [ 'Winter', 'Summer' ]": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore user provided domain"
+    },
+    "categorical domain > should ignore user provided domain [ '200', '400', '500', '200' ]": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore user provided domain"
+    },
+    "categorical domain > should ignore user provided domain [ '200', '260', '400', '280', '500', '200', '100', '600' ]": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should ignore user provided domain"
+    },
+    "categorical domain > allowDecimals=true > should have no effect whatsoever on small numbers": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should have no effect whatsoever on small numbers"
+    },
+    "categorical domain > allowDecimals=true > should have no effect whatsoever on decimal numbers": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should have no effect whatsoever on decimal numbers"
+    },
+    "categorical domain > allowDecimals=false > should have no effect whatsoever on small numbers": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > allowDecimals=false > should have no effect whatsoever on decimal numbers": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > allowDecimals=undefined > should have no effect whatsoever on small numbers": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should have no effect whatsoever on small numbers"
+    },
+    "categorical domain > allowDecimals=undefined > should have no effect whatsoever on decimal numbers": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should have no effect whatsoever on decimal numbers"
+    },
+    "categorical domain > when data is defined on multiple graphical elements > should merge and display domain of all data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > when data is defined on multiple graphical elements > should merge and display domain of all data, and remove duplicates, even when the duplicates are defined on different elements": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=true": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=false": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId when allowDuplicatedCategory=undefined": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "categorical domain > interval > should display all ticks when interval = 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > interval > should display every second tick when interval = 1": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > interval > should display every third tick when interval = 2": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > interval > should attempt to show the ticks start with interval = preserveStart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "categorical domain > interval > should attempt to show the ticks end with interval = preserveEnd": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks end with interval = preserveEnd"
+    },
+    "categorical domain > interval > should attempt to show the ticks start and end with interval = preserveStartEnd": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd"
+    },
+    "categorical domain > interval > should do ... same thing as preserveStart? with interval = equidistantPreserveStart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

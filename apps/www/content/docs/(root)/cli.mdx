@@ -29,6 +29,8 @@ npx @statosphere/ui-cli@latest init
 
 It asks for what you did not give. In a script, or anywhere else without a terminal, it stops with exit code 1, writes nothing and names the options that answer its questions, such as `--defaults`, `--preset nova` and `--name my-site`.
 
+With pnpm, it can say at the end that a build script did not run. See [how to allow it](/docs/installation#if-pnpm-did-not-run-a-build-script).
+
 **Options**
 
 ```bash
@@ -383,7 +385,7 @@ npx @statosphere/ui-cli@latest build --output ./public/registry
 Use the `registry add` command to write registries into your `components.json`.
 
 ```bash
-npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json
+npx @statosphere/ui-cli@latest registry add @acme=https://acme.example.com/r/{name}.json
 ```
 
 **Options**

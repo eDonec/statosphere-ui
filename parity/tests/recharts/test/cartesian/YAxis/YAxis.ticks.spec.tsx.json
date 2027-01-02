@@ -1,28 +1,65 @@
 {
   "source": "test/cartesian/YAxis/YAxis.ticks.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "YAxis ticks > with default props > should select YAxis settings",
-    "YAxis ticks > with default props > should select scale",
-    "YAxis ticks > with default props > should select niceTicks",
-    "YAxis ticks > with default props > should select ticks",
-    "YAxis ticks > with default props > should render 5 ticks",
-    "YAxis ticks > with domain=[dataMin, dataMax] > should select YAxis settings all the same except for the domain",
-    "YAxis ticks > with domain=[dataMin, dataMax] > should select scale",
-    "YAxis ticks > with domain=[dataMin, dataMax] > should select niceTicks",
-    "YAxis ticks > with domain=[dataMin, dataMax] > should select ticks",
-    "YAxis ticks > with domain=[dataMin, dataMax] > should render 5 ticks",
-    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count",
-    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select scale",
-    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select niceTicks",
-    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select ticks",
-    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should render 3 ticks",
-    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count",
-    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select scale",
-    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select niceTicks",
-    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select ticks",
-    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should render 4 ticks"
-  ]
+  "cases": {
+    "YAxis ticks > with default props > should select YAxis settings": {
+      "excluded": "Reads the settings, scale and ticks of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "YAxis ticks > with default props > should select scale": {
+      "excluded": "Reads the settings, scale and ticks of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "YAxis ticks > with default props > should select niceTicks": {
+      "excluded": "Reads the settings, scale and ticks of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "YAxis ticks > with default props > should select ticks": {
+      "excluded": "Reads the settings, scale and ticks of the axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "YAxis ticks > with default props > should render 5 ticks": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select YAxis settings all the same except for the domain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select niceTicks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] > should render 5 ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select niceTicks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should render 3 ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select scale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select niceTicks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should render 4 ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

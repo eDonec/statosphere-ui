@@ -24,6 +24,7 @@ export async function serveRegistry(folder: string) {
 
 export async function serveNpm(packages: string[], folder: string) {
   await mkdir(folder, { recursive: true });
+  const published = new Date().toISOString();
   const packed = new Map<string, { manifest: Record<string, unknown>; tarball: Buffer }>();
   for (const source of packages) {
     const { stdout } = await run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", `"${folder}"`], {
@@ -53,6 +54,7 @@ export async function serveNpm(packages: string[], folder: string) {
       JSON.stringify({
         name,
         "dist-tags": { latest: version },
+        time: { created: published, modified: published, [version]: published },
         versions: {
           [version]: {
             ...known.manifest,

@@ -50,7 +50,7 @@ export default function FieldDemo() {
             <FieldGroup>
               <Field>
                 <FieldLabel for="checkout-7j9-card-name-43j">Name on Card</FieldLabel>
-                <Input id="checkout-7j9-card-name-43j" placeholder="Evil Rabbit" required />
+                <Input id="checkout-7j9-card-name-43j" placeholder="Mei Tanaka" required />
               </Field>
               <Field>
                 <FieldLabel for="checkout-7j9-card-number-uw1">Card Number</FieldLabel>

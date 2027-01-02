@@ -1,20 +1,47 @@
 {
   "source": "test-vr/tests/ResponsiveContainer.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ResponsiveContainer with hardcoded width and height",
-    "should render at 100% width and height of a fixed-size parent",
-    "should render at 50% width and height of a fixed-size parent",
-    "should respect dimensions of a flexbox parent",
-    "should respect dimensions of a grid parent",
-    "should handle mixed fixed and percentage sizing",
-    "should calculate height based on aspect ratio",
-    "should respect width in a tall container when aspect is set",
-    "aspect ratio should be overridden by maxHeight",
-    "should respect minWidth with aspect ratio",
-    "should create a square chart that overflows a wide screen",
-    "should create a square chart without width or height specified"
-  ]
+  "cases": {
+    "ResponsiveContainer with hardcoded width and height": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a fixed width and height",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+      ]
+    },
+    "should render at 100% width and height of a fixed-size parent": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a fixed width and height",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+      ]
+    },
+    "should render at 50% width and height of a fixed-size parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a share of a parent with a size"
+    },
+    "should respect dimensions of a flexbox parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > fills what a flex row leaves"
+    },
+    "should respect dimensions of a grid parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > fills its place in a grid"
+    },
+    "should handle mixed fixed and percentage sizing": {
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+    },
+    "should calculate height based on aspect ratio": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+    },
+    "should respect width in a tall container when aspect is set": {
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+    },
+    "aspect ratio should be overridden by maxHeight": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > stays square under the greatest height"
+    },
+    "should respect minWidth with aspect ratio": {
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+    },
+    "should create a square chart that overflows a wide screen": {
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+    },
+    "should create a square chart without width or height specified": {
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+    }
+  }
 }

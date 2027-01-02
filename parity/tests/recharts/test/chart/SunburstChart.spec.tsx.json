@@ -1,14 +1,23 @@
 {
   "source": "test/chart/SunburstChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Sunburst /> > renders each sector in order under the correct category",
-    "<Sunburst /> > fires callbacks upon hover and click events",
-    "<Sunburst /> > does not call touch event callbacks",
-    "<Sunburst /> > SunburstChart layout context > should provide viewBox but not clipPathId",
-    "<Sunburst /> > SunburstChart layout context > should set width and height in context",
-    "<Sunburst /> > tooltip state > should start with tooltip inactive, and activate it on hover and click on a link"
-  ]
+  "cases": {
+    "<Sunburst /> > renders each sector in order under the correct category": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Sunburst /> > fires callbacks upon hover and click events": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Sunburst /> > does not call touch event callbacks": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Sunburst /> > SunburstChart layout context > should provide viewBox but not clipPathId": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Sunburst /> > SunburstChart layout context > should set width and height in context": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Sunburst /> > tooltip state > should start with tooltip inactive, and activate it on hover and click on a link": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

@@ -1,20 +1,41 @@
 {
   "source": "test/cartesian/Bar/Bar.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Bar with strong typing > with all implicit types > should render Bar with correct data and correct dataKey",
-    "Bar with strong typing > with all implicit types > should allow using incorrect type dataKey",
-    "Bar with strong typing > with all implicit types > should allow using non-existent dataKey",
-    "Bar with strong typing > with all implicit types > should error when using dataKey function that returns wrong value",
-    "Bar with strong typing > with all implicit types > should error when using dataKey function that accesses non-existent property",
-    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey when I type the Bar to my data type",
-    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey function when I inline type the dataKey function to my data type",
-    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey function when I type the dataKey function to my data type",
-    "Bar with strong typing > with explicit Bar type parameters > should show error if I type the Bar to my type explicitly but use wrong dataKey",
-    "Bar with strong typing > with explicit Bar type parameters > should show error when dataKey is inline typed to return wrong value",
-    "Bar with strong typing > with explicit Bar type parameters > should show error when dataKey is const typed to return wrong value",
-    "Bar types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "Bar with strong typing > with all implicit types > should render Bar with correct data and correct dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with all implicit types > should allow using incorrect type dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with all implicit types > should allow using non-existent dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with all implicit types > should error when using dataKey function that returns wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with all implicit types > should error when using dataKey function that accesses non-existent property": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey when I type the Bar to my data type": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey function when I inline type the dataKey function to my data type": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should allow correct dataKey function when I type the dataKey function to my data type": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should show error if I type the Bar to my type explicitly but use wrong dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should show error when dataKey is inline typed to return wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar with strong typing > with explicit Bar type parameters > should show error when dataKey is const typed to return wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Bar types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

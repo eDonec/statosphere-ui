@@ -1,11 +1,14 @@
 {
   "source": "test/util/useAnimationId.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useAnimationId > should return a unique animation id",
-    "useAnimationId > should change animation id when input changes",
-    "useAnimationId > should not change animation id when input does not change"
-  ]
+  "cases": {
+    "useAnimationId > should return a unique animation id": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useAnimationId > should change animation id when input changes": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "useAnimationId > should not change animation id when input does not change": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

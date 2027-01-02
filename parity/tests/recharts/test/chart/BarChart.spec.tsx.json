@@ -1,105 +1,317 @@
 {
   "source": "test/chart/BarChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<BarChart /> > labels > Render 4 labels when label=true",
-    "<BarChart /> > labels > Renders 4 bar labels when label is a react element",
-    "<BarChart /> > Tooltip > Renders tooltip when Tooltip item is added",
-    "<BarChart /> > activeBar > Does not render an active bar by default",
-    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a function",
-    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a ReactElement",
-    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a truthy boolean",
-    "<BarChart /> > activeBar > Does not render customized active bar when activeBar is a falsy boolean",
-    "<BarChart /> > activeBar > Renders customized active bar when activeBar is an object",
-    "<BarChart /> > Render empty when data is empty",
-    "<BarChart /> > shape > Render customized shape when shape is a react element",
-    "<BarChart /> > shape > Render customized shape when shape is a function",
-    "<BarChart /> > rendering bar rectangles > renders simple BarChart",
-    "<BarChart /> > rendering bar rectangles > Renders BarChart with two Bars",
-    "<BarChart /> > rendering bar rectangles > Don't renders any bars when no Bar item is added",
-    "<BarChart /> > rendering bar rectangles > Renders 8 bars in a vertical BarChart",
-    "<BarChart /> > rendering bar rectangles > Renders 8 bars in a stacked BarChart, Bars of the same category have the same name and same x pos",
-    "<BarChart /> > rendering bar rectangles > renders a horizontal stacked bar chart when x-axis is of type number",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectCategoricalDomain",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarSizeList",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectAxisScale",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectTicksOfGraphicalItem",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarBandSize",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectAllBarPositions",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarPosition",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarRectangles",
-    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > should render bars",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bars",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bar size list",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectRootMaxBarSize",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarGap",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarCategoryGap",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarBandSize",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectAxisBandSize",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectMaxBarSize",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select all bar positions",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bar position",
-    "<BarChart /> > rendering bar rectangles > when stackId is a number > should render bars",
-    "<BarChart /> > rendering bar rectangles > Stacked bars are actually stacked",
-    "<BarChart /> > rendering bar rectangles > Renders 4 bars in a stacked BarChart which only have one Bar",
-    "<BarChart /> > rendering bar rectangles > renders nothing if barSize is not specified in a numerical XAxis",
-    "<BarChart /> > rendering bar rectangles > renders bars of default size if barSize is not set in categorical XAxis",
-    "<BarChart /> > rendering bar rectangles > renders a bar of custom width if size is specified",
-    "<BarChart /> > rendering bar rectangles > renders bar when barSize is set in %",
-    "<BarChart /> > rendering bar rectangles > prefers child item barSize if both child and global barSize are set",
-    "<BarChart /> > rendering bar rectangles > renders a smaller bar if maxBarSize is set, even in a numerical XAxis",
-    "<BarChart /> > rendering bar rectangles > renders a smaller bar if maxBarSize is set with categorical XAxis",
-    "<BarChart /> > rendering bar rectangles > if graphical item barSize is larger than maxBarSize then the barSize should win",
-    "<BarChart /> > rendering bar rectangles > if chart root barSize is larger than maxBarSize then the barSize should win",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > selectUnfilteredCartesianItems",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should select bars for first axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should select bars for second axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should render bars",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > selectUnfilteredCartesianItems",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bars for left axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bars for right axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bar size list for left axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bar size list for right axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select all bar positions for left axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select all bar positions for right axis",
-    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should render bars",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > selectUnfilteredCartesianItems",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should select bars for first axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should select bars for second axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should render bars",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > selectUnfilteredCartesianItems",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bars for left axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bars for right axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bar size list for left axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bar size list for right axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select all bar positions for left axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select all bar positions for right axis",
-    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should render bars",
-    "<BarChart /> > rendering bar rectangles > renders bars in Brush panorama",
-    "<BarChart /> > should render whiskers in boxplot simulation",
-    "<BarChart /> > bar categories > should render bars grouped in a category if they share the same xAxis tick",
-    "<BarChart /> > bar categories > barGap as a number > should increase the gap between bars in a category",
-    "<BarChart /> > bar categories > barGap as a number > should decrease the gap between bars in a category",
-    "<BarChart /> > bar categories > barGap as a percentage > should set the gap between bars in a category",
-    "<BarChart /> > bar categories > barCategoryGap as a number > should set the gap between bar categories",
-    "<BarChart /> > bar categories > barCategoryGap as a percentage > should increase the gap between bar categories",
-    "<BarChart /> > bar categories > barCategoryGap as a percentage > should decrease the gap between bar categories",
-    "<BarChart /> > with margin bigger than width and height > should return offset",
-    "<BarChart /> > with margin bigger than width and height > should return plot area",
-    "<BarChart /> > with margin bigger than width and height > should return internal offset",
-    "<BarChart /> > with margin bigger than width and height > Renders a chart with less width than left, right margin and less height than top, bottom margin",
-    "<BarChart /> > renders chart when wrapped in a custom component",
-    "<BarChart /> > bar width > renders one bar with a width for each data entry",
-    "<BarChart /> > bar width > renders one bar with a width for each data entry where two entries have duplicate XAxis coordinate",
-    "<BarChart /> > bar width > renders bars where two entries right next to each other have duplicate XAxis coordinate and type=number",
-    "<BarChart /> > BarChart layout context > should provide viewBox",
-    "<BarChart /> > BarChart layout context > should provide clipPathId",
-    "<BarChart /> > BarChart layout context > should provide width",
-    "<BarChart /> > BarChart layout context > should provide height",
-    "<BarChart /> > chart synchronization > should render two independent charts by default",
-    "<BarChart /> > chart synchronization > should render two connected charts when given same syncId",
-    "<BarChart /> > state integration > should report margin, and update after it changes"
-  ]
+  "cases": {
+    "<BarChart /> > labels > Render 4 labels when label=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+      ],
+      "difference": "shadcn puts LabelList into the part in place of label."
+    },
+    "<BarChart /> > labels > Renders 4 bar labels when label is a react element": {
+      "excluded": "A function or an element as label. No area, bar or line of shadcn has one: LabelList takes the place, the look and a formatter for the text."
+    },
+    "<BarChart /> > Tooltip > Renders tooltip when Tooltip item is added": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Mouse over the chart renders content"
+    },
+    "<BarChart /> > activeBar > Does not render an active bar by default": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart",
+      "difference": "Ours has no activeBar, as no chart of shadcn has: the bar under the pointer keeps its look."
+    },
+    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a ReactElement": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > activeBar > Renders customized active bar when activeBar is a truthy boolean": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > activeBar > Does not render customized active bar when activeBar is a falsy boolean": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > activeBar > Renders customized active bar when activeBar is an object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > Render empty when data is empty": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bar sizes > Don't render any rectangle when data is empty"
+    },
+    "<BarChart /> > shape > Render customized shape when shape is a react element": {
+      "excluded": "Recharts clones a React element and adds props to it. There is no element to clone here: the prop takes a function that gets the values, and the case with a function is ported."
+    },
+    "<BarChart /> > shape > Render customized shape when shape is a function": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should not filter out zero-height bars that have a custom shape (BoxPlot use case)"
+    },
+    "<BarChart /> > rendering bar rectangles > renders simple BarChart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders simple BarChart"
+    },
+    "<BarChart /> > rendering bar rectangles > Renders BarChart with two Bars": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars"
+    },
+    "<BarChart /> > rendering bar rectangles > Don't renders any bars when no Bar item is added": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Don't renders any bars when no Bar item is added"
+    },
+    "<BarChart /> > rendering bar rectangles > Renders 8 bars in a vertical BarChart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a vertical BarChart"
+    },
+    "<BarChart /> > rendering bar rectangles > Renders 8 bars in a stacked BarChart, Bars of the same category have the same name and same x pos": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart"
+    },
+    "<BarChart /> > rendering bar rectangles > renders a horizontal stacked bar chart when x-axis is of type number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectCategoricalDomain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarSizeList": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectAxisScale": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectTicksOfGraphicalItem": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarBandSize": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectAllBarPositions": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarPosition": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > selectBarRectangles": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > stacked bar chart when x-axis is of type number and layout is vertical > should render bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bars": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bar size list": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectRootMaxBarSize": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarGap": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarCategoryGap": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectBarBandSize": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectAxisBandSize": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > selectMaxBarSize": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select all bar positions": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > should select bar position": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number",
+      "difference": "Recharts reads its store. The bars are asserted."
+    },
+    "<BarChart /> > rendering bar rectangles > when stackId is a number > should render bars": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars when stackId is a number"
+    },
+    "<BarChart /> > rendering bar rectangles > Stacked bars are actually stacked": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > a stacked bar stands on the one below",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart"
+      ]
+    },
+    "<BarChart /> > rendering bar rectangles > Renders 4 bars in a stacked BarChart which only have one Bar": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 4 bars in a stacked BarChart which only have one Bar"
+    },
+    "<BarChart /> > rendering bar rectangles > renders nothing if barSize is not specified in a numerical XAxis": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "<BarChart /> > rendering bar rectangles > renders bars of default size if barSize is not set in categorical XAxis": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders bars of default size if barSize is not set in categorical XAxis"
+    },
+    "<BarChart /> > rendering bar rectangles > renders a bar of custom width if size is specified": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > a bar takes the size of the chart"
+    },
+    "<BarChart /> > rendering bar rectangles > renders bar when barSize is set in %": {
+      "excluded": "barSize as a share. No chart of shadcn has one, and barSize takes a number of pixels."
+    },
+    "<BarChart /> > rendering bar rectangles > prefers child item barSize if both child and global barSize are set": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > prefers child item barSize if both child and global barSize are set"
+    },
+    "<BarChart /> > rendering bar rectangles > renders a smaller bar if maxBarSize is set, even in a numerical XAxis": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "<BarChart /> > rendering bar rectangles > renders a smaller bar if maxBarSize is set with categorical XAxis": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders a smaller bar if maxBarSize is set with categorical XAxis"
+    },
+    "<BarChart /> > rendering bar rectangles > if graphical item barSize is larger than maxBarSize then the barSize should win": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > if graphical item barSize is larger than maxBarSize then the barSize should win"
+    },
+    "<BarChart /> > rendering bar rectangles > if chart root barSize is larger than maxBarSize then the barSize should win": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > if chart root barSize is larger than maxBarSize then the barSize should win"
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > selectUnfilteredCartesianItems": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should select bars for first axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should select bars for second axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders overlapping bars when there are separate XAxis > should render bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > selectUnfilteredCartesianItems": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bars for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bars for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bar size list for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select bar size list for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select all bar positions for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should select all bar positions for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in horizontal chart > renders bars as neighbours when there are multiple YAxes > should render bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > selectUnfilteredCartesianItems": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should select bars for first axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should select bars for second axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders bars as neighbours when there are multiple XAxes > should render bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > selectUnfilteredCartesianItems": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bars for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bars for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bar size list for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select bar size list for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select all bar positions for left axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should select all bar positions for right axis": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > in vertical chart > renders overlapping bars when there are multiple YAxes > should render bars": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > rendering bar rectangles > renders bars in Brush panorama": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<BarChart /> > should render whiskers in boxplot simulation": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should not filter out zero-height bars that have a custom shape (BoxPlot use case)"
+    },
+    "<BarChart /> > bar categories > should render bars grouped in a category if they share the same xAxis tick": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render bars grouped in a category if they share the same xAxis tick"
+    },
+    "<BarChart /> > bar categories > barGap as a number > should increase the gap between bars in a category": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > bar categories > barGap as a number > should decrease the gap between bars in a category": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > bar categories > barGap as a percentage > should set the gap between bars in a category": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > bar categories > barCategoryGap as a number > should set the gap between bar categories": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > bar categories > barCategoryGap as a percentage > should increase the gap between bar categories": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > bar categories > barCategoryGap as a percentage > should decrease the gap between bar categories": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<BarChart /> > with margin bigger than width and height > should return offset": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+    },
+    "<BarChart /> > with margin bigger than width and height > should return plot area": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+    },
+    "<BarChart /> > with margin bigger than width and height > should return internal offset": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+    },
+    "<BarChart /> > with margin bigger than width and height > Renders a chart with less width than left, right margin and less height than top, bottom margin": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+    },
+    "<BarChart /> > renders chart when wrapped in a custom component": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders chart when wrapped in a custom component"
+    },
+    "<BarChart /> > bar width > renders one bar with a width for each data entry": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders one bar with a width for each data entry"
+    },
+    "<BarChart /> > bar width > renders one bar with a width for each data entry where two entries have duplicate XAxis coordinate": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > renders one bar with a width for each data entry where two entries have duplicate XAxis coordinate"
+    },
+    "<BarChart /> > bar width > renders bars where two entries right next to each other have duplicate XAxis coordinate and type=number": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "<BarChart /> > BarChart layout context > should provide viewBox": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<BarChart /> > BarChart layout context > should provide clipPathId": {
+      "excluded": "Asserts an id that React makes up or passes on for a clip path. There is no clip path with an id here."
+    },
+    "<BarChart /> > BarChart layout context > should provide width": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<BarChart /> > BarChart layout context > should provide height": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "<BarChart /> > chart synchronization > should render two independent charts by default": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<BarChart /> > chart synchronization > should render two connected charts when given same syncId": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "<BarChart /> > state integration > should report margin, and update after it changes": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    }
+  }
 }

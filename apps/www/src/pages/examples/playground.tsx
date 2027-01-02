@@ -75,7 +75,7 @@ const Settings = () => (
 export default function Playground() {
   return (
     <>
-      <Meta title="Playground" description="The OpenAI Playground built using the components." picture="examples" />
+      <Meta title="Playground" description="A playground for language models, built using the components." picture="examples" />
       <Vega />
       <Picture name="playground" label="Playground" height={916} />
       <div class="style-vega hidden flex-1 flex-col md:flex">
@@ -107,7 +107,7 @@ export default function Playground() {
                   <div class="grid h-full grid-rows-2 gap-6 lg:grid-cols-2 lg:grid-rows-1">
                     <Textarea
                       aria-label="Text to insert into"
-                      placeholder="We're writing to [inset]. Congrats from OpenAI!"
+                      placeholder="We're writing to [inset]. Congrats from Acme!"
                       class="h-full min-h-[300px] p-4 lg:min-h-[700px] xl:min-h-[700px]"
                     />
                     <div class="rounded-md border bg-muted" />

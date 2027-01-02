@@ -45,12 +45,12 @@ You can create multiple registries for different purposes:
 ```json title="components.json" showLineNumbers
 {
   "registries": {
-    "@acme-ui": "https://registry.acme.com/ui/{name}.json",
-    "@acme-docs": "https://registry.acme.com/docs/{name}.json",
-    "@acme-ai": "https://registry.acme.com/ai/{name}.json",
-    "@acme-themes": "https://registry.acme.com/themes/{name}.json",
+    "@acme-ui": "https://registry.acme.example.com/ui/{name}.json",
+    "@acme-docs": "https://registry.acme.example.com/docs/{name}.json",
+    "@acme-ai": "https://registry.acme.example.com/ai/{name}.json",
+    "@acme-themes": "https://registry.acme.example.com/themes/{name}.json",
     "@acme-internal": {
-      "url": "https://internal.acme.com/registry/{name}.json",
+      "url": "https://internal.acme.example.com/registry/{name}.json",
       "headers": {
         "Authorization": "Bearer ${INTERNAL_TOKEN}"
       }
@@ -74,10 +74,10 @@ This allows you to:
 ```json title="components.json" showLineNumbers
 {
   "registries": {
-    "@components": "https://cdn.company.com/components/{name}.json",
-    "@hooks": "https://cdn.company.com/hooks/{name}.json",
-    "@utils": "https://cdn.company.com/utils/{name}.json",
-    "@prompts": "https://cdn.company.com/ai-prompts/{name}.json"
+    "@components": "https://cdn.company.example.com/components/{name}.json",
+    "@hooks": "https://cdn.company.example.com/hooks/{name}.json",
+    "@utils": "https://cdn.company.example.com/utils/{name}.json",
+    "@prompts": "https://cdn.company.example.com/ai-prompts/{name}.json"
   }
 }
 ```
@@ -86,9 +86,9 @@ This allows you to:
 
 ```json title="components.json" showLineNumbers
 {
-  "@design": "https://create.company.com/registry/{name}.json",
-  "@engineering": "https://eng.company.com/registry/{name}.json",
-  "@marketing": "https://marketing.company.com/registry/{name}.json"
+  "@design": "https://create.company.example.com/registry/{name}.json",
+  "@engineering": "https://eng.company.example.com/registry/{name}.json",
+  "@marketing": "https://marketing.company.example.com/registry/{name}.json"
 }
 ```
 
@@ -96,9 +96,9 @@ This allows you to:
 
 ```json title="components.json" showLineNumbers
 {
-  "@stable": "https://registry.company.com/stable/{name}.json",
-  "@latest": "https://registry.company.com/beta/{name}.json",
-  "@experimental": "https://registry.company.com/experimental/{name}.json"
+  "@stable": "https://registry.company.example.com/stable/{name}.json",
+  "@latest": "https://registry.company.example.com/beta/{name}.json",
+  "@experimental": "https://registry.company.example.com/experimental/{name}.json"
 }
 ```
 
@@ -128,7 +128,7 @@ Add registries to your `components.json`:
 {
   "registries": {
     "@tools": "https://tools.example.com/r/{name}.json",
-    "@acme": "https://registry.acme.com/resources/{name}.json"
+    "@acme": "https://registry.acme.example.com/resources/{name}.json"
   }
 }
 ```
@@ -161,7 +161,7 @@ Use a GitHub address when the registry is a GitHub repository and you
 want users to install without configuring `components.json`.
 
 ```bash
-npx @statosphere/ui-cli@latest add acme/ui/button
+npx @statosphere/ui-cli@latest add eDonec/ui/button
 ```
 
 Use a namespace when you want a stable alias, custom hosting, or authentication
@@ -187,14 +187,14 @@ The simplest way to configure a registry is with a URL template string:
 {
   "registries": {
     "@tools": "https://tools.example.com/r/{name}.json",
-    "@acme": "https://registry.acme.com/resources/{name}.json",
-    "@lib": "https://lib.company.com/utilities/{name}",
-    "@ai": "https://ai-resources.com/r/{name}.json"
+    "@acme": "https://registry.acme.example.com/resources/{name}.json",
+    "@lib": "https://lib.company.example.com/utilities/{name}",
+    "@ai": "https://ai.example.com/r/{name}.json"
   }
 }
 ```
 
-> **Note:** The `{name}` placeholder in the URL is automatically parsed and replaced with the resource name when you run `npx @statosphere/ui-cli@latest add @namespace/resource-name`. For example, `@acme/button` becomes `https://registry.acme.com/resources/button.json`. See [URL Pattern System](#url-pattern-system) for more details.
+> **Note:** The `{name}` placeholder in the URL is automatically parsed and replaced with the resource name when you run `npx @statosphere/ui-cli@latest add @namespace/resource-name`. For example, `@acme/button` becomes `https://registry.acme.example.com/resources/button.json`. See [URL Pattern System](#url-pattern-system) for more details.
 
 ### Advanced Configuration
 
@@ -204,7 +204,7 @@ For registries that require authentication or additional parameters, use the obj
 {
   "registries": {
     "@private": {
-      "url": "https://api.company.com/registry/{name}.json",
+      "url": "https://api.company.example.com/registry/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}",
         "X-API-Key": "${API_KEY}"
@@ -232,12 +232,12 @@ The `{name}` placeholder is replaced with the resource name:
 
 ```json title="components.json" showLineNumbers
 {
-  "@acme": "https://registry.acme.com/{name}.json"
+  "@acme": "https://registry.acme.example.com/{name}.json"
 }
 ```
 
-When installing `@acme/button`, the URL becomes: `https://registry.acme.com/button.json`
-When installing `@acme/auth-utils`, the URL becomes: `https://registry.acme.com/auth-utils.json`
+When installing `@acme/button`, the URL becomes: `https://registry.acme.example.com/button.json`
+When installing `@acme/auth-utils`, the URL becomes: `https://registry.acme.example.com/auth-utils.json`
 
 ### `{style}` Placeholder (optional)
 
@@ -265,7 +265,7 @@ Use environment variables to securely store credentials:
 {
   "registries": {
     "@private": {
-      "url": "https://api.company.com/registry/{name}.json",
+      "url": "https://api.company.example.com/registry/{name}.json",
       "headers": {
         "Authorization": "Bearer ${REGISTRY_TOKEN}"
       }
@@ -300,7 +300,7 @@ REGISTRY_TOKEN=your_secret_token_here
 ```json title="components.json" showLineNumbers
 {
   "@private": {
-    "url": "https://api.company.com/registry/{name}",
+    "url": "https://api.company.example.com/registry/{name}",
     "headers": {
       "X-API-Key": "${API_KEY}"
     }
@@ -313,7 +313,7 @@ REGISTRY_TOKEN=your_secret_token_here
 ```json title="components.json" showLineNumbers
 {
   "@internal": {
-    "url": "https://registry.company.com/{name}.json",
+    "url": "https://registry.company.example.com/{name}.json",
     "headers": {
       "Authorization": "Basic ${BASE64_CREDENTIALS}"
     }
@@ -343,7 +343,7 @@ Some registries require multiple authentication methods:
 ```json title="components.json" showLineNumbers
 {
   "@enterprise": {
-    "url": "https://api.enterprise.com/v2/registry/{name}",
+    "url": "https://enterprise.example.com/v2/registry/{name}",
     "headers": {
       "Authorization": "Bearer ${ACCESS_TOKEN}",
       "X-API-Key": "${API_KEY}",
@@ -381,7 +381,7 @@ Example of secure configuration:
 {
   "registries": {
     "@private": {
-      "url": "https://api.company.com/registry/{name}.json",
+      "url": "https://api.company.example.com/registry/{name}.json",
       "headers": {
         "Authorization": "Bearer ${PRIVATE_REGISTRY_TOKEN}"
       }
@@ -446,7 +446,7 @@ Example secure registry setup:
 ```json title="components.json" showLineNumbers
 {
   "@company": {
-    "url": "https://registry.company.com/v1/{name}.json",
+    "url": "https://registry.company.example.com/v1/{name}.json",
     "headers": {
       "Authorization": "Bearer ${COMPANY_TOKEN}",
       "X-Registry-Version": "1.0"
@@ -666,7 +666,7 @@ Use environment variables to control versions across your project:
 ```json title="components.json" showLineNumbers
 {
   "@stable": {
-    "url": "https://registry.company.com/{name}",
+    "url": "https://registry.company.example.com/{name}",
     "params": {
       "version": "${REGISTRY_VERSION}"
     }
@@ -818,7 +818,7 @@ Set the required environment variables to your .env or .env.local file.
 404 Not Found:
 
 ```txt
-The item at https://registry.company.com/button.json was not found. It may not exist at the registry.
+The item at https://registry.company.example.com/button.json was not found. It may not exist at the registry.
 ```
 
 This usually means:
@@ -832,7 +832,7 @@ This usually means:
 401 Unauthorized and 403 Forbidden:
 
 ```txt
-You are not authorized to access the item at https://api.company.com/button.json. If this is a remote registry, you may need to authenticate.
+You are not authorized to access the item at https://api.company.example.com/button.json. If this is a remote registry, you may need to authenticate.
 ```
 
 If your server sends a [message](/docs/registry/authentication#custom-error-messages), the CLI prints it too.
@@ -856,7 +856,7 @@ To make your registry compatible with the namespace system, you can serve any ty
 ```json title="components.json" showLineNumbers
 {
   "registries": {
-    "@your-registry": "https://your-domain.com/r/{name}.json"
+    "@your-registry": "https://your-domain.example.com/r/{name}.json"
   }
 }
 ```

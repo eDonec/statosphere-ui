@@ -1,13 +1,23 @@
 {
   "source": "test/shape/Rectangle.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is [ 5, 10, 8, 15 ]",
-    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is 5",
-    "<Rectangle /> > Should render 4 arc when height < 0",
-    "<Rectangle /> > Shouldn't render anything when height === 0 || width === 0",
-    "<Rectangle /> > Shouldn't render any path when x, y, width or height is not a number"
-  ]
+  "cases": {
+    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is [ 5, 10, 8, 15 ]": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero",
+      "difference": "The corners are cut by rx or clip-path in place of arcs in a path."
+    },
+    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is 5": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero",
+      "difference": "The corners are cut by rx or clip-path in place of arcs in a path."
+    },
+    "<Rectangle /> > Should render 4 arc when height < 0": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero",
+      "difference": "The corners are cut by rx or clip-path in place of arcs in a path."
+    },
+    "<Rectangle /> > Shouldn't render anything when height === 0 || width === 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements"
+    },
+    "<Rectangle /> > Shouldn't render any path when x, y, width or height is not a number": {
+      "excluded": "A rectangle whose place or size is no number. The types refuse it, and a row without value has no bar."
+    }
+  }
 }

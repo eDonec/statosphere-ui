@@ -1,14 +1,23 @@
 {
   "source": "test/hooks/useAxisTicks.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should return an inverse scale function",
-    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should snap to the closest tick",
-    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should return an inverse scale function",
-    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should snap to the closest tick",
-    "new axis hooks > useXAxisTicks > in simple chart with categorical x-axis > should return ticks",
-    "new axis hooks > useYAxisTicks > in simple chart with numerical y-axis > should return ticks"
-  ]
+  "cases": {
+    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should return an inverse scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should snap to the closest tick": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should return an inverse scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should snap to the closest tick": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "new axis hooks > useXAxisTicks > in simple chart with categorical x-axis > should return ticks": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "new axis hooks > useYAxisTicks > in simple chart with numerical y-axis > should return ticks": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    }
+  }
 }

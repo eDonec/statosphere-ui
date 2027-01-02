@@ -1,32 +1,77 @@
 {
   "source": "test/container/ClipPath.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "clip paths > in chart root > should render clipPath with rect based on margin",
-    "clip paths > in Line > should render no clipPaths by default, and not clip the curve",
-    "clip paths > in Line > should clip in X dimension if xAxis has allowDataOverflow = true, and should clip the curve",
-    "clip paths > in Line > should clip in Y dimension if yAxis has allowDataOverflow = true",
-    "clip paths > in Line > should clip in both dimensions if both axes have allowDataOverflow = true",
-    "clip paths > in Line > should render another clipPath when dot has clipDot = false",
-    "clip paths > in Line > should change the dimensions of the second clipPath based on strokeWidth",
-    "clip paths > in Line > should change the dimensions of the second clipPath based on r",
-    "clip paths > in Bar > should render no clipPaths by default, and not clip its layer",
-    "clip paths > in Bar > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer",
-    "clip paths > in Bar > should clip in Y dimension if yAxis has allowDataOverflow = true",
-    "clip paths > in Bar > should clip in both dimensions if both axes have allowDataOverflow = true",
-    "clip paths > in Scatter > should render no clipPaths by default, and not clip its layer",
-    "clip paths > in Scatter > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer",
-    "clip paths > in Scatter > should clip in Y dimension if yAxis has allowDataOverflow = true",
-    "clip paths > in Scatter > should clip in both dimensions if both axes have allowDataOverflow = true",
-    "clip paths > in Area > should render one animation clipPaths by default",
-    "clip paths > in Area > should not render any clipPaths if isAnimationActive=false",
-    "clip paths > in Area > should clip in X dimension if xAxis has allowDataOverflow = true",
-    "clip paths > in Area > should clip in Y dimension if yAxis has allowDataOverflow = true",
-    "clip paths > in Area > should clip in both dimensions if both axes have allowDataOverflow = true",
-    "clip paths > in Area > should render another clipPath when dot has clipDot = false",
-    "clip paths > in Area > should change the dimensions of the second clipPath based on strokeWidth",
-    "clip paths > in Area > should change the dimensions of the second clipPath based on r"
-  ]
+  "cases": {
+    "clip paths > in chart root > should render clipPath with rect based on margin": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Line > should render no clipPaths by default, and not clip the curve": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Line > should clip in X dimension if xAxis has allowDataOverflow = true, and should clip the curve": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Line > should clip in Y dimension if yAxis has allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Line > should clip in both dimensions if both axes have allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Line > should render another clipPath when dot has clipDot = false": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Line > should change the dimensions of the second clipPath based on strokeWidth": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Line > should change the dimensions of the second clipPath based on r": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Bar > should render no clipPaths by default, and not clip its layer": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Bar > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Bar > should clip in Y dimension if yAxis has allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Bar > should clip in both dimensions if both axes have allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Scatter > should render no clipPaths by default, and not clip its layer": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "clip paths > in Scatter > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "clip paths > in Scatter > should clip in Y dimension if yAxis has allowDataOverflow = true": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "clip paths > in Scatter > should clip in both dimensions if both axes have allowDataOverflow = true": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "clip paths > in Area > should render one animation clipPaths by default": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Area > should not render any clipPaths if isAnimationActive=false": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Area > should clip in X dimension if xAxis has allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Area > should clip in Y dimension if yAxis has allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Area > should clip in both dimensions if both axes have allowDataOverflow = true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "clip paths > in Area > should render another clipPath when dot has clipDot = false": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Area > should change the dimensions of the second clipPath based on strokeWidth": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    },
+    "clip paths > in Area > should change the dimensions of the second clipPath based on r": {
+      "excluded": "A chart of ours has no clip path with an id: what leaves the plot is not cut, as in every chart of shadcn, and the animation uncovers with the CSS property clip-path."
+    }
+  }
 }

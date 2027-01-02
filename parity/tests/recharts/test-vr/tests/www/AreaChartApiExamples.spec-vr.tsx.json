@@ -1,20 +1,58 @@
 {
   "source": "test-vr/tests/www/AreaChartApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AreaChartNavExample",
-    "AreaChartFillByValue",
-    "TinyAreaChart",
-    "SynchronizedAreaChart",
-    "PercentAreaChart",
-    "CardinalAreaChart",
-    "AreaChartConnectNulls",
-    "StackedAreaChart",
-    "SimpleAreaChart",
-    "AreaChartExample",
-    "AreaChartRangeExample",
-    "CrosshairExample"
-  ]
+  "cases": {
+    "AreaChartNavExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 2 path in simple AreaChart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "AreaChartFillByValue": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 2 path in simple AreaChart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "TinyAreaChart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 2 path in simple AreaChart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "SynchronizedAreaChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "PercentAreaChart": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > renders a stacked percentage chart",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "CardinalAreaChart": {
+      "excluded": "An area from one value to another, or a curve function of d3. No chart of shadcn has either."
+    },
+    "AreaChartConnectNulls": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "StackedAreaChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "SimpleAreaChart": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "AreaChartExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 2 path in simple AreaChart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display activeDot"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "AreaChartRangeExample": {
+      "excluded": "An area from one value to another, or a curve function of d3. No chart of shadcn has either."
+    },
+    "CrosshairExample": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

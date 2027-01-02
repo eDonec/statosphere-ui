@@ -1,19 +1,38 @@
 {
   "source": "test/animation/JavascriptAnimate.timing.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should call onAnimationStart and onAnimationEnd",
-    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should not start animation if canBegin is false",
-    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should not start animation if isActive is false",
-    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should call children function with current time",
-    "JavascriptAnimate timing > queue when the child is a function > should add items to the animation queue on start, and call the render function",
-    "JavascriptAnimate timing > queue when the child is a function > should not start animation if canBegin is false, and render with time zero",
-    "JavascriptAnimate timing > queue when the child is a function > should go straight to final state when isActive is false",
-    "JavascriptAnimate timing > queue when the child is a function > should restart animation when isActive changes to true",
-    "JavascriptAnimate timing > queue when the child is a function > should restart animation when isActive changes to true via button click",
-    "JavascriptAnimate timing > queue when the child is a function > should rerender with the final state when isActive is false",
-    "JavascriptAnimate timing > queue when the child is a function > should not start animation on rerender if canBegin is false"
-  ]
+  "cases": {
+    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should call onAnimationStart and onAnimationEnd": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should not start animation if canBegin is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should not start animation if isActive is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > with animation steps as objects with a simple numeric values > should call children function with current time": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should add items to the animation queue on start, and call the render function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should not start animation if canBegin is false, and render with time zero": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should go straight to final state when isActive is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should restart animation when isActive changes to true": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should restart animation when isActive changes to true via button click": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should rerender with the final state when isActive is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "JavascriptAnimate timing > queue when the child is a function > should not start animation on rerender if canBegin is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
+  }
 }

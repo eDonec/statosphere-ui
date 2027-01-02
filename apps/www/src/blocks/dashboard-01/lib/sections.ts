@@ -6,7 +6,7 @@ export const sections = [
     status: "In Process",
     target: "18",
     limit: "5",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const sections = [
     status: "Done",
     target: "29",
     limit: "24",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const sections = [
     status: "Done",
     target: "10",
     limit: "13",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const sections = [
     status: "Done",
     target: "27",
     limit: "23",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ export const sections = [
     status: "In Process",
     target: "2",
     limit: "16",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 6,
@@ -51,7 +51,7 @@ export const sections = [
     status: "In Process",
     target: "20",
     limit: "8",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 7,
@@ -60,7 +60,7 @@ export const sections = [
     status: "In Process",
     target: "19",
     limit: "21",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 8,
@@ -186,7 +186,7 @@ export const sections = [
     status: "In Process",
     target: "24",
     limit: "18",
-    reviewer: "Maya Johnson",
+    reviewer: "Amira Haddad",
   },
   {
     id: 22,
@@ -195,7 +195,7 @@ export const sections = [
     status: "Done",
     target: "15",
     limit: "22",
-    reviewer: "Carlos Rodriguez",
+    reviewer: "Diego Morales",
   },
   {
     id: 23,
@@ -204,7 +204,7 @@ export const sections = [
     status: "In Process",
     target: "31",
     limit: "27",
-    reviewer: "Sarah Chen",
+    reviewer: "Mei Tanaka",
   },
   {
     id: 24,
@@ -213,7 +213,7 @@ export const sections = [
     status: "Done",
     target: "8",
     limit: "12",
-    reviewer: "Raj Patel",
+    reviewer: "Ravi Nair",
   },
   {
     id: 25,
@@ -222,7 +222,7 @@ export const sections = [
     status: "In Process",
     target: "19",
     limit: "25",
-    reviewer: "Leila Ahmadi",
+    reviewer: "Amira Haddad",
   },
   {
     id: 26,
@@ -231,7 +231,7 @@ export const sections = [
     status: "Done",
     target: "22",
     limit: "20",
-    reviewer: "Thomas Wilson",
+    reviewer: "Samuel Adeyemi",
   },
   {
     id: 27,
@@ -249,7 +249,7 @@ export const sections = [
     status: "Done",
     target: "26",
     limit: "30",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 29,
@@ -258,7 +258,7 @@ export const sections = [
     status: "In Process",
     target: "13",
     limit: "16",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 30,
@@ -267,7 +267,7 @@ export const sections = [
     status: "Done",
     target: "29",
     limit: "32",
-    reviewer: "Sophia Martinez",
+    reviewer: "Sofia Lindgren",
   },
   {
     id: 31,
@@ -285,7 +285,7 @@ export const sections = [
     status: "Done",
     target: "16",
     limit: "23",
-    reviewer: "Alex Thompson",
+    reviewer: "Omar Benali",
   },
   {
     id: 33,
@@ -294,7 +294,7 @@ export const sections = [
     status: "In Process",
     target: "27",
     limit: "24",
-    reviewer: "Nina Patel",
+    reviewer: "Nia Okoro",
   },
   {
     id: 34,
@@ -312,7 +312,7 @@ export const sections = [
     status: "In Process",
     target: "23",
     limit: "26",
-    reviewer: "David Kim",
+    reviewer: "Hana Kim",
   },
   {
     id: 36,
@@ -321,7 +321,7 @@ export const sections = [
     status: "Done",
     target: "14",
     limit: "17",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 37,
@@ -330,7 +330,7 @@ export const sections = [
     status: "In Process",
     target: "25",
     limit: "28",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 38,
@@ -348,7 +348,7 @@ export const sections = [
     status: "In Process",
     target: "12",
     limit: "19",
-    reviewer: "Maria Garcia",
+    reviewer: "Petra Novak",
   },
   {
     id: 40,
@@ -357,7 +357,7 @@ export const sections = [
     status: "Done",
     target: "28",
     limit: "31",
-    reviewer: "James Wilson",
+    reviewer: "Samuel Adeyemi",
   },
   {
     id: 41,
@@ -375,7 +375,7 @@ export const sections = [
     status: "Done",
     target: "30",
     limit: "33",
-    reviewer: "Priya Singh",
+    reviewer: "Ravi Nair",
   },
   {
     id: 43,
@@ -384,7 +384,7 @@ export const sections = [
     status: "In Process",
     target: "11",
     limit: "14",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 44,
@@ -402,7 +402,7 @@ export const sections = [
     status: "In Process",
     target: "17",
     limit: "20",
-    reviewer: "Sarah Johnson",
+    reviewer: "Clara Dubois",
   },
   {
     id: 46,
@@ -411,7 +411,7 @@ export const sections = [
     status: "Done",
     target: "22",
     limit: "25",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 47,
@@ -429,7 +429,7 @@ export const sections = [
     status: "Done",
     target: "26",
     limit: "29",
-    reviewer: "Michael Chen",
+    reviewer: "Mei Tanaka",
   },
   {
     id: 49,
@@ -447,7 +447,7 @@ export const sections = [
     status: "Done",
     target: "28",
     limit: "31",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 51,
@@ -456,7 +456,7 @@ export const sections = [
     status: "In Process",
     target: "21",
     limit: "24",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 52,
@@ -474,7 +474,7 @@ export const sections = [
     status: "In Process",
     target: "29",
     limit: "32",
-    reviewer: "Lisa Wong",
+    reviewer: "Hana Kim",
   },
   {
     id: 54,
@@ -483,7 +483,7 @@ export const sections = [
     status: "Done",
     target: "14",
     limit: "17",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 55,
@@ -501,7 +501,7 @@ export const sections = [
     status: "Done",
     target: "20",
     limit: "23",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 57,
@@ -519,7 +519,7 @@ export const sections = [
     status: "Done",
     target: "30",
     limit: "33",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 59,
@@ -528,7 +528,7 @@ export const sections = [
     status: "In Process",
     target: "23",
     limit: "26",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 60,
@@ -546,7 +546,7 @@ export const sections = [
     status: "In Process",
     target: "25",
     limit: "28",
-    reviewer: "Daniel Park",
+    reviewer: "Hana Kim",
   },
   {
     id: 62,
@@ -555,7 +555,7 @@ export const sections = [
     status: "Done",
     target: "12",
     limit: "15",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 63,
@@ -564,7 +564,7 @@ export const sections = [
     status: "In Process",
     target: "27",
     limit: "30",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 64,
@@ -582,7 +582,7 @@ export const sections = [
     status: "In Process",
     target: "19",
     limit: "22",
-    reviewer: "Emma Davis",
+    reviewer: "Sofia Lindgren",
   },
   {
     id: 66,
@@ -591,7 +591,7 @@ export const sections = [
     status: "Done",
     target: "24",
     limit: "27",
-    reviewer: "Eddie Lake",
+    reviewer: "Jonas Weber",
   },
   {
     id: 67,
@@ -600,7 +600,7 @@ export const sections = [
     status: "In Process",
     target: "21",
     limit: "24",
-    reviewer: "Jamik Tashpulatov",
+    reviewer: "Nia Okoro",
   },
   {
     id: 68,

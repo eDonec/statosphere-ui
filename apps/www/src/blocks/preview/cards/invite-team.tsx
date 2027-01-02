@@ -36,8 +36,8 @@ export function InviteTeam() {
       <CardContent class="flex flex-col gap-4">
         <div class="flex flex-col gap-3">
           {[
-            { email: "alex@example.com", role: "Editor" },
-            { email: "sam@example.com", role: "Viewer" },
+            { email: "petra@example.com", role: "Editor" },
+            { email: "samuel@example.com", role: "Viewer" },
           ].map((invite) => (
             <div class="flex items-center gap-2">
               <Input value={invite.email} class="flex-1" />
@@ -80,7 +80,7 @@ export function InviteTeam() {
           <InputGroup>
             <InputGroupInput
               id="invite-link"
-              value="https://app.co/invite/x8f2k"
+              value="https://app.example.com/invite/x8f2k"
               readonly
             />
             <InputGroupAddon align="inline-end">

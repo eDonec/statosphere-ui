@@ -10,6 +10,7 @@ import { validateRegistryConfigForItems } from "../registry/validator.ts";
 import { rawConfigSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { handleError } from "../utils/handle-error.ts";
+import { print } from "../utils/print.ts";
 import { ensureRegistriesInConfig } from "../utils/registries.ts";
 
 const viewOptionsSchema = z.object({
@@ -57,7 +58,7 @@ export const view = new Command()
       validateRegistryConfigForItems(items, config);
 
       const payload = await getRegistryItems(items, { config });
-      console.log(JSON.stringify(payload, null, 2));
+      await print(JSON.stringify(payload, null, 2));
       process.exit(0);
     } catch (error) {
       handleError(error);

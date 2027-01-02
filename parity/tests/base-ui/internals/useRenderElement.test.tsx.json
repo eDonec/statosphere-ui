@@ -104,8 +104,7 @@
       "excluded": "Tests `React.lazy`. A page here has no component that comes later."
     },
     "useRenderElement > prop: render > throws error for invalid render element in development": {
-      "covered": "packages/ui/test/unit/render.test.tsx > render > item stops the build for a plain element and shows the way out",
-      "difference": "What cannot be drawn is refused here as well, when the site is built."
+      "excluded": "Gives a string to `render` against its type, with `as any`. The type of `render` takes an element or a function, so the check of the types refuses the string."
     },
     "useRenderElement > prop: render > handles render element with existing ref": {
       "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."

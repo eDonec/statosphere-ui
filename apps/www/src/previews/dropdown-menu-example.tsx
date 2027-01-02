@@ -606,13 +606,13 @@ function DropdownMenuWithAvatar() {
             }
           >
             <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="Shadcn" />
-              <AvatarFallback class="rounded-lg">CN</AvatarFallback>
+              <AvatarImage src="/avatars/amira.svg" alt="Amira Haddad" />
+              <AvatarFallback class="rounded-lg">AH</AvatarFallback>
             </Avatar>
             <div class="grid flex-1 text-left text-sm leading-tight">
-              <span class="truncate font-semibold">shadcn</span>
+              <span class="truncate font-semibold">Amira Haddad</span>
               <span class="truncate text-xs text-muted-foreground">
-                m@example.com
+                amira@example.com
               </span>
             </div>
             <Icon
@@ -635,8 +635,8 @@ function DropdownMenuWithAvatar() {
             }
           >
             <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />
-              <AvatarFallback>LR</AvatarFallback>
+              <AvatarImage src="/avatars/amira.svg" alt="Amira Haddad" />
+              <AvatarFallback>AH</AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" side="top">

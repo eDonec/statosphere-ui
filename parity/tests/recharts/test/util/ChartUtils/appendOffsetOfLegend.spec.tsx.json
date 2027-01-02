@@ -1,15 +1,33 @@
 {
   "source": "test/util/ChartUtils/appendOffsetOfLegend.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "appendOffsetOfLegend > should add extra space for a vertical legend",
-    "appendOffsetOfLegend > should add extra space for a horizontal legend, middle aligned",
-    "appendOffsetOfLegend > should not modify the original offset that was passed as an argument",
-    "appendOffsetOfLegend > should add extra space for a horizontal legend",
-    "appendOffsetOfLegend > should add extra space for a vertical legend, center aligned",
-    "appendOffsetOfLegend > should do nothing for vertical legend with align: center",
-    "appendOffsetOfLegend > should add space for horizontal legend with verticalAlign: middle and align:left"
-  ]
+  "cases": {
+    "appendOffsetOfLegend > should add extra space for a vertical legend": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should add extra space for a horizontal legend, middle aligned": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should not modify the original offset that was passed as an argument": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should add extra space for a horizontal legend": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should add extra space for a vertical legend, center aligned": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should do nothing for vertical legend with align: center": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "appendOffsetOfLegend > should add space for horizontal legend with verticalAlign: middle and align:left": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    }
+  }
 }

@@ -1,13 +1,25 @@
 {
   "source": "test-vr/tests/www/Customize.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "CustomizeLabels",
-    "CustomizeBarShape",
-    "CustomizeTooltipContent",
-    "CustomizeSizeAndStroke",
-    "CustomizeLegendAndTooltipStyle"
-  ]
+  "cases": {
+    "CustomizeLabels": {
+      "excluded": "The label prop of an axis and a function as label of a bar. No chart of shadcn uses them."
+    },
+    "CustomizeBarShape": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should not filter out zero-height bars that have a custom shape (BoxPlot use case)",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "CustomizeTooltipContent": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own",
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "CustomizeSizeAndStroke": {
+      "excluded": "The stroke of an axis, in red. No chart of shadcn sets it: the axes take their colour from classes of ChartContainer. barSize is asserted by \"should make bars narrower in horizontal chart\"."
+    },
+    "CustomizeLegendAndTooltipStyle": {
+      "excluded": "wrapperStyle and the width of the legend. No chart of shadcn passes them: classes give the look."
+    }
+  }
 }

@@ -9,7 +9,7 @@ This guide builds a form whose values are in `$state`. You'll write rules as pla
 
 We'll build the following form. It counts the characters of the description, and checks both fields when the form is sent.
 
-<ComponentPreview name="form-state-demo" className="sm:[&_[data-slot=preview]]:h-[700px]" />
+<ComponentPreview name="form-state-demo" previewClassName="sm:min-h-[700px]" />
 
 <Callout icon="info">
   **Note:** For the purpose of this demo, browser validation is off, with
@@ -214,7 +214,7 @@ export function UsernameField() {
 
 ### Input
 
-<ComponentPreview name="form-state-input" className="sm:[&_[data-slot=preview]]:h-[400px]" />
+<ComponentPreview name="form-state-input" previewClassName="sm:min-h-[400px]" />
 
 ```tsx showLineNumbers
 <Input
@@ -227,7 +227,7 @@ For a number read `event.currentTarget.valueAsNumber`, which is `NaN` for an emp
 
 ### Textarea
 
-<ComponentPreview name="form-state-textarea" className="sm:[&_[data-slot=preview]]:h-[450px]" />
+<ComponentPreview name="form-state-textarea" previewClassName="sm:min-h-[450px]" />
 
 ```tsx showLineNumbers
 <Textarea
@@ -252,7 +252,7 @@ For a number read `event.currentTarget.valueAsNumber`, which is `NaN` for an emp
 
 ### Checkbox
 
-<ComponentPreview name="form-state-checkbox" className="sm:[&_[data-slot=preview]]:h-[600px]" />
+<ComponentPreview name="form-state-checkbox" previewClassName="sm:min-h-[600px]" />
 
 A group of checkboxes is one array. Replace it, never change it in place:
 
@@ -269,7 +269,7 @@ A group of checkboxes is one array. Replace it, never change it in place:
 
 ### Radio Group
 
-<ComponentPreview name="form-state-radiogroup" className="sm:[&_[data-slot=preview]]:h-[650px]" />
+<ComponentPreview name="form-state-radiogroup" previewClassName="sm:min-h-[650px]" />
 
 ```tsx showLineNumbers
 <RadioGroup value={plan} onValueChange={(value) => (plan = value)}>
@@ -280,7 +280,7 @@ A group of checkboxes is one array. Replace it, never change it in place:
 
 ### Switch
 
-<ComponentPreview name="form-state-switch" className="sm:[&_[data-slot=preview]]:h-[400px]" />
+<ComponentPreview name="form-state-switch" previewClassName="sm:min-h-[400px]" />
 
 ```tsx showLineNumbers
 <Switch checked={twoFactor} onCheckedChange={(checked) => (twoFactor = checked)} />
@@ -290,13 +290,13 @@ A group of checkboxes is one array. Replace it, never change it in place:
 
 Each requirement is a pattern, and each row of the list asks for its own. The bar is a `$derived` count of those that are met.
 
-<ComponentPreview name="form-state-password" className="sm:[&_[data-slot=preview]]:h-[650px]" />
+<ComponentPreview name="form-state-password" previewClassName="sm:min-h-[650px]" />
 
 ### Complex Forms
 
 Here is an example of a more complex form with multiple fields and validation.
 
-<ComponentPreview name="form-state-complex" className="sm:[&_[data-slot=preview]]:h-[1100px]" />
+<ComponentPreview name="form-state-complex" previewClassName="sm:min-h-[1100px]" />
 
 ## Resetting the Form
 
@@ -312,7 +312,7 @@ function reset() {
 
 ## Array Fields
 
-<ComponentPreview name="form-state-array" className="sm:[&_[data-slot=preview]]:h-[700px]" />
+<ComponentPreview name="form-state-array" previewClassName="sm:min-h-[700px]" />
 
 A list of fields is an array in `$state`, with an `id` for each row, so that a row keeps its text and its focus when another one goes.
 
@@ -446,4 +446,4 @@ The values come from the form here, with `FormData`, so the fields need no state
 
 A server may refuse what the browser let through. Keep its answer in a state, one text for each field, and show it where your own errors stand. The fields keep what the visitor wrote, and `form.reset()` empties them when all is well.
 
-<ComponentPreview name="form-server-demo" className="sm:[&_[data-slot=preview]]:h-[700px]" />
+<ComponentPreview name="form-server-demo" previewClassName="sm:min-h-[700px]" />

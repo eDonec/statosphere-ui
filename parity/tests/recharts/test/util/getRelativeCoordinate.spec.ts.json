@@ -1,18 +1,35 @@
 {
   "source": "test/util/getRelativeCoordinate.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getRelativeCoordinate > with HTML elements > should return chart coordinates relative to the top-left corner of the chart",
-    "getRelativeCoordinate > with HTML elements > should return chart coordinates relative to the top-left corner of the chart with scale",
-    "getRelativeCoordinate > with HTML elements > should handle zero offsetWidth/offsetHeight gracefully",
-    "getRelativeCoordinate > with SVG elements > should return chart coordinates relative to the top-left corner of the SVG",
-    "getRelativeCoordinate > with SVG elements > should return chart coordinates with SVG scale (CSS transform)",
-    "getRelativeCoordinate > with SVG elements > should handle zero getBBox width/height gracefully",
-    "getRelativeCoordinate > with SVG elements > should handle non-uniform SVG scaling",
-    "getRelativeCoordinate > with Touch events > should return array of coordinates for single touch on HTML element",
-    "getRelativeCoordinate > with Touch events > should return array of coordinates for multiple touches on HTML element",
-    "getRelativeCoordinate > with Touch events > should return array of coordinates for touch on SVG element"
-  ]
+  "cases": {
+    "getRelativeCoordinate > with HTML elements > should return chart coordinates relative to the top-left corner of the chart": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with HTML elements > should return chart coordinates relative to the top-left corner of the chart with scale": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with HTML elements > should handle zero offsetWidth/offsetHeight gracefully": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with SVG elements > should return chart coordinates relative to the top-left corner of the SVG": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with SVG elements > should return chart coordinates with SVG scale (CSS transform)": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with SVG elements > should handle zero getBBox width/height gracefully": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with SVG elements > should handle non-uniform SVG scaling": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with Touch events > should return array of coordinates for single touch on HTML element": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with Touch events > should return array of coordinates for multiple touches on HTML element": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    },
+    "getRelativeCoordinate > with Touch events > should return array of coordinates for touch on SVG element": {
+      "excluded": "Calls getRelativeCoordinate, a function inside Recharts, by itself. There is no such function here. The place of the pointer in a chart is asserted by \"Should move when the mouse moves\"."
+    }
+  }
 }

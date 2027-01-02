@@ -11,7 +11,7 @@ The [MCP server](/docs/mcp) works out of the box with any shadcn-compatible regi
 
 The MCP server reads the catalog of your registry. It asks for it as an item with the name `registry`, so the catalog has to answer at that address.
 
-For example, if your registry is at `https://acme.com/r/{name}.json`, the catalog must be at `https://acme.com/r/registry.json`. If it is at `https://acme.com/r/{name}`, the catalog must be at `https://acme.com/r/registry`.
+For example, if your registry is at `https://acme.example.com/r/{name}.json`, the catalog must be at `https://acme.example.com/r/registry.json`. If it is at `https://acme.example.com/r/{name}`, the catalog must be at `https://acme.example.com/r/registry`.
 
 This file must be a valid JSON file that conforms to the [registry schema](/docs/registry/registry-json).
 
@@ -35,7 +35,7 @@ Ask your registry consumers to configure your registry in their `components.json
     ```json title="components.json" showLineNumbers
     {
       "registries": {
-        "@acme": "https://acme.com/r/{name}.json"
+        "@acme": "https://acme.example.com/r/{name}.json"
       }
     }
     ```
@@ -60,7 +60,7 @@ Ask your registry consumers to configure your registry in their `components.json
     ```json title="components.json" showLineNumbers
     {
       "registries": {
-        "@acme": "https://acme.com/r/{name}.json"
+        "@acme": "https://acme.example.com/r/{name}.json"
       }
     }
     ```
@@ -81,7 +81,7 @@ Ask your registry consumers to configure your registry in their `components.json
     ```json title="components.json" showLineNumbers
     {
       "registries": {
-        "@acme": "https://acme.com/r/{name}.json"
+        "@acme": "https://acme.example.com/r/{name}.json"
       }
     }
     ```
@@ -102,7 +102,7 @@ Ask your registry consumers to configure your registry in their `components.json
     ```json title="components.json" showLineNumbers
     {
       "registries": {
-        "@acme": "https://acme.com/r/{name}.json"
+        "@acme": "https://acme.example.com/r/{name}.json"
       }
     }
     ```
@@ -126,7 +126,7 @@ Ask your registry consumers to configure your registry in their `components.json
     ```json title="components.json" showLineNumbers
     {
       "registries": {
-        "@acme": "https://acme.com/r/{name}.json"
+        "@acme": "https://acme.example.com/r/{name}.json"
       }
     }
     ```

@@ -19,7 +19,7 @@ export function EnvironmentVariables() {
         {[
           { key: "DATABASE_URL", masked: true },
           { key: "PUBLIC_API", masked: false },
-          { key: "STRIPE_SECRET", masked: true },
+          { key: "PAYMENT_SECRET", masked: true },
         ].map((env) => (
           <div
             class="flex items-center gap-2 rounded-md px-2.5 py-2 font-mono text-xs ring ring-border"

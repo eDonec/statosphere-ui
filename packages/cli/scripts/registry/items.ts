@@ -1,5 +1,12 @@
+import cli from "../../package.json" with { type: "json" };
 import type { Registry, RegistryItem } from "../../src/schema/schema.ts";
 import { type BlockSource, getItemName, type SourceFile } from "./source.ts";
+
+const PARTS_OF_CHART = /^(?:ui\/charts|lib\/chart)\//;
+
+const NEEDS_STYLES_OF_THIS_VERSION: Record<string, string[]> = {
+  chart: [`${cli.name}@^${cli.version}`],
+};
 
 export interface SourceItem {
   item: RegistryItem;
@@ -31,6 +38,9 @@ export function getComponentItems(files: Map<string, SourceFile>): SourceItem[] 
   };
   const findHome = (path: string, seen: ReadonlySet<string>) => {
     const { type } = files.get(path)!;
+    if (PARTS_OF_CHART.test(path) && files.has("ui/chart.tsx")) {
+      return "ui/chart.tsx";
+    }
     const name = getItemName(path);
     const namesake = [`ui/${name}.tsx`, `lib/${name}.ts`].find(
       (candidate) => candidate !== path && files.has(candidate),
@@ -69,7 +79,11 @@ export function getComponentItems(files: Map<string, SourceFile>): SourceItem[] 
           name,
           type: main.type as Exclude<RegistryItem["type"], "registry:base" | "registry:font">,
           ...getDependencies(ordered, name, homeOf),
-          files: ordered.map(({ path, type }) => ({ path, type }) as NonNullable<RegistryItem["files"]>[number]),
+          ...(NEEDS_STYLES_OF_THIS_VERSION[name] && { devDependencies: NEEDS_STYLES_OF_THIS_VERSION[name] }),
+          files: ordered.map(
+            ({ path, type, target }) =>
+              ({ path, type, ...(target && { target }) }) as NonNullable<RegistryItem["files"]>[number],
+          ),
           ...(main.type === "registry:ui" && {
             meta: { links: { docs: `${LINKS.docs}/${name}`, examples: LINKS.examples } },
           }),

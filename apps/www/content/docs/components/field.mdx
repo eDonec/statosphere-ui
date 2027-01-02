@@ -3,7 +3,7 @@ title: Field
 description: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
 ---
 
-<ComponentPreview name="field-demo" previewClassName="h-[800px] p-6 md:h-[850px]" />
+<ComponentPreview name="field-demo" previewClassName="min-h-[800px] p-6 md:min-h-[850px]" />
 
 ## Installation
 
@@ -33,7 +33,7 @@ import {
   <FieldGroup>
     <Field>
       <FieldLabel for="name">Full name</FieldLabel>
-      <Input id="name" autocomplete="off" placeholder="Evil Rabbit" />
+      <Input id="name" autocomplete="off" placeholder="Mei Tanaka" />
       <FieldDescription>This appears on invoices and emails.</FieldDescription>
     </Field>
     <Field>
@@ -142,7 +142,7 @@ See the [Form](/docs/forms) documentation for building forms with the `Field` co
 
 ## Checkbox
 
-<ComponentPreview name="field-checkbox" previewClassName="h-[32rem]" />
+<ComponentPreview name="field-checkbox" previewClassName="min-h-[32rem]" />
 
 ## Radio
 
@@ -162,7 +162,7 @@ Wrap `Field` components inside `FieldLabel` to create selectable field groups. T
 
 Stack `Field` components with `FieldGroup`. Add `FieldSeparator` to divide them.
 
-<ComponentPreview name="field-group" previewClassName="h-96" />
+<ComponentPreview name="field-group" previewClassName="min-h-96" />
 
 ## RTL
 
@@ -176,7 +176,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 - **Horizontal fields:** Set `orientation="horizontal"` on `Field` to align the label and control side-by-side. Pair with `FieldContent` to keep descriptions aligned.
 - **Responsive fields:** Set `orientation="responsive"` on a `Field` in a `FieldGroup`. It is vertical in a narrow group and horizontal from the `@md` container width of the group.
 
-<ComponentPreview name="field-responsive" previewClassName="h-[650px] p-6 md:h-[500px] md:p-10" />
+<ComponentPreview name="field-responsive" previewClassName="min-h-[650px] p-6 md:min-h-[500px] md:p-10" />
 
 ## Validation and Errors
 

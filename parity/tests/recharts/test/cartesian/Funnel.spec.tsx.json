@@ -1,17 +1,32 @@
 {
   "source": "test/cartesian/Funnel.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Funnel /> > Render 5 Trapezoid in a simple funnel",
-    "<Funnel /> > Render 5 Trapezoid with animation in a simple funnel",
-    "<Funnel /> > Can render in a custom component",
-    "<Funnel /> > Don't render any Trapezoid when data is empty",
-    "<Funnel /> > Don't render any Trapezoid when set hide",
-    "<Funnel /> > active shape in simple funnel",
-    "<Funnel /> > Renders funnel custom cell in simple FunnelChart",
-    "<Funnel /> > Renders funnel custom label in simple FunnelChart",
-    "<Funnel /> > should assert the differences between a normal and reversed Funnel"
-  ]
+  "cases": {
+    "<Funnel /> > Render 5 Trapezoid in a simple funnel": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Render 5 Trapezoid with animation in a simple funnel": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Can render in a custom component": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Don't render any Trapezoid when data is empty": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Don't render any Trapezoid when set hide": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > active shape in simple funnel": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Renders funnel custom cell in simple FunnelChart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > Renders funnel custom label in simple FunnelChart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Funnel /> > should assert the differences between a normal and reversed Funnel": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

@@ -1,22 +1,53 @@
 {
   "source": "test-vr/tests/BarChart/BarChart.stackOffset.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "BarChart with default stackOffset",
-    "BarChart with stackOffset=expand",
-    "BarChart with stackOffset=sign",
-    "BarChart with stackOffset=none",
-    "BarChart with stackOffset=wiggle",
-    "BarChart with stackOffset=silhouette",
-    "BarChart with stackOffset=positive",
-    "BarStack with default stackOffset",
-    "BarStack with stackOffset=expand",
-    "BarStack with stackOffset=sign",
-    "BarStack with stackOffset=none",
-    "BarStack with stackOffset=wiggle",
-    "BarStack with stackOffset=silhouette",
-    "BarStack with stackOffset=positive"
-  ]
+  "cases": {
+    "BarChart with default stackOffset": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChart with stackOffset=expand": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks between 0 and 1 with stackOffset = \"expand\"",
+        "packages/ui/test/unit/chart.test.ts > getStackedData > with offset expand > should stack numerical data"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChart with stackOffset=sign": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarChart with stackOffset=none": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChart with stackOffset=wiggle": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarChart with stackOffset=silhouette": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarChart with stackOffset=positive": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BarStack with default stackOffset": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=expand": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=sign": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=none": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=wiggle": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=silhouette": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "BarStack with stackOffset=positive": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

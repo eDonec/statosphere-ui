@@ -1,10 +1,11 @@
 {
   "source": "test-vr/tests/www/BarAlign.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "CustomBandScaleExample",
-    "CustomBandScaleExample - left aligned"
-  ]
+  "cases": {
+    "CustomBandScaleExample": {
+      "excluded": "A scale of the author's own. No chart of shadcn has one."
+    },
+    "CustomBandScaleExample - left aligned": {
+      "excluded": "A scale of the author's own. No chart of shadcn has one."
+    }
+  }
 }

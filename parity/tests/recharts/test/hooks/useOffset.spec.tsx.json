@@ -1,21 +1,81 @@
 {
   "source": "test/hooks/useOffset.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useOffset > should return undefined when used outside of chart",
-    "useOffset > should return default offset in an empty chart",
-    "useOffset > should add chart margin",
-    "useOffset > should include default Brush height (40) in bottom property",
-    "useOffset > should include explicit brush height in bottom property",
-    "useOffset > should include default width of YAxis",
-    "useOffset > should include explicit width of YAxis",
-    "useOffset > should exclude hidden YAxis dimensions",
-    "useOffset > should include default height of XAxis",
-    "useOffset > should include explicit height of XAxis",
-    "useOffset > should exclude hidden XAxis height",
-    "useOffset > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour",
-    "useOffset > should render when used in the same component as XAxis"
-  ]
+  "cases": {
+    "useOffset > should return undefined when used outside of chart": {
+      "excluded": "Calls a hook or selector outside a chart, or in one without the part. There is no hook and no store to ask."
+    },
+    "useOffset > should return default offset in an empty chart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+      ],
+      "difference": "A hook in Recharts. The place of the plot inside the margins is asserted in the page."
+    },
+    "useOffset > should add chart margin": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders a chart with less width than left, right margin and less height than top, bottom margin"
+      ],
+      "difference": "A hook in Recharts. The place of the plot inside the margins is asserted in the page."
+    },
+    "useOffset > should include default Brush height (40) in bottom property": {
+      "excluded": "The Brush, which shadcn never uses."
+    },
+    "useOffset > should include explicit brush height in bottom property": {
+      "excluded": "The Brush, which shadcn never uses."
+    },
+    "useOffset > should include default width of YAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should include explicit width of YAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should exclude hidden YAxis dimensions": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should include default height of XAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Don't render x-axis when hide is set to be true"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should include explicit height of XAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Don't render x-axis when hide is set to be true"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should exclude hidden XAxis height": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Don't render x-axis when hide is set to be true"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    },
+    "useOffset > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+      "difference": "The room of the legend is asserted in the page."
+    },
+    "useOffset > should render when used in the same component as XAxis": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Don't render x-axis when hide is set to be true"
+      ],
+      "difference": "A hook in Recharts. The room that the axis takes is asserted in the page."
+    }
+  }
 }

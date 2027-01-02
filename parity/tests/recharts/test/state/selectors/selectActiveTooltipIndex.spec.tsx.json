@@ -1,26 +1,65 @@
 {
   "source": "test/state/selectors/selectActiveTooltipIndex.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return undefined before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return index after mouse hover, and undefined again after mouse leave",
-    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return undefined after clicking on a sector",
-    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return the default index before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return mouse hover index after mouse hover, and undefined again after mouse leave",
-    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return the default index after clicking on a sector",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return undefined before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return index after mouse hover, and undefined again after mouse leave",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return undefined after clicking on a sector",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return the default index before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return mouse hover index after mouse hover, and undefined again after mouse leave",
-    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return the default index after clicking on a sector",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return undefined before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return index after clicking on a chart, and continue returning that index after clicking again",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return undefined after mouse hover",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should return the default index before any interaction",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should return mouse hover index after clicking on the chart, and continue returning that index after clicking again",
-    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should ignore mouse hover events"
-  ]
+  "cases": {
+    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return undefined before any interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return index after mouse hover, and undefined again after mouse leave": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with default Tooltip > should return undefined after clicking on a sector": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > does not react to clicks",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return the default index before any interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return mouse hover index after mouse hover, and undefined again after mouse leave": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with defaultIndex=number > should return the default index after clicking on a sector": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > does not react to clicks",
+      "difference": "The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return undefined before any interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return index after mouse hover, and undefined again after mouse leave": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false > should return undefined after clicking on a sector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return the default index before any interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return mouse hover index after mouse hover, and undefined again after mouse leave": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with shared=false and defaultIndex=number > should return the default index after clicking on a sector": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return undefined before any interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return index after clicking on a chart, and continue returning that index after clicking again": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > without defaultIndex > should return undefined after mouse hover": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should return the default index before any interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should return mouse hover index after clicking on the chart, and continue returning that index after clicking again": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectActiveTooltipIndex > in RadialChart > with trigger=click > with defaultIndex=number > should ignore mouse hover events": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

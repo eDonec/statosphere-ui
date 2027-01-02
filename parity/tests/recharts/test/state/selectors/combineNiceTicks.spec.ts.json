@@ -1,22 +1,62 @@
 {
   "source": "test/state/selectors/combineNiceTicks.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "combineNiceTicks > returns undefined when niceTicks=\"none\"",
-    "combineNiceTicks > returns undefined for unsupported scale types",
-    "combineNiceTicks > uses adaptive mode for auto + auto domain",
-    "combineNiceTicks > uses adaptive fixed-domain mode for auto + fixed domain",
-    "combineNiceTicks > returns undefined in auto mode for non-number axis with fixed domain",
-    "combineNiceTicks > linear scale > uses adaptive algorithm when niceTicks=\"adaptive\"",
-    "combineNiceTicks > linear scale > uses snap125 algorithm when niceTicks=\"snap125\"",
-    "combineNiceTicks > log scale > returns undefined when niceTicks=\"auto\"",
-    "combineNiceTicks > log scale > uses adaptive algorithm when niceTicks=\"adaptive\"",
-    "combineNiceTicks > log scale > uses snap125 algorithm when niceTicks=\"snap125\"",
-    "combineNiceTicks > symlog scale > returns undefined when niceTicks=\"auto\"",
-    "combineNiceTicks > symlog scale > uses adaptive algorithm when niceTicks=\"adaptive\"",
-    "combineNiceTicks > symlog scale > uses snap125 algorithm when niceTicks=\"snap125\"",
-    "combineNiceTicks > returns undefined when tickCount is not set"
-  ]
+  "cases": {
+    "combineNiceTicks > returns undefined when niceTicks=\"none\"": {
+      "excluded": "niceTicks, tickCount left out, or scale types that shadcn never sets. The axis takes none of them."
+    },
+    "combineNiceTicks > returns undefined for unsupported scale types": {
+      "excluded": "niceTicks, tickCount left out, or scale types that shadcn never sets. The axis takes none of them."
+    },
+    "combineNiceTicks > uses adaptive mode for auto + auto domain": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count",
+        "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of positive integer",
+        "packages/ui/test/unit/chart.test.ts > chart geometry > ticks are those of Recharts 3.8.0"
+      ],
+      "difference": "The way of counting that Recharts takes when niceTicks is not given. Ours knows no other."
+    },
+    "combineNiceTicks > uses adaptive fixed-domain mode for auto + fixed domain": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count",
+        "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of positive integer",
+        "packages/ui/test/unit/chart.test.ts > chart geometry > ticks are those of Recharts 3.8.0"
+      ],
+      "difference": "The way of counting that Recharts takes when niceTicks is not given. Ours knows no other."
+    },
+    "combineNiceTicks > returns undefined in auto mode for non-number axis with fixed domain": {
+      "excluded": "niceTicks, tickCount left out, or scale types that shadcn never sets. The axis takes none of them."
+    },
+    "combineNiceTicks > linear scale > uses adaptive algorithm when niceTicks=\"adaptive\"": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getNiceTickValues > getNiceTickValues > should return correct ticks with positive integer and odd tick count",
+        "packages/ui/test/unit/chart.test.ts > getTickValuesFixedDomain > of unequal values of positive integer",
+        "packages/ui/test/unit/chart.test.ts > chart geometry > ticks are those of Recharts 3.8.0"
+      ],
+      "difference": "The way of counting that Recharts takes when niceTicks is not given. Ours knows no other."
+    },
+    "combineNiceTicks > linear scale > uses snap125 algorithm when niceTicks=\"snap125\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > log scale > returns undefined when niceTicks=\"auto\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > log scale > uses adaptive algorithm when niceTicks=\"adaptive\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > log scale > uses snap125 algorithm when niceTicks=\"snap125\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > symlog scale > returns undefined when niceTicks=\"auto\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > symlog scale > uses adaptive algorithm when niceTicks=\"adaptive\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > symlog scale > uses snap125 algorithm when niceTicks=\"snap125\"": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "combineNiceTicks > returns undefined when tickCount is not set": {
+      "excluded": "niceTicks, tickCount left out, or scale types that shadcn never sets. The axis takes none of them."
+    }
+  }
 }

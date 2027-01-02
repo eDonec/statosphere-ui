@@ -14,9 +14,9 @@ import { Icon } from "@statosphere/ui/icons"
 
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: "Amira Haddad",
+    email: "amira@example.com",
+    avatar: "/avatars/amira.svg",
   },
   teams: [
     {
@@ -46,7 +46,7 @@ const data = {
       plan: "Startup",
     },
     {
-      name: "Evil Corp.",
+      name: "Acme Labs",
       logo: (
         <Icon
           lucide="TerminalIcon"

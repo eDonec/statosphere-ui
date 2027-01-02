@@ -90,7 +90,7 @@ export function InputGroupDemo() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="shadcn" />
+        <InputGroupInput placeholder="amira" />
         <InputGroupAddon align="inline-end">
           <div class="flex size-4 items-center justify-center rounded-full bg-primary text-foreground">
             <IconCheck class="size-3 text-white" />

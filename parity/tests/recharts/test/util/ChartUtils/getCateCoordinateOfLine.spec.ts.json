@@ -1,15 +1,26 @@
 {
   "source": "test/util/ChartUtils/getCateCoordinateOfLine.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getCateCoordinateOfLine > numerical axis > should return null when passed empty params",
-    "getCateCoordinateOfLine > numerical axis > should return scaled value",
-    "getCateCoordinateOfLine > numerical axis > should use axis.dataKey if the root dataKey is undefined",
-    "getCateCoordinateOfLine > numerical axis > should use root dataKey if two dataKeys are defined",
-    "getCateCoordinateOfLine > category axis > should return null if there are no ticks",
-    "getCateCoordinateOfLine > category axis > should return first tick coordinate with half of bandSize added, if axis.dataKey is undefined",
-    "getCateCoordinateOfLine > category axis > should follow axis.dataKey -> ticks.value -> tick.coordinate and return that"
-  ]
+  "cases": {
+    "getCateCoordinateOfLine > numerical axis > should return null when passed empty params": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > numerical axis > should return scaled value": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > numerical axis > should use axis.dataKey if the root dataKey is undefined": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > numerical axis > should use root dataKey if two dataKeys are defined": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > category axis > should return null if there are no ticks": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > category axis > should return first tick coordinate with half of bandSize added, if axis.dataKey is undefined": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    },
+    "getCateCoordinateOfLine > category axis > should follow axis.dataKey -> ticks.value -> tick.coordinate and return that": {
+      "excluded": "Calls getCateCoordinateOfLine, a function inside Recharts, by itself. There is no such function here. The points of lines and areas are asserted with the numbers of Recharts under \"curves\"."
+    }
+  }
 }

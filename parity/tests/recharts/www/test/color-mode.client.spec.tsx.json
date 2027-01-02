@@ -1,17 +1,32 @@
 {
   "source": "www/test/color-mode.client.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "origin: system; mode: light",
-    "origin: system; mode: dark",
-    "origin: storage; mode: light",
-    "origin: storage; mode: dark",
-    "storage event",
-    "system color scheme change",
-    "listener",
-    "ColorModePicker",
-    "ColorModeWatcher"
-  ]
+  "cases": {
+    "origin: system; mode: light": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "origin: system; mode: dark": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "origin: storage; mode: light": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "origin: storage; mode: dark": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "storage event": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "system color scheme change": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "listener": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "ColorModePicker": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "ColorModeWatcher": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

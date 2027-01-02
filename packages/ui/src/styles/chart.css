@@ -1,0 +1,412 @@
+@property --chart-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-step {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --chart-far {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-near {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-need {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-head {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-plot {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-label {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes chart-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes chart-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes chart-unveil {
+  from {
+    clip-path: inset(-100% 100% -100% -100%);
+  }
+  to {
+    clip-path: inset(-100% 0% -100% -100%);
+  }
+}
+
+@keyframes chart-unveil-back {
+  from {
+    clip-path: inset(-100% -100% -100% 100%);
+  }
+  to {
+    clip-path: inset(-100% -100% -100% 0%);
+  }
+}
+
+@keyframes chart-wait {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+
+@utility chart-frame {
+  container-type: size;
+  forced-color-adjust: auto;
+  print-color-adjust: exact;
+}
+
+@utility chart-layer {
+  position: relative;
+  grid-area: 3 / 2;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+  container-type: size;
+}
+
+@utility chart-legend {
+  grid-column: 1 / -1;
+  margin: var(--margin);
+}
+
+@utility chart-grow-x {
+  transform-box: fill-box;
+  transform-origin: left;
+
+  &.chart-less {
+    transform-origin: right;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-grow-x 400ms ease backwards;
+    transition:
+      x 400ms ease,
+      width 400ms ease;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-grow-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+
+  &.chart-less {
+    transform-origin: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-grow-y 400ms ease backwards;
+    transition:
+      y 400ms ease,
+      height 400ms ease;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-unveil {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-unveil 1500ms ease backwards;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-unveil-back {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-unveil-back 1500ms ease backwards;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-morph {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: d 1500ms ease;
+  }
+}
+
+@utility chart-move {
+  @supports (d: path("M0,0")) {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 1500ms ease,
+        top 1500ms ease;
+    }
+  }
+}
+
+@utility chart-wait-bar {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-wait 400ms;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-wait-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-wait 1500ms;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility chart-bar {
+  position: absolute;
+  height: 100%;
+  overflow: visible;
+  --room: calc(80% / var(--points));
+  --between: clamp(0px, (var(--room) - 4px * (var(--columns) - 1)) * 1000, 4px);
+  --even: calc((var(--room) - var(--between) * (var(--columns) - 1)) / var(--columns));
+  --full: max(round(down, var(--even) + 0.02px, 1px), min(var(--even), 1px));
+  --size: min(var(--full), var(--most, 100%));
+  width: var(--size);
+  left: calc(100% / var(--points) * var(--at) + 10% / var(--points) + var(--column) * (var(--full) + var(--between)) + (var(--full) - var(--size)) / 2);
+
+  &.chart-bar-sized {
+    --band: calc(100% / var(--points));
+    --between: clamp(0px, (var(--band) - var(--bar) * var(--columns) - 4px * (var(--columns) - 1)) * 1000, 4px);
+    --size: min(var(--bar), calc(var(--band) * 0.9 / var(--columns)));
+    left: calc(var(--band) * var(--at) + round(down, (var(--band) - var(--size) * var(--columns) - var(--between) * (var(--columns) - 1)) / 2, 1px) + var(--column) * (var(--size) + var(--between)));
+  }
+}
+
+@utility chart-bar-side {
+  position: absolute;
+  width: 100%;
+  overflow: visible;
+  --room: calc(80% / var(--points));
+  --between: clamp(0px, (var(--room) - 4px * (var(--columns) - 1)) * 1000, 4px);
+  --even: calc((var(--room) - var(--between) * (var(--columns) - 1)) / var(--columns));
+  --full: max(round(down, var(--even) + 0.02px, 1px), min(var(--even), 1px));
+  --size: min(var(--full), var(--most, 100%));
+  height: var(--size);
+  top: calc(100% / var(--points) * var(--at) + 10% / var(--points) + var(--column) * (var(--full) + var(--between)) + (var(--full) - var(--size)) / 2);
+
+  &.chart-bar-sized {
+    --band: calc(100% / var(--points));
+    --between: clamp(0px, (var(--band) - var(--bar) * var(--columns) - 4px * (var(--columns) - 1)) * 1000, 4px);
+    --size: min(var(--bar), calc(var(--band) * 0.9 / var(--columns)));
+    top: calc(var(--band) * var(--at) + round(down, (var(--band) - var(--size) * var(--columns) - var(--between) * (var(--columns) - 1)) / 2, 1px) + var(--column) * (var(--size) + var(--between)));
+  }
+}
+
+@utility chart-spaced-y {
+  --chart-step: calc(100cqh / var(--gaps));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --first: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
+  opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each))));
+}
+
+@utility chart-measure {
+  --chart-plot: 100cqw;
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: max-content;
+
+  &::before {
+    content: attr(data-labels);
+    display: block;
+    height: 0;
+    overflow: clip;
+    visibility: hidden;
+    white-space: pre;
+  }
+}
+
+@utility chart-measured {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
+@utility chart-spaced-x {
+  --chart-label: 100cqw;
+  --chart-step: calc(var(--chart-plot) / var(--gaps));
+  --over: clamp(0px, (var(--chart-label) - var(--wide) - min(var(--gap), 5px) + 2px) * 1000, var(--chart-label));
+  --need: max(max(var(--wide), var(--over)) + min(var(--gap), 5px), var(--usual) + var(--gap));
+  --push: max(0px, max(var(--last), var(--over)) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --first: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
+  --chart-head: calc(var(--from) + var(--x) * var(--chart-plot) - max(var(--head), var(--over)) / 2);
+  --fits: clamp(0, tan(atan2(var(--chart-head), 1px)) + 1, 1);
+  opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
+}
+
+@utility chart-spaced-both {
+  --chart-label: 100cqw;
+  --chart-step: calc(var(--chart-plot) / var(--gaps));
+  --over: clamp(0px, (var(--chart-label) - var(--wide) - min(var(--gap), 5px) + 2px) * 1000, var(--chart-label));
+  --need: max(max(var(--wide), var(--over)) + min(var(--gap), 5px), var(--usual) + var(--gap));
+  --push: max(0px, max(var(--last), var(--over)) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --chart-near: max(var(--need), min(max(var(--head), var(--over)), var(--chart-label)) + var(--chart-label) / 2 + min(var(--gap), 5px) - var(--start) - var(--half) * var(--chart-step));
+  --front: max(1, round(up, tan(atan2(var(--chart-near), var(--chart-step))) - 0.001, 1));
+  --back: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
+  opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--back) + 1, 1) * max(1 - var(--at), clamp(0, var(--at) - var(--front) + 1, 1) * (1 - mod(var(--at) - var(--front), var(--each)))));
+}
+
+@utility chart-tick-x {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--x) * var(--chart-plot));
+  width: 0;
+  line-height: 1;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -0.5px;
+    width: 1px;
+    height: var(--line);
+    background: currentColor;
+  }
+
+  > * {
+    position: absolute;
+    top: calc(var(--offset) - 0.12em);
+    translate: -50%;
+  }
+
+  &:last-of-type > *,
+  &.chart-spaced-both:not(.chart-tick-x ~ .chart-tick-x) > * {
+    translate: calc(-50% - max(0px, var(--x) * var(--chart-plot) + 50% - var(--chart-plot) - var(--till)) + max(0px, 50% - var(--x) * var(--chart-plot) - var(--from)));
+  }
+
+  &.chart-tick-far {
+    top: 0;
+
+    &::before {
+      top: auto;
+      bottom: 0;
+    }
+
+    > * {
+      top: auto;
+      bottom: calc(var(--offset) - 0.15em);
+    }
+  }
+}
+
+@utility chart-tick-y {
+  position: absolute;
+  left: 0;
+  height: 0;
+  line-height: 1;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.5px;
+    right: 0;
+    height: 1px;
+    width: var(--line);
+    background: currentColor;
+  }
+
+  > * {
+    position: absolute;
+    right: var(--offset);
+    translate: 0 -50%;
+  }
+
+  &.chart-tick-far {
+    left: 100%;
+
+    &::before {
+      right: auto;
+      left: 0;
+    }
+
+    > * {
+      right: auto;
+      left: var(--offset);
+    }
+  }
+}
+
+@utility chart-level {
+  .recharts-wrapper:not(:has(.chart-known, .recharts-bar-rectangle, .recharts-curve[d^="M"])) & {
+    display: none;
+  }
+}
+
+@utility chart-tip {
+  --chart-width: 100cqw;
+  --chart-height: 100cqh;
+  container-type: size;
+}
+
+@utility chart-pane {
+  --right: calc(var(--x) + var(--off));
+  --down: calc(var(--y) + var(--off));
+  translate: max(0px, var(--right) - clamp(0px, (var(--right) + 100% - 100cqw) * 1000000, 100% + 2 * var(--off))) max(0px, var(--down) - clamp(0px, (var(--down) + 100% - 100cqh) * 1000000, 100% + 2 * var(--off)));
+}

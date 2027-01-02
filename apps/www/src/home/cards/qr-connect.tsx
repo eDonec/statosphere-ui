@@ -52,7 +52,7 @@ export function QrConnect() {
       <CardHeader class="text-center">
         <CardTitle>Scan to connect your mobile device</CardTitle>
         <CardDescription class="text-balance">
-          Open the Ledger mobile app and scan this code to link your device.
+          Open the Acme mobile app and scan this code to link your device.
         </CardDescription>
       </CardHeader>
     </Card>

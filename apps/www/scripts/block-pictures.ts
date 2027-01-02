@@ -9,7 +9,7 @@ const names = given.length > 0 ? given : readdirSync(from).filter((name) => /-\d
 mkdirSync(to, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 for (const colorScheme of ["light", "dark"] as const) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" });
   for (const name of names) {
     await page.goto(`${base}/view/vega/${name}/`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);

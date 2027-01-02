@@ -1,20 +1,44 @@
 {
   "source": "test/cartesian/XAxis/XAxis.tick.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis tick > Render duplicated ticks of XAxis",
-    "XAxis tick > Render axis with tick for a single data point",
-    "XAxis tick > Render no ticks if type is category and data is empty",
-    "XAxis tick > custom tick components > should pass object padding to custom tick component",
-    "XAxis tick > custom tick components > should pass string padding to custom tick component",
-    "XAxis tick > custom tick components > should pass padding to function-based custom tick",
-    "XAxis tick > custom tick components > should pass default padding when no padding is specified",
-    "XAxis tick > custom tick components > should pass all TextProps and index and payload to custom tick component",
-    "XAxis tick > Render ticks of XAxis when specify ticks",
-    "XAxis tick > Should render the axis line without any ticks",
-    "XAxis tick > Should pass data, index, and event to the onClick event handler",
-    "XAxis tick > should render ticks formatted by tickFormatter"
-  ]
+  "cases": {
+    "XAxis tick > Render duplicated ticks of XAxis": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Render duplicated ticks of XAxis"
+    },
+    "XAxis tick > Render axis with tick for a single data point": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis tick > Render no ticks if type is category and data is empty": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Render no ticks if type is category and data is empty"
+    },
+    "XAxis tick > custom tick components > should pass object padding to custom tick component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis tick > custom tick components > should pass string padding to custom tick component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis tick > custom tick components > should pass padding to function-based custom tick": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis tick > custom tick components > should pass default padding when no padding is specified": {
+      "excluded": "The padding of an axis, which shadcn never sets."
+    },
+    "XAxis tick > custom tick components > should pass all TextProps and index and payload to custom tick component": {
+      "excluded": "A component as tick. No chart of shadcn has one: tickFormatter writes the text, which is asserted."
+    },
+    "XAxis tick > Render ticks of XAxis when specify ticks": {
+      "excluded": "ticks on a category axis. No chart of shadcn has them; ticks belong to the number axis, where \"Render ticks of YAxis when specify ticks\" asserts them."
+    },
+    "XAxis tick > Should render the axis line without any ticks": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should not render any ticks when dataKey is specified but does not match the data",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render the axis line without any ticks"
+      ]
+    },
+    "XAxis tick > Should pass data, index, and event to the onClick event handler": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "XAxis tick > should render ticks formatted by tickFormatter": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

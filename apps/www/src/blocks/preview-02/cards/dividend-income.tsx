@@ -1,3 +1,5 @@
+import { Bar, BarChart, XAxis } from "@statosphere/ui/charts"
+
 import { Button } from "@statosphere/ui/button"
 import {
   Card,
@@ -7,6 +9,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 import {
   Item,
   ItemContent,
@@ -63,6 +71,13 @@ const HOLDINGS = [
   },
 ]
 
+const miniChartConfig = {
+  value: {
+    label: "Dividend",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
+
 export function DividendIncome() {
   return (
     <Card>
@@ -91,20 +106,25 @@ export function DividendIncome() {
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription>{holding.shares}</ItemDescription>
               </ItemContent>
-              <div
-                class="hidden h-8 w-24 items-end gap-1 md:flex"
-                role="img"
-                aria-label={`${holding.name} quarterly dividends`}
+              <ChartContainer
+                config={miniChartConfig}
+                class="hidden h-8 w-24 md:block style-lyra:**:[rect]:[clip-path:none]! style-sera:**:[rect]:[clip-path:none]!"
               >
-                {holding.data.map((item) => (
-                  <div
-                    class="min-h-1 flex-1 rounded-t-sm bg-chart-2"
-                    style={{
-                      height: `${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`,
-                    }}
+                <BarChart
+                  data={holding.data}
+                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                >
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent hideLabel />}
                   />
-                ))}
-              </div>
+                  <Bar
+                    dataKey="value"
+                    fill="var(--color-value)"
+                    radius={[3, 3, 0, 0]}
+                  />
+                </BarChart>
+              </ChartContainer>
               <span class="hidden text-sm font-semibold tabular-nums md:block">
                 {holding.amount}
               </span>

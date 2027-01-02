@@ -1,22 +1,53 @@
 {
   "source": "test/chart/AccessibilityScans.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Static scanning for accessibility markup issues > Area chart",
-    "Static scanning for accessibility markup issues > chart with accessibilityLayer",
-    "Static scanning for accessibility markup issues > chart with accessibilityLayer=false",
-    "Static scanning for accessibility markup issues > Chart with tooltip, legend, axes, brush, grid, margins",
-    "Static scanning for accessibility markup issues > Bar chart",
-    "Static scanning for accessibility markup issues > Funnel chart",
-    "Static scanning for accessibility markup issues > Line chart",
-    "Static scanning for accessibility markup issues > Pie chart",
-    "Static scanning for accessibility markup issues > Radar chart",
-    "Static scanning for accessibility markup issues > Radial bar chart",
-    "Static scanning for accessibility markup issues > Sankey chart",
-    "Static scanning for accessibility markup issues > Scatter chart",
-    "Static scanning for accessibility markup issues > Sunburst",
-    "Static scanning for accessibility markup issues > Treemap"
-  ]
+  "cases": {
+    "Static scanning for accessibility markup issues > Area chart": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Static scanning for accessibility markup issues > Area chart",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > chart with accessibilityLayer": {
+      "covered": "packages/ui/test/browser/chart-rest.test.ts > Static scanning for accessibility markup issues > Area chart"
+    },
+    "Static scanning for accessibility markup issues > chart with accessibilityLayer=false": {
+      "excluded": "Switches the accessibility layer off; shadcn leaves it on everywhere."
+    },
+    "Static scanning for accessibility markup issues > Chart with tooltip, legend, axes, brush, grid, margins": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "Static scanning for accessibility markup issues > Bar chart": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Static scanning for accessibility markup issues > Bar chart",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > Funnel chart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Static scanning for accessibility markup issues > Line chart": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > Static scanning for accessibility markup issues > Line chart",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > Pie chart": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > Static scanning for accessibility markup issues",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > Radar chart": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > Static scanning for accessibility markup issues",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > Radial bar chart": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > Static scanning for accessibility markup issues",
+      "difference": "Recharts runs axe in jsdom. Here a real browser finds the plot by role and name, and one tab stop, no id twice, no picture that is read out without a name and no broken reference are asserted."
+    },
+    "Static scanning for accessibility markup issues > Sankey chart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Static scanning for accessibility markup issues > Scatter chart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Static scanning for accessibility markup issues > Sunburst": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "Static scanning for accessibility markup issues > Treemap": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

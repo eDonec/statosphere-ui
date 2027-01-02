@@ -1,0 +1,682 @@
+---
+title: Chart
+description: Beautiful charts, drawn while your site is built. Copy and paste into your site.
+---
+
+<ComponentPreview name="chart-demo" hideCode previewClassName="h-auto p-0 *:w-full *:rounded-none *:border-none *:shadow-none *:ring-0 lg:min-h-[404px]" />
+
+The charts look right as they are, go with the other components, and are yours to change.
+
+[Browse the Charts Library](/charts/area/).
+
+## About
+
+The parts have the names and the props of [Recharts](https://recharts.org), which shadcn/ui builds its charts on. The code is this port's own, so there is no React and no Recharts to install. The build draws the chart as HTML and SVG, and it stands in the page before any script runs. A script comes only for a tooltip, or when the page changes the data.
+
+The parts cover what the charts of shadcn/ui use, and not all of Recharts. The [API Reference](#api-reference) lists them.
+
+## Installation
+
+<Install name="chart" />
+
+The colors `--chart-1` to `--chart-5` are in every theme already.
+
+## Usage
+
+```tsx showLineNumbers
+import { Bar, BarChart } from "@/components/ui/charts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+```tsx showLineNumbers
+<ChartContainer config={chartConfig}>
+  <BarChart data={chartData}>
+    <Bar dataKey="desktop" fill="var(--color-desktop)" />
+    <ChartTooltip content={<ChartTooltipContent />} />
+  </BarChart>
+</ChartContainer>
+```
+
+## Composition
+
+`ChartContainer`, the tooltip and the legend come from `chart`. What is drawn comes from `charts`.
+
+```text
+ChartContainer
+└── BarChart, AreaChart or another chart
+    ├── Defs
+    ├── CartesianGrid
+    ├── XAxis
+    ├── ChartTooltip
+    │   └── ChartTooltipContent
+    ├── ChartLegend
+    │   └── ChartLegendContent
+    └── Bar, Area or another series
+```
+
+## Your First Chart
+
+This builds a bar chart, and then adds a grid, an axis, a tooltip and a legend.
+
+<Steps>
+
+<Step>Start by defining your data</Step>
+
+The data has the number of desktop and mobile users for each month. Yours can have any names: `dataKey` says which one a part reads.
+
+```tsx title="src/components/example-chart.tsx" showLineNumbers
+const chartData = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+  { month: "April", desktop: 73, mobile: 190 },
+  { month: "May", desktop: 209, mobile: 130 },
+  { month: "June", desktop: 214, mobile: 140 },
+]
+```
+
+<Step>Define your chart config</Step>
+
+The chart config holds the labels, the icons and the colors.
+
+```tsx title="src/components/example-chart.tsx" showLineNumbers
+import { type ChartConfig } from "@/components/ui/chart"
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "#2563eb",
+  },
+  mobile: {
+    label: "Mobile",
+    color: "#60a5fa",
+  },
+} satisfies ChartConfig
+```
+
+<Step>Build your chart</Step>
+
+The chart fills the `ChartContainer`, which is as wide as its place and has the shape of a video. Give it a height or another `aspect-*` when you want something else.
+
+<ComponentPreview name="chart-example" previewClassName="min-h-80" />
+
+</Steps>
+
+### Add a Grid
+
+```tsx showLineNumbers {3}
+<ChartContainer config={chartConfig} class="min-h-[200px] w-full">
+  <BarChart accessibilityLayer data={chartData}>
+    <CartesianGrid vertical={false} />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+    <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+  </BarChart>
+</ChartContainer>
+```
+
+<ComponentPreview name="chart-example-grid" previewClassName="min-h-80" />
+
+### Add an Axis
+
+```tsx showLineNumbers {4-10}
+<ChartContainer config={chartConfig} class="h-[200px] w-full">
+  <BarChart accessibilityLayer data={chartData}>
+    <CartesianGrid vertical={false} />
+    <XAxis
+      dataKey="month"
+      tickLine={false}
+      tickMargin={10}
+      axisLine={false}
+      tickFormatter={(value) => value.slice(0, 3)}
+    />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+    <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+  </BarChart>
+</ChartContainer>
+```
+
+<ComponentPreview name="chart-example-axis" previewClassName="min-h-80" />
+
+Where labels would not fit beside each other, some are left out, as in Recharts. CSS decides it, so it stays right when the window changes.
+
+### Add a Tooltip
+
+```tsx showLineNumbers {11}
+<ChartContainer config={chartConfig} class="h-[200px] w-full">
+  <BarChart accessibilityLayer data={chartData}>
+    <CartesianGrid vertical={false} />
+    <XAxis
+      dataKey="month"
+      tickLine={false}
+      tickMargin={10}
+      axisLine={false}
+      tickFormatter={(value) => value.slice(0, 3)}
+    />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+    <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+  </BarChart>
+</ChartContainer>
+```
+
+<ComponentPreview name="chart-example-tooltip" previewClassName="min-h-80" />
+
+### Add a Legend
+
+```tsx showLineNumbers {12}
+<ChartContainer config={chartConfig} class="h-[200px] w-full">
+  <BarChart accessibilityLayer data={chartData}>
+    <CartesianGrid vertical={false} />
+    <XAxis
+      dataKey="month"
+      tickLine={false}
+      tickMargin={10}
+      axisLine={false}
+      tickFormatter={(value) => value.slice(0, 3)}
+    />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <ChartLegend content={<ChartLegendContent />} />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+    <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+  </BarChart>
+</ChartContainer>
+```
+
+<ComponentPreview name="chart-example-legend" previewClassName="min-h-80" />
+
+## Differences from shadcn/ui
+
+A chart from shadcn/ui needs `class` for `className`, SVG attributes under their own names, such as `stop-color`, and `@/components/ui/charts` in place of `recharts`. The rest of this section is what has another form.
+
+### Choosing a series
+
+The `dataKey` of a part is fixed when the site is built. For a chart where the visitor chooses the series, keep one `dataKey` and change the data and the color:
+
+```tsx fragment showLineNumbers {4-6,14,19}
+type Device = "desktop" | "mobile"
+
+export function Visitors() {
+  let shown = $state<Device>("desktop")
+  const rows = $derived(
+    chartData.map((row) => ({ date: row.date, views: row[shown] }))
+  )
+
+  return (
+    <div>
+      <button onClick={() => (shown = "mobile")}>Mobile</button>
+      <ChartContainer
+        config={chartConfig}
+        style={{ "--color-views": `var(--color-${shown})` }}
+      >
+        <BarChart data={rows}>
+          <XAxis dataKey="date" />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <Bar dataKey="views" fill="var(--color-views)" />
+        </BarChart>
+      </ChartContainer>
+    </div>
+  )
+}
+```
+
+### Gradients
+
+`Defs` takes the place of `<defs>`. An `id` counts for the whole page, so two charts with the same one share the first gradient. `$id()` gives each chart its own:
+
+```tsx fragment showLineNumbers {2,7-12,16}
+export function Visitors() {
+  const id = $id()
+
+  return (
+    <ChartContainer config={chartConfig}>
+      <AreaChart data={chartData}>
+        <Defs>
+          <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={0.8} />
+            <stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
+          </linearGradient>
+        </Defs>
+        <Area
+          dataKey="desktop"
+          stroke="var(--color-desktop)"
+          fill={`url(#${id}-fill)`}
+        />
+      </AreaChart>
+    </ChartContainer>
+  )
+}
+```
+
+### Drawing a part yourself
+
+A `formatter` of the tooltip gets one object, where Recharts gives five arguments:
+
+```tsx showLineNumbers {3}
+<ChartTooltipContent
+  hideLabel
+  formatter={({ value, name }) => (
+    <div class="flex min-w-[130px] items-center text-xs text-muted-foreground">
+      {name}
+      <span class="ml-auto font-mono font-medium text-foreground">{value} kcal</span>
+    </div>
+  )}
+/>
+```
+
+### A pie that follows state
+
+`Pie` takes an `activeIndex`, and tells `shape` with `isActive` which part it is. A text in the middle that follows state is written as children of `Label`. The build runs a function that returns JSX, so such a function cannot read state.
+
+```tsx fragment showLineNumbers {2,8-10,12-16}
+export function Visitors() {
+  let chosen = $state(0)
+
+  return (
+    <ChartContainer config={chartConfig}>
+      <PieChart>
+        <Pie data={chartData} dataKey="visitors" nameKey="browser" innerRadius={60}
+          activeIndex={chosen}
+          shape={({ isActive, outerRadius, ...props }) => (
+            <Sector {...props} outerRadius={isActive ? outerRadius + 10 : outerRadius} />
+          )}>
+          <Label>
+            <text text-anchor="middle" dominant-baseline="middle">
+              {chartData[chosen]!.visitors}
+            </text>
+          </Label>
+        </Pie>
+      </PieChart>
+    </ChartContainer>
+  )
+}
+```
+
+A text that stays the same can come from the `content` function of `Label`, as in Recharts.
+
+When the data of a pie change in the browser, give them to `PieChart`. Data on `Pie` itself are fixed when the site is built. The legend keeps the names of the first data.
+
+```tsx fragment
+<PieChart data={rows}>
+  <Pie dataKey="visitors" nameKey="browser" />
+</PieChart>
+```
+
+### Pie, radar and radial charts
+
+- `isActive` is true only for the part that `activeIndex` names. In Recharts it is also true for the part under the pointer or the one that the keyboard has reached.
+- Stacked radial bars show their true shares. Recharts draws the stacked chart of shadcn/ui as 45 to 55, although its numbers are 31 to 69.
+- The slices of a pie cannot each have a gradient of their own.
+- `PolarAngleAxis` writes labels only. It draws no line along the axis and no ticks.
+
+### Dates
+
+`new Date("2024-04-01")` is midnight in UTC. The build writes the labels of the axis, so a build machine west of Greenwich would write the day before. Name the time zone:
+
+```tsx showLineNumbers {5}
+<XAxis
+  dataKey="date"
+  tickFormatter={(value) =>
+    new Date(value).toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+    })
+  }
+/>
+```
+
+## Chart Config
+
+The config is apart from the data. So several charts can share labels and colors, and the data can come from anywhere.
+
+```tsx showLineNumbers /ChartConfig/
+import { MonitorIcon } from "@statosphere/ui/icons/lucide"
+
+import { type ChartConfig } from "@/components/ui/chart"
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    icon: MonitorIcon,
+    // A color like 'hsl(220, 98%, 61%)' or 'var(--color-name)'
+    color: "#2563eb",
+  },
+  mobile: {
+    label: "Mobile",
+    // OR a theme object with 'light' and 'dark' keys
+    theme: {
+      light: "#2563eb",
+      dark: "#dc2626",
+    },
+  },
+} satisfies ChartConfig
+```
+
+## Theming
+
+Use the variables of your theme, or a color in any format that CSS knows.
+
+```tsx title="src/components/example-chart.tsx" showLineNumbers
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "var(--chart-1)",
+  },
+  mobile: {
+    label: "Mobile",
+    color: "hsl(220, 98%, 61%)",
+  },
+  tablet: {
+    label: "Tablet",
+    color: "oklch(0.5 0.2 240)",
+  },
+} satisfies ChartConfig
+```
+
+To change the palette, set the variables in your CSS file:
+
+```css title="src/styles.css" showLineNumbers
+:root {
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+}
+
+.dark {
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+}
+```
+
+### Using Colors
+
+`ChartContainer` makes a variable `--color-KEY` of each color in the config. Use it in a part:
+
+```tsx
+<Bar dataKey="desktop" fill="var(--color-desktop)" />
+```
+
+in the data:
+
+```tsx title="src/components/example-chart.tsx" showLineNumbers
+const chartData = [
+  { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
+  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
+]
+```
+
+or in a class:
+
+```tsx
+<LabelList class="fill-(--color-desktop)" />
+```
+
+## Tooltip
+
+A tooltip has a label, and for each series an indicator, a name and a value.
+
+<ComponentPreview name="chart-tooltip" hideCode />
+
+`hideLabel` and `hideIndicator` leave a part out, and `indicator` chooses its form. The colors come from the chart.
+
+### Names and labels
+
+The names come from the config. `labelKey` and `nameKey` take another entry of it:
+
+```tsx showLineNumbers /visitors/ /browser/
+const chartData = [
+  { browser: "chrome", visitors: 187, fill: "var(--color-chrome)" },
+  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
+]
+
+const chartConfig = {
+  visitors: {
+    label: "Total Visitors",
+  },
+  chrome: {
+    label: "Chrome",
+    color: "var(--chart-1)",
+  },
+  safari: {
+    label: "Safari",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
+```
+
+```tsx
+<ChartTooltip
+  content={<ChartTooltipContent labelKey="visitors" nameKey="browser" />}
+/>
+```
+
+The label is `Total Visitors`, and the names are `Chrome` and `Safari`.
+
+## Legend
+
+```tsx
+<ChartLegend content={<ChartLegendContent />} />
+```
+
+The names and the colors are those of the chart. `nameKey` takes the names from another key of the data, as in the tooltip:
+
+```tsx
+<ChartLegend content={<ChartLegendContent nameKey="browser" />} />
+```
+
+## Accessibility
+
+- A chart with a tooltip can be reached with Tab. The left and right arrow keys go from one point to the next, and a screen reader hears the tooltip. Escape closes it. This needs no prop. `accessibilityLayer` of Recharts is taken and changes nothing.
+- A chart without a tooltip is an image to a screen reader.
+- The name of a chart is made of the names of its series. Write a better one as `aria-label` on the chart:
+
+```tsx
+<BarChart data={chartData} aria-label="Visitors for each month, by device" />
+```
+
+The numbers of a chart are in its tooltip only. Where a reader needs them all, put a [table](/docs/components/table) beside it.
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="chart-rtl" direction="rtl" previewClassName="min-h-92" />
+
+A chart does not turn by itself, since many are read from left to right in every language. `reversed` on the axis starts it at the right:
+
+```tsx
+<XAxis dataKey="month" reversed={dir === "rtl"} />
+```
+
+## API Reference
+
+Where a type names `Row`, it is one entry of your data.
+
+### ChartContainer
+
+Takes every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `config` | `ChartConfig` | - |
+
+### ChartTooltip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `JSX.Element` | - | What it shows, usually `<ChartTooltipContent />`. |
+| `cursor` | `boolean` | `true` | Marks the point in the chart. |
+| `defaultIndex` | `number` | - | The point whose tooltip is open at first. |
+| `offset` | `number` | `10` | The pixels between the point and the tooltip. |
+
+### ChartTooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labelKey` | `string` | - | The key of the config or the data for the label. |
+| `nameKey` | `string` | - | The key of the config or the data for the names. |
+| `indicator` | `"dot" \| "line" \| "dashed"` | `"dot"` | The form of the indicator. |
+| `hideLabel` | `boolean` | `false` | Leaves the label out. A screen reader still hears it. |
+| `hideIndicator` | `boolean` | `false` | Leaves the indicators out. |
+| `labelFormatter` | `(value: string, items) => string` | - | Writes the label. |
+| `formatter` | `(props) => JSX.Element` | - | Draws a line of the tooltip. It gets one object with `value`, `name`, `item`, `index` and `payload`, the `Row`. |
+| `color` | `string` | - | One color for all indicators. |
+| `labelClass` | `string` | - | Classes for the label. |
+| `class` | `string` | - | Classes for the box. |
+
+### ChartLegend
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `JSX.Element` | - |
+| `verticalAlign` | `"top" \| "bottom"` | `"bottom"` |
+| `class` | `string` | - |
+
+### ChartLegendContent
+
+Takes every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `nameKey` | `string` | - |
+| `hideIcon` | `boolean` | `false` |
+
+### AreaChart, BarChart, LineChart
+
+Take every attribute of a `<div>`, and:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `Row[]` | - | The data. It can change in the browser. |
+| `margin` | `{ top?, right?, bottom?, left? }` | `5` on each side | The space around the chart, in pixels. A side that you leave out of the object is `0`. |
+| `layout` | `"horizontal" \| "vertical"` | `"horizontal"` | `"vertical"` draws the bars from left to right. |
+| `stackOffset` | `"none" \| "expand"` | `"none"` | `"expand"` draws each stack as shares of the whole. |
+| `barSize` | `number` | - | The width of the bars. |
+| `aria-label` | `string` | The names of the series | The name for a screen reader. |
+
+### Area, Bar, Line
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | - | All |
+| `name` | `string` | The `dataKey` | All |
+| `stroke` | `string` | `"#3182bd"`, none for `Bar` | All |
+| `strokeWidth` | `number` | `1` | All |
+| `fill` | `string` | - | `Area`, `Bar` |
+| `fillOpacity` | `number` | `0.6` for `Area` | `Area`, `Bar` |
+| `stackId` | `string \| number` | - | `Area`, `Bar` |
+| `type` | `"linear" \| "natural" \| "monotone" \| "step" \| "stepBefore" \| "stepAfter"` | `"linear"` | `Area`, `Line` |
+| `dot` | `boolean`, the look of a `Dot`, or for `Line` a function that draws it | `true` for `Line` | `Area`, `Line` |
+| `activeDot` | `boolean`, or the look of a `Dot` | `true` | `Area`, `Line` |
+| `strokeOpacity`, `strokeDasharray` | `number`, `string` | - | `Line` |
+| `radius` | `number \| [number, number, number, number]` | `0` | `Bar` |
+| `barSize`, `maxBarSize` | `number` | - | `Bar` |
+| `shape` | `(props: BarShapeProps) => JSX.Element` | - | `Bar` |
+
+A `Cell` in a `Bar` gives one bar its own `fill`.
+
+### XAxis, YAxis
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | - |
+| `type` | `"category" \| "number"` | `"category"` for `XAxis`, `"number"` for `YAxis` |
+| `hide` | `boolean` | `false` |
+| `height`, for `XAxis` | `number` | `30` |
+| `width`, for `YAxis` | `number` | `60` |
+| `orientation` | `"bottom" \| "top"`, or `"left" \| "right"` | `"bottom"`, `"left"` |
+| `tickLine`, `axisLine` | `boolean` | `true` |
+| `tickMargin` | `number` | `2` |
+| `tickSize` | `number` | `6` |
+| `tickFormatter` | `(value, index: number) => string` | - |
+| `minTickGap` | `number` | `5` |
+| `interval` | `"preserveEnd" \| "preserveStartEnd"` | `"preserveEnd"` |
+| `reversed` | `boolean` | `false` |
+| `domain`, `ticks`, `tickCount`, for numbers | `[from, to]`, `number[]`, `number` | From the data |
+
+### CartesianGrid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `horizontal`, `vertical` | `boolean` | `true` |
+| `stroke` | `string` | `"#ccc"` |
+| `strokeDasharray` | `string` | - |
+
+### LabelList
+
+Goes into a series.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | The value of the series |
+| `position` | `"top" \| "bottom" \| "left" \| "right" \| "center"`, `"insideTop"` and so on | `"center"` |
+| `offset` | `number` | `5` |
+| `formatter` | `(value: string) => string` | - |
+| `fill`, `fontSize`, `class` | `string`, `number`, `string` | - |
+
+### PieChart, RadarChart, RadialBarChart
+
+Take every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Row[]`. A `Pie` has its own | - |
+| `margin` | `{ top?, right?, bottom?, left? }` | `5` on each side |
+| `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
+| `startAngle`, `endAngle` | `number` | A whole turn |
+| `barSize`, `barGap`, for `RadialBarChart` | `number` | -, `4` |
+| `aria-label` | `string` | The names of the series |
+
+### Pie
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Row[]`, fixed. Changing data go on `PieChart` | The data of the chart |
+| `dataKey`, `nameKey` | `string` | `"value"`, `"name"` |
+| `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
+| `startAngle`, `endAngle` | `number` | `0`, `360` |
+| `paddingAngle`, `cornerRadius` | `number` | `0` |
+| `activeIndex` | `number` | - |
+| `shape` | `(props: PieSectorShapeProps) => JSX.Element` | - |
+| `label` | `boolean \| (props: PieLabelProps) => JSX.Element` | `false` |
+| `labelLine` | `boolean` | `true` |
+| `stroke`, `strokeWidth`, `fill` | `string`, `number`, `string` | - |
+
+`Label` in a `Pie` or a `PolarRadiusAxis` writes into the middle. `Sector` is what a `shape` draws with.
+
+### Radar, RadialBar
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | - | Both |
+| `fill`, `stroke`, `strokeWidth` | `string`, `string`, `number` | - | Both |
+| `fillOpacity` | `number` | - | `Radar` |
+| `dot`, `activeDot` | `boolean`, or the look of a `Dot` | `false`, `true` | `Radar` |
+| `stackId` | `string \| number` | - | `RadialBar` |
+| `background` | `boolean \| { fill?: string }` | `false` | `RadialBar` |
+| `cornerRadius` | `number` | `0` | `RadialBar` |
+
+### PolarGrid, PolarAngleAxis, PolarRadiusAxis
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `gridType` | `"polygon" \| "circle"` | `"polygon"` | `PolarGrid` |
+| `radialLines` | `boolean` | `true` | `PolarGrid` |
+| `polarRadius`, `polarAngles` | `number[]` | From the data | `PolarGrid` |
+| `dataKey` | `string` | - | The axes |
+| `tick` | `boolean`, or for `PolarAngleAxis` a function that draws it | `true` | The axes |
+| `type` | `"category" \| "number"`. In a `RadialBarChart` the angle counts and the radius names, in a `RadarChart` the other way round | - | The axes |
+| `tickFormatter` | `(value, index: number) => string`. The value is a number with `type="number"`, or else a string | - | The axes |
+| `tickSize` | `number` | `8` | `PolarAngleAxis` |
+| `angle`, `orientation`, `tickCount`, `axisLine` | `number`, `"left" \| "middle" \| "right"`, `number`, `boolean` | `0`, `"right"`, `5`, `true` | `PolarRadiusAxis` |
+
+### ReferenceDot
+
+Marks a place in the chart: `x` is a value of the axis, `y` a number. It takes the look of a `Dot`: `r`, `fill`, `stroke`, `strokeWidth`, `fillOpacity` and `opacity`.
+
+### Dot, Rectangle
+
+What a function for `dot` or `shape` draws with. They take the SVG attributes in the names of Recharts, such as `fillOpacity`.

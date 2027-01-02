@@ -1,23 +1,50 @@
 {
   "source": "test/util/TickUtils.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 10, start: 0, end: 100 }')",
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 50, start: 0, end: 100 }')",
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 100, start: 0, end: 100 }')",
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 10, start: 0, end: 100 }')",
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 50, start: 0, end: 100 }')",
-    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 100, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 10, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 50, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 100, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 50, size: 101, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 10, size: 10000, start: 50, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 110, size: 10000, start: 50, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 101, start: 0, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 10, size: 10000, start: 50, end: 100 }')",
-    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 110, size: 10000, start: 50, end: 100 }')"
-  ]
+  "cases": {
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 10, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 50, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 100, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 10, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 50, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns true if tick is inside limits: ('{ sign: 0, position: 50, size: 100, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 10, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 50, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 100, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 50, size: 101, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 10, size: 10000, start: 50, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: 1, position: 110, size: 10000, start: 50, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 50, size: 101, start: 0, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 10, size: 10000, start: 50, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    },
+    "isVisible > is returns false if tick is outside limits: ('{ sign: -1, position: 110, size: 10000, start: 50, end: 100 }')": {
+      "excluded": "Calls isVisible, a function inside Recharts, by itself. There is no such function here. Which labels stand is decided in the stylesheet, and asserted under \"getTicks\" in a real browser."
+    }
+  }
 }

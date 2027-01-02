@@ -1,29 +1,7 @@
-# Left out: charts
+# What is left out of the charts
 
-Charts are not part of this port (owner, 2026-12-29). shadcn/ui has them: <https://ui.shadcn.com/charts/area> and <https://ui.shadcn.com/docs/components/chart>.
+The charts are part of the port: `chart`, the parts of `packages/ui/src/charts`, the 70 charts of the gallery, and the charts in the block, the boards and Sera.
 
-- The `chart` component, its docs page and its examples.
-- The 70 charts and the pages `/charts/*`.
-- `chart-example` in the preview of `/create`.
-- The chart section of the block `dashboard-01` and of the dashboard example, and the chart in the panel of a row.
-- The tests of `recharts`.
-
-Kept: the tokens `--chart-1` to `--chart-5`, since every theme has them, and the Chart Color of `/create`, which sets them and is part of a preset code.
-
-What was built before is on the branch `charts`.
-
-## Cards that held a chart
-
-| Card | Without it |
-| --- | --- |
-| `/create`, first board: Traffic channels | The three totals under the text |
-| Browser Share | The leading browser with its bar |
-| Sleep Report | The four values |
-| Visitors | The title and the change since last month |
-| Analytics | A line in SVG, as shadcn draws it on its home page |
-| `/create`, second board: Contribution History, Power Usage, Q2 Dividend Income | Bars of plain HTML, as shadcn draws them on its home page |
-| Savings Progress | The amount, a `Progress` and the share of the goal |
-| Stock Performance | The ticker field |
-| Yearly Activity | One row with its badge |
-| `/sera/`: Traffic Overview | Gone with its chart. Demographics has the whole row |
-| Home page: Analytics, Contribution History, Power Usage, Q2 Dividend Income | As in shadcn, whose home page never used the chart component |
+- **What shadcn/ui does not use of Recharts.** Scatter, funnel, sankey, treemap and sunburst charts, `Brush`, `ErrorBar`, `ReferenceLine`, `ReferenceArea`, `ZAxis`, charts that follow each other (`syncId`), event handlers on the parts of a chart, and the props that no chart of shadcn/ui names. `parity/tests/recharts` has the reason for each test of theirs.
+- **A `dataKey` that follows state.** It is fixed when the site is built. The docs show the way round it.
+- **The four cards of the home page** (Analytics, Contribution History, Power Usage, Q2 Dividend Income) are drawn by hand, as on the home page of shadcn/ui, which never used the chart component there.

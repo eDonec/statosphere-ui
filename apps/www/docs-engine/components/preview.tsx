@@ -26,8 +26,9 @@ function Stage({ name, align = "center", chromeLessOnMobile = false, previewClas
       data-align={align}
       data-chromeless={chromeLessOnMobile}
       class={[
-        "preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless]:h-auto data-[chromeless]:p-0 sm:data-[align=end]:items-end",
-        previewClassName?.includes("h-") ? undefined : "h-72",
+        "preview relative flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless]:h-auto data-[chromeless]:p-0 sm:data-[align=end]:items-end",
+        previewClassName?.includes("h-") ? undefined : "min-h-72",
+        /(^|\s)p-\d/.test(previewClassName ?? "") ? undefined : "p-10",
         previewClassName,
       ]}
     >

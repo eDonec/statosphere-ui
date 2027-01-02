@@ -1,45 +1,148 @@
 {
   "source": "test/cartesian/Line.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Line animation > with isAnimationActive={false} > should render the line without stroke-dasharray",
-    "Line animation > with isAnimationActive={false} > should render all the dots without animation",
-    "Line animation > with isAnimationActive={false} > should render all labels without animation",
-    "Line animation > with simple props > should start the line with fully generated path but 0 stroke-dasharray",
-    "Line animation > with simple props > should animate line left-to-right by continually extending the stroke-dasharray",
-    "Line animation > with simple props > should set the stroke-dasharray to 100, 100 when the animation is completed",
-    "Line animation > with simple props > should render all the dots without animation",
-    "Line animation > with simple props > should hide all labels until the animation is completed",
-    "Line animation > with simple props > should not move the path itself during the animation",
-    "Line animation > with stroke-dasharray prop > with isAnimationActive={false} > should render the line with stroke-dasharray",
-    "Line animation > with stroke-dasharray prop > with isAnimationActive={true} > should start the line with fully generated path but 0 stroke-dasharray",
-    "Line animation > with stroke-dasharray prop > with isAnimationActive={true} > should animate line left-to-right by continually extending the stroke-dasharray",
-    "Line animation > with <Legend /> sibling > should not move the path during the animation",
-    "Line animation > with <YAxis width=\"auto\" /> sibling > should not move the path during the animation",
-    "Line animation > when changing dataKey prop > interrupting the initial animation > should continue growing the line where it left off",
-    "Line animation > when changing dataKey prop > interrupting the initial animation > should hide labels during the animation",
-    "Line animation > when changing dataKey prop > interrupting the initial animation > should animate the line path",
-    "Line animation > when changing dataKey prop > interrupting the initial animation > should animate the dots",
-    "Line animation > when changing dataKey prop > interaction after initial animation completes > should keep the whole line visible during the animation",
-    "Line animation > when changing dataKey prop > interaction after initial animation completes > should hide labels during the animation",
-    "Line animation > when changing dataKey prop > interaction after initial animation completes > should animate the line path",
-    "Line animation > when changing dataKey prop > interaction after initial animation completes > should animate the dots",
-    "Line animation > when the Line has a key prop to force re-animation > should animate the line length from 0 to full length",
-    "Line animation > tests that change data array > interrupting the initial animation > should continue growing the line where it left off",
-    "Line animation > tests that change data array > interrupting the initial animation > should hide labels during the animation",
-    "Line animation > tests that change data array > interaction after initial animation completes > should keep the whole line visible during the animation",
-    "Line animation > tests that change data array > interaction after initial animation completes > should hide labels during the animation",
-    "Line animation > tests that change data array > interaction after initial animation completes > should animate the line path",
-    "Line animation > tests that change data array > interaction after initial animation completes > should animate the dots",
-    "Line animation > tests that add more elements to the data array > should keep the whole line visible during the animation",
-    "Line animation > tests that add more elements to the data array > should hide labels during the animation",
-    "Line animation > tests that add more elements to the data array > should animate the line path",
-    "Line animation > tests that add more elements to the data array > should add more dots and animate them",
-    "Line animation > when the line element hides during the animation > should not crash when the line hides during the animation",
-    "Line animation > when the line element hides during the animation > should restart the animation from the beginning when the line element appears again",
-    "Line animation > when strokeWidth changes during the animation (issue #6044) > should continue animation from current position when strokeWidth changes",
-    "Line animation > when strokeWidth changes during the animation (issue #6044) > should not reset animation progress when strokeWidth changes multiple times"
-  ]
+  "cases": {
+    "Line animation > with isAnimationActive={false} > should render the line without stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
+    "Line animation > with isAnimationActive={false} > should render all the dots without animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
+    "Line animation > with isAnimationActive={false} > should render all labels without animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
+    "Line animation > with simple props > should start the line with fully generated path but 0 stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with simple props > should animate line left-to-right by continually extending the stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with simple props > should set the stroke-dasharray to 100, 100 when the animation is completed": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with simple props > should render all the dots without animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > dots of a line stand from the start, and its labels wait for the end"
+    },
+    "Line animation > with simple props > should hide all labels until the animation is completed": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > dots of a line stand from the start, and its labels wait for the end"
+    },
+    "Line animation > with simple props > should not move the path itself during the animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with stroke-dasharray prop > with isAnimationActive={false} > should render the line with stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > nothing moves with reduced motion or on paper",
+      "difference": "The option isAnimationActive has no equal in a stylesheet. The reader's wish for less motion turns it off, and the finished chart is asserted."
+    },
+    "Line animation > with stroke-dasharray prop > with isAnimationActive={true} > should start the line with fully generated path but 0 stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with stroke-dasharray prop > with isAnimationActive={true} > should animate line left-to-right by continually extending the stroke-dasharray": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with <Legend /> sibling > should not move the path during the animation": {
+      "covered": "packages/ui/test/browser/chart-motion.test.ts > Chart animation > the line and the area are uncovered from left to right, and their path stays",
+      "difference": "Recharts lengthens the dashes of the line. Ours uncovers it with clip-path at the same pace, so a dashed line keeps its dashes."
+    },
+    "Line animation > with <YAxis width=\"auto\" /> sibling > should not move the path during the animation": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Line animation > when changing dataKey prop > interrupting the initial animation > should continue growing the line where it left off": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when changing dataKey prop > interrupting the initial animation > should hide labels during the animation": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when changing dataKey prop > interrupting the initial animation > should animate the line path": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when changing dataKey prop > interrupting the initial animation > should animate the dots": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when changing dataKey prop > interaction after initial animation completes > should keep the whole line visible during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > when changing dataKey prop > interaction after initial animation completes > should hide labels during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Recharts hides the labels until the line has arrived. Ours glide with it and stay to be read."
+    },
+    "Line animation > when changing dataKey prop > interaction after initial animation completes > should animate the line path": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > when changing dataKey prop > interaction after initial animation completes > should animate the dots": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+        "packages/ui/test/browser/chart-tooltip.test.ts > New data > Adds a tick and datapoint when adding values to data array in state"
+      ],
+      "difference": "The dots glide with the line. One that is new stands in its place at once."
+    },
+    "Line animation > when the Line has a key prop to force re-animation > should animate the line length from 0 to full length": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > tests that change data array > interrupting the initial animation > should continue growing the line where it left off": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > tests that change data array > interrupting the initial animation > should hide labels during the animation": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > tests that change data array > interaction after initial animation completes > should keep the whole line visible during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > tests that change data array > interaction after initial animation completes > should hide labels during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Recharts hides the labels until the line has arrived. Ours glide with it and stay to be read."
+    },
+    "Line animation > tests that change data array > interaction after initial animation completes > should animate the line path": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > tests that change data array > interaction after initial animation completes > should animate the dots": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+        "packages/ui/test/browser/chart-tooltip.test.ts > New data > Adds a tick and datapoint when adding values to data array in state"
+      ],
+      "difference": "The dots glide with the line. One that is new stands in its place at once."
+    },
+    "Line animation > tests that add more elements to the data array > should keep the whole line visible during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > tests that add more elements to the data array > should hide labels during the animation": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Recharts hides the labels until the line has arrived. Ours glide with it and stay to be read."
+    },
+    "Line animation > tests that add more elements to the data array > should animate the line path": {
+      "covered": "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+      "difference": "Engines that can move a path move it; the others put it in its new place at once."
+    },
+    "Line animation > tests that add more elements to the data array > should add more dots and animate them": {
+      "covered": [
+        "packages/ui/test/browser/chart.test.ts > Chart > new data move the curves, the labels and the tooltip",
+        "packages/ui/test/browser/chart-tooltip.test.ts > New data > Adds a tick and datapoint when adding values to data array in state"
+      ],
+      "difference": "The dots glide with the line. One that is new stands in its place at once."
+    },
+    "Line animation > when the line element hides during the animation > should not crash when the line hides during the animation": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when the line element hides during the animation > should restart the animation from the beginning when the line element appears again": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when strokeWidth changes during the animation (issue #6044) > should continue animation from current position when strokeWidth changes": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    },
+    "Line animation > when strokeWidth changes during the animation (issue #6044) > should not reset animation progress when strokeWidth changes multiple times": {
+      "excluded": "What React does when a part is taken out, put back or changed while it moves. The parts are fixed when the page is built, and how an interrupted transition goes on is up to CSS."
+    }
+  }
 }

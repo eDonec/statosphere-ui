@@ -3,8 +3,8 @@ import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@statosphere/u
 export default function AvatarWithBadge() {
   return (
     <Avatar>
-      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-      <AvatarFallback>CN</AvatarFallback>
+      <AvatarImage src="/avatars/amira.svg" alt="@amira" />
+      <AvatarFallback>AH</AvatarFallback>
       <AvatarBadge class="bg-green-600 dark:bg-green-800" />
     </Avatar>
   );

@@ -1,0 +1,84 @@
+---
+title: January 2027 - Version 0.2.0
+description: Charts, without React and without Recharts.
+date: 2027-01-02
+---
+
+Version 0.2.0 has [Chart](/docs/components/chart), and [the 70 charts](/charts/area/) of shadcn/ui: area, bar, line, pie, radar and radial charts, and tooltips.
+
+The parts have the names and the props of Recharts, as far as these charts use them. The code is our own. The build draws the chart, so it is in the page before a script runs. A script comes for the tooltip, and for a chart whose data changes in the browser.
+
+### Add a chart
+
+With the CLI:
+
+```bash
+npx @statosphere/ui-cli@latest add chart
+```
+
+A chart of the gallery comes with all that it needs:
+
+```bash
+npx @statosphere/ui-cli@latest add chart-area-interactive
+```
+
+With the npm package, import from `@statosphere/ui/chart` and `@statosphere/ui/charts`. In a site that you have, [update](#update-a-site-of-the-npm-package) first.
+
+### What is different from shadcn/ui
+
+- `dataKey` is fixed when the site is built. For a chart where the visitor chooses the series, change the data.
+- The `formatter` of the tooltip gets one object in place of five arguments.
+- The data of a pie go on `PieChart` when they change in the browser.
+- Gradients go into `Defs`, with an `id` from `$id()`.
+
+[The docs](/docs/components/chart#differences-from-shadcnui) show each of them.
+
+### Also with charts now
+
+- The block `dashboard-01` has its charts. `add dashboard-01 --diff` shows what changes in a copy that you have.
+- The boards of [create](/create) and the page of [Sera](/sera) have theirs.
+- The CLI, the MCP server and the [skill](/docs/skills) find the charts and add them.
+
+### Update a site of the npm package
+
+Both packages need StatoSphere 0.12.2 or later. With 0.12.0 or an older one, some charts do not build or do not work.
+
+```bash
+npm install statosphere@^0.12.2 @statosphere/ui@^0.2.0
+```
+
+Name the version of `@statosphere/ui`: `npm update` stays below 0.2.0. There is nothing to change in your code.
+
+### Update a site made with the CLI
+
+```bash
+npm install statosphere@^0.12.2 @statosphere/ui-cli@^0.2.0
+```
+
+Then add the components below again, for the fixes that follow. Name only those that you use:
+
+```bash
+npx @statosphere/ui-cli@latest add alert-dialog combobox command context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu popover scroll-area select sheet sidebar tooltip --overwrite
+```
+
+<Callout icon="warning">
+  `--overwrite` replaces the changes that you made in these files. `add select --diff` shows them first, and writes nothing.
+</Callout>
+
+### Fixed in the components
+
+- **Dialogs from a menu:** in WebKit, the engine of Safari, a dialog that an item of a menu opens can be used. Before, the menu could stay in the way. When the dialog closes, the focus goes back to where it was, in every browser.
+- **Submenus:** in WebKit, a submenu stays beside its trigger when there is little room. Before, it could lie over it.
+- **Select:** in Firefox, choosing an option in a Popover no longer leaves the focus in the wrong place.
+- **Popover:** one that is opened through a `handle` from inside another one no longer closes both.
+- **Tooltip, Hover Card:** they stay closed when the pointer was on the trigger before the script of the page had started, and leaves at once.
+- **Scroll Area:** in Firefox, its bar hides when such a pointer leaves.
+
+### Fixed in the CLI
+
+- With pnpm 11 and later, `init` and `add` finish when pnpm did not run a build script, and say [how to allow it](/docs/installation#if-pnpm-did-not-run-a-build-script). Before, they stopped half way.
+- `view` and `search --json` print a long answer whole when another program reads it.
+
+### Website
+
+- [The benchmark](/#benchmark) left out the data that the build writes into a page for its script. It counts them now. The Calendar of 0.1.2 loads 507 bytes more script (gzip) than we said. No other component had such data.

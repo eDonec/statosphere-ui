@@ -1,6 +1,6 @@
 import { PlusIcon } from "@statosphere/ui/icons/lucide";
 
-import { Avatar, AvatarFallback } from "@statosphere/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
 import { Button } from "@statosphere/ui/button";
 import {
   Item,
@@ -15,16 +15,19 @@ import {
 
 const people = [
   {
-    username: "olivia",
-    email: "olivia@example.com",
+    username: "amira",
+    avatar: "/avatars/amira.svg",
+    email: "amira@example.com",
   },
   {
-    username: "liam",
-    email: "liam@example.com",
+    username: "jonas",
+    avatar: "/avatars/jonas.svg",
+    email: "jonas@example.com",
   },
   {
-    username: "noor",
-    email: "noor@example.com",
+    username: "mei",
+    avatar: "/avatars/mei.svg",
+    email: "mei@example.com",
   },
 ];
 
@@ -35,6 +38,7 @@ export default function ItemGroupExample() {
         <Item key={person.username} variant="outline">
           <ItemMedia>
             <Avatar>
+              <AvatarImage src={person.avatar} alt="" class="grayscale" />
               <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
             </Avatar>
           </ItemMedia>

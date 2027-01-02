@@ -2,7 +2,7 @@ import { tabbables } from "../lib/tabbable";
 import { meet } from "./meet";
 import { resized } from "./place";
 import { clickedOutside, opener, reflect } from "./popup";
-import { seen, triggersOf, whileOpen } from "./while-open";
+import { around, seen, triggersOf, whileOpen } from "./while-open";
 
 export default (popup: HTMLElement) => {
   const stop = new AbortController();
@@ -91,7 +91,7 @@ export default (popup: HTMLElement) => {
         const parts = [popup, ...triggers()];
         if (!(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
         if (popup.contains(target as Node)) within = false;
-        if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
+        if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget)) || around(relatedTarget as Element).has(popup)) return;
         left = true;
         dismiss();
         left = false;

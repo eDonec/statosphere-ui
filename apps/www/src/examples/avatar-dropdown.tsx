@@ -14,8 +14,8 @@ export default function AvatarDropdown() {
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon" class="rounded-full" />}>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="/avatars/amira.svg" alt="Amira Haddad" />
+          <AvatarFallback>AH</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent class="w-32">

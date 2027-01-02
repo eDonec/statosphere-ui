@@ -1,9 +1,9 @@
 {
   "source": "test/component/Cell.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Cell /> > Render empty dom"
-  ]
+  "cases": {
+    "<Cell /> > Render empty dom": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > a bar below zero hangs from the line of zero, with its corners turned and the look of its cell",
+      "difference": "Cell draws nothing by itself. It gives its look to the bar."
+    }
+  }
 }

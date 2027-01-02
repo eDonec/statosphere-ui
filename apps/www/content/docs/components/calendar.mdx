@@ -3,7 +3,7 @@ title: Calendar
 description: A calendar component that allows users to select a date or a range of dates.
 ---
 
-<ComponentPreview name="calendar-demo" previewClassName="h-96" />
+<ComponentPreview name="calendar-demo" previewClassName="min-h-96" />
 
 ## Installation
 
@@ -57,7 +57,7 @@ Set `calendar` to `"persian"`, `"islamic-umalqura"` or another calendar that [`I
 <Calendar mode="single" calendar="persian" numerals="arabext" locale="fa-IR" dir="rtl" />
 ```
 
-<ComponentPreview name="calendar-hijri" title="Persian / Hijri / Jalali Calendar" previewClassName="h-[400px]" />
+<ComponentPreview name="calendar-hijri" title="Persian / Hijri / Jalali Calendar" previewClassName="min-h-[400px]" />
 
 ## Selected Date (With TimeZone)
 
@@ -71,35 +71,35 @@ A selected date never moves with the time zone, because it holds none. Only toda
 
 A basic calendar component. We used `class="rounded-lg border"` to style the calendar.
 
-<ComponentPreview name="calendar-basic" previewClassName="h-96" />
+<ComponentPreview name="calendar-basic" previewClassName="min-h-96" />
 
 ## Range Calendar
 
 Use the `mode="range"` prop to enable range selection.
 
-<ComponentPreview name="calendar-range" previewClassName="h-[36rem] md:h-96" />
+<ComponentPreview name="calendar-range" previewClassName="min-h-[36rem] md:min-h-96" />
 
 ## Month and Year Selector
 
 Use `captionLayout="dropdown"` to show month and year dropdowns.
 
-<ComponentPreview name="calendar-caption" previewClassName="h-96" />
+<ComponentPreview name="calendar-caption" previewClassName="min-h-96" />
 
 ## Presets
 
-<ComponentPreview name="calendar-presets" previewClassName="h-[650px]" />
+<ComponentPreview name="calendar-presets" previewClassName="min-h-[650px]" />
 
 ## Date and Time Picker
 
-<ComponentPreview name="calendar-time" previewClassName="h-[600px]" />
+<ComponentPreview name="calendar-time" previewClassName="min-h-[600px]" />
 
 ## Booked dates
 
-<ComponentPreview name="calendar-booked-dates" previewClassName="h-96" />
+<ComponentPreview name="calendar-booked-dates" previewClassName="min-h-96" />
 
 ## Custom Cell Size
 
-<ComponentPreview name="calendar-custom-days" title="Custom Cell Size" className="**:[.preview]:h-[560px]" />
+<ComponentPreview name="calendar-custom-days" title="Custom Cell Size" className="**:[.preview]:min-h-[560px]" />
 
 You can customize the size of calendar cells using the `--cell-size` CSS variable. You can also make it responsive by using breakpoint-specific values:
 
@@ -179,7 +179,7 @@ The functions are `formatMonthCaption`, `formatDay`, `formatWeekdayName`, `forma
 
 Use `showWeekNumber` to show week numbers.
 
-<ComponentPreview name="calendar-week-numbers" previewClassName="h-96" />
+<ComponentPreview name="calendar-week-numbers" previewClassName="min-h-96" />
 
 ## RTL
 
@@ -187,7 +187,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
 
-<ComponentPreview name="calendar-rtl" direction="rtl" previewClassName="h-96" />
+<ComponentPreview name="calendar-rtl" direction="rtl" previewClassName="min-h-96" />
 
 Pass the `locale` and the `dir`. The names of the months and days come from the browser, so there is no locale to import:
 

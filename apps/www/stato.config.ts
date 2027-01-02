@@ -9,7 +9,6 @@ export default defineConfig({
   site,
   links: "error",
   speculation: true,
-  csp: { "img-src": "'self' data: https://github.com https://avatars.githubusercontent.com https://avatar.vercel.sh https://images.unsplash.com" },
   budgets: { component: 4096 },
   redirects: { ...docsRedirects("content/docs"), "/themes/": "/create/" },
   esbuildPlugins: [

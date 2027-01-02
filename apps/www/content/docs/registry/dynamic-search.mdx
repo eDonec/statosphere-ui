@@ -24,7 +24,7 @@ npx @statosphere/ui-cli@latest search @acme --query button --limit 50
 ```
 
 ```txt
-GET https://acme.com/r/registry.json?q=button&limit=50&offset=0
+GET https://acme.example.com/r/registry.json?q=button&limit=50&offset=0
 ```
 
 What happens next depends on your registry:
@@ -63,7 +63,7 @@ object:
 ```json title="registry.json?q=button&limit=2"
 {
   "name": "acme",
-  "homepage": "https://acme.com",
+  "homepage": "https://acme.example.com",
   "items": [
     {
       "name": "button",
@@ -116,7 +116,7 @@ export async function GET(request: Request) {
 
   return Response.json({
     name: "acme",
-    homepage: "https://acme.com",
+    homepage: "https://acme.example.com",
     items,
     pagination: {
       total,
@@ -184,7 +184,7 @@ export async function GET(request: Request) {
 Test your dynamic registry with `curl`:
 
 ```bash
-curl "https://acme.com/r/registry.json?q=button&limit=10"
+curl "https://acme.example.com/r/registry.json?q=button&limit=10"
 ```
 
 Then verify with the CLI:

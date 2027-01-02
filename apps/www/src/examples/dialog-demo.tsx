@@ -31,11 +31,11 @@ export default function DialogDemo() {
           <FieldGroup>
             <Field>
               <Label for="name-1">Name</Label>
-              <Input id="name-1" name="name" value="Pedro Duarte" />
+              <Input id="name-1" name="name" value="Diego Morales" />
             </Field>
             <Field>
               <Label for="username-1">Username</Label>
-              <Input id="username-1" name="username" value="@peduarte" />
+              <Input id="username-1" name="username" value="@diego" />
             </Field>
           </FieldGroup>
           <DialogFooter>

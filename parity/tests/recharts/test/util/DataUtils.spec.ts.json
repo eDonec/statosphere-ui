@@ -1,70 +1,191 @@
 {
   "source": "test/util/DataUtils.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "mathSign > (0)",
-    "mathSign > (-0)",
-    "mathSign > (100)",
-    "mathSign > (-100)",
-    "is functions > isPercent > should return true with input 0%",
-    "is functions > isPercent > should return true with input 10%",
-    "is functions > isPercent > should return false with input 0",
-    "is functions > isPercent > should return true with input %",
-    "is functions > isPercent > should return false with input %%",
-    "is functions > isPercent > should return false with input 0%%",
-    "is functions > isNumber > should return true with input 0",
-    "is functions > isNumber > should return false with input 0",
-    "is functions > isNumber > should return false with input {}",
-    "is functions > isNumber > should return false with input []",
-    "is functions > isNumber > should allow type refinement",
-    "is functions > isNumOrStr > should return true with input 0",
-    "is functions > isNumOrStr > should return true with input 0 (2)",
-    "is functions > isNumOrStr > should return false with input {}",
-    "is functions > isNumOrStr > should return false with input []",
-    "uniqueId > should return unique ID independent of prefix",
-    "getPercentValue > getPercentValue(\"25%\", 1) should return 0.25",
-    "getPercentValue > getPercentValue(\"25%\", \"a\") should return 0",
-    "getPercentValue > getPercentValue(1)) should return 1",
-    "getPercentValue > getPercentValue(\"120%\", 100)) should return 120",
-    "getPercentValue > getPercentValue(\"120%\", 100, 0, true)) should return 100",
-    "getPercentValue > should return defaultValue if percent is neither number not string",
-    "hasDuplicate > of an object should return false when input value is not an array",
-    "hasDuplicate > of [12, 12] should return true",
-    "hasDuplicate > [\"12\", 12] should return true due to implicit cast",
-    "hasDuplicate > [1, 12] should return false",
-    "interpolate > should return a number when called with two numbers",
-    "interpolate > should return second number if the first is null",
-    "interpolate > should return null if second number is null",
-    "findEntryInArray > should work with string key",
-    "findEntryInArray > should work with string keypath",
-    "findEntryInArray > should work with simple function",
-    "findEntryInArray > should return undefined if first argument is null or undefined or empty array",
-    "getLinearRegression > should throw an error when null is supplied",
-    "getLinearRegression > should return nonsense object when an empty array is supplied",
-    "getLinearRegression > should return a linear progression with supplied data",
-    "getLinearRegression > should return a linear progression without cx or cy in data",
-    "getLinearRegression > should return a linear progression with only cy",
-    "isNullish > should return true when value is null",
-    "isNullish > should return true when value is undefined",
-    "isNullish > should return false when value is not null or undefined",
-    "isNotNil > should return false when value is null",
-    "isNotNil > should return false when value is undefined",
-    "isNotNil > should return true when value is not null or undefined",
-    "isNotNil > should allow type refinement",
-    "noop > should return undefined",
-    "noop > should be callable without errors",
-    "noop > should be usable as a placeholder callback",
-    "upperFirst > should return null when value is null",
-    "upperFirst > should return undefined when value is undefined",
-    "upperFirst > should return empty string when value is empty string",
-    "upperFirst > should return the string with the first letter uppercased",
-    "isNan > should return true when value is NaN",
-    "isNan > should return false when value is undefined",
-    "isNan > should return false when value is null",
-    "isNan > should return false when value is empty string",
-    "isNan > should return false when value is \"0\"",
-    "isNan > should return false when value is a number"
-  ]
+  "cases": {
+    "mathSign > (0)": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "mathSign > (-0)": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "mathSign > (100)": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "mathSign > (-100)": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return true with input 0%": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return true with input 10%": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return false with input 0": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return true with input %": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return false with input %%": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isPercent > should return false with input 0%%": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumber > should return true with input 0": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumber > should return false with input 0": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumber > should return false with input {}": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumber > should return false with input []": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumber > should allow type refinement": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumOrStr > should return true with input 0": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumOrStr > should return true with input 0 (2)": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumOrStr > should return false with input {}": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "is functions > isNumOrStr > should return false with input []": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "uniqueId > should return unique ID independent of prefix": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > getPercentValue(\"25%\", 1) should return 0.25": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > getPercentValue(\"25%\", \"a\") should return 0": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > getPercentValue(1)) should return 1": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > getPercentValue(\"120%\", 100)) should return 120": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > getPercentValue(\"120%\", 100, 0, true)) should return 100": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getPercentValue > should return defaultValue if percent is neither number not string": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "hasDuplicate > of an object should return false when input value is not an array": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "hasDuplicate > of [12, 12] should return true": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "hasDuplicate > [\"12\", 12] should return true due to implicit cast": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "hasDuplicate > [1, 12] should return false": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "interpolate > should return a number when called with two numbers": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "interpolate > should return second number if the first is null": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "interpolate > should return null if second number is null": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "findEntryInArray > should work with string key": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "findEntryInArray > should work with string keypath": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "findEntryInArray > should work with simple function": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "findEntryInArray > should return undefined if first argument is null or undefined or empty array": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getLinearRegression > should throw an error when null is supplied": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getLinearRegression > should return nonsense object when an empty array is supplied": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getLinearRegression > should return a linear progression with supplied data": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "getLinearRegression > should return a linear progression without cx or cy in data": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "getLinearRegression > should return a linear progression with only cy": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNullish > should return true when value is null": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNullish > should return true when value is undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNullish > should return false when value is not null or undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNotNil > should return false when value is null": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNotNil > should return false when value is undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNotNil > should return true when value is not null or undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNotNil > should allow type refinement": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "noop > should return undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "noop > should be callable without errors": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "noop > should be usable as a placeholder callback": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "upperFirst > should return null when value is null": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "upperFirst > should return undefined when value is undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "upperFirst > should return empty string when value is empty string": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "upperFirst > should return the string with the first letter uppercased": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return true when value is NaN": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return false when value is undefined": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return false when value is null": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return false when value is empty string": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return false when value is \"0\"": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    },
+    "isNan > should return false when value is a number": {
+      "excluded": "Calls a small helper of DataUtils, a function inside Recharts, by itself. There is no such function here. TypeScript and the language itself do its work, and the values that reach the page are asserted in \"Chart geometry\"."
+    }
+  }
 }

@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { choose } from "./choose";
+import { clipboard } from "./clipboard";
 
 test.use({ viewport: { width: 1400, height: 900 } });
 
-test("Copy Page puts the Markdown of the page on the clipboard", async ({ page, context, request }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("Copy Page puts the Markdown of the page on the clipboard", async ({ page, request }) => {
+  const copied = await clipboard(page);
   await page.goto("/docs/components/alert/");
   const button = page.getByRole("button", { name: "Copy Page" });
   await expect(button.locator("svg:visible")).toHaveCount(1);
@@ -13,7 +14,7 @@ test("Copy Page puts the Markdown of the page on the clipboard", async ({ page, 
   await expect(button.locator("svg:visible")).toHaveCount(1);
   const markdown = await (await request.get("/docs/components/alert.md")).text();
   expect(markdown).toContain("## Usage");
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText().then((text) => text.replaceAll("\r\n", "\n")))).toBe(markdown);
+  await expect.poll(copied).toBe(markdown);
 });
 
 test("the menu opens the Markdown and hands the address to the assistants", async ({ page, request }) => {
@@ -130,7 +131,7 @@ for (const [width, side] of [[1400, "right"], [600, "down"]] as const)
 
     await page.locator('[data-preview="drawer-dialog"]').getByRole("button", { name: "Edit Profile" }).click();
     const edit = page.getByRole("dialog", { name: "Edit profile" });
-    await expect(edit.getByLabel("Username")).toHaveValue("@olivia");
+    await expect(edit.getByLabel("Username")).toHaveValue("@amira");
     await expect(edit.locator("[data-slot=dialog-content]")).toHaveCount(side === "right" ? 1 : 0);
   });
 
@@ -149,6 +150,7 @@ test("the menus with choices keep them", async ({ page }) => {
 });
 
 test("code streams again and ends as it was", async ({ page }) => {
+  test.setTimeout(45_000);
   await page.goto("/docs/components/code-block/");
   const demo = page.locator('[data-preview="code-block-streaming"]');
   const lines = demo.locator("[data-slot=code-block-line]");

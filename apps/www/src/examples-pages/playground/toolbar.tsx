@@ -86,7 +86,7 @@ export const Save = () => (
 );
 
 const settings = [
-  { name: "model", value: '"davinci"', look: "text-green-300" },
+  { name: "model", value: '"atlas-large"', look: "text-green-300" },
   { name: "prompt", value: '""', look: "text-amber-300" },
   { name: "temperature", value: "0.9", look: "text-amber-300" },
   { name: "max_tokens", value: "5", look: "text-amber-300" },
@@ -111,14 +111,14 @@ export const ViewCode = () => (
                 <span class="text-sky-300">import</span> os
               </span>
               <span>
-                <span class="text-sky-300">import</span> openai
+                <span class="text-sky-300">import</span> acme
               </span>
               <span />
               <span>
-                openai.api_key = os.getenv(<span class="text-green-300">"OPENAI_API_KEY"</span>)
+                acme.api_key = os.getenv(<span class="text-green-300">"ACME_API_KEY"</span>)
               </span>
               <span />
-              <span>response = openai.Completion.create(</span>
+              <span>response = acme.Completion.create(</span>
               {settings.map(({ name, value, look }) => (
                 <span>
                   {`  ${name}=`}
@@ -137,7 +137,7 @@ export const ViewCode = () => (
   </Dialog>
 );
 
-const address = "https://platform.openai.com/playground/p/7bbKYQvsVkNmVb8NGcdUOLae?model=text-davinci-003";
+const address = "https://acme.example.com/playground/p/7bbKYQvsVkNmVb8NGcdUOLae?model=atlas-large";
 
 export const Share = () => (
   <Popover>
@@ -145,7 +145,7 @@ export const Share = () => (
     <PopoverContent align="end" class="flex w-[520px] flex-col gap-4">
       <div class="flex flex-col gap-1 text-center sm:text-start">
         <h3 class="text-lg font-semibold">Share preset</h3>
-        <p class="text-sm text-muted-foreground">Anyone who has this link and an OpenAI account will be able to view this.</p>
+        <p class="text-sm text-muted-foreground">Anyone who has this link and an Acme account will be able to view this.</p>
       </div>
       <div class="relative flex-1">
         <Label for="link" class="sr-only">
@@ -167,7 +167,7 @@ const FilterDialog = () => (
       <DialogHeader>
         <DialogTitle>Content filter preferences</DialogTitle>
         <DialogDescription>
-          The content filter flags text that may violate our content policy. It's powered by our moderation endpoint which is free to use to moderate your OpenAI API
+          The content filter flags text that may violate our content policy. It's powered by our moderation endpoint which is free to use to moderate your Acme API
           traffic. Learn more.
         </DialogDescription>
       </DialogHeader>

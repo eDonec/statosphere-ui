@@ -1,3 +1,5 @@
+import { Bar, BarChart, CartesianGrid, XAxis } from "@statosphere/ui/charts"
+
 import { Button } from "@statosphere/ui/button"
 import {
   Card,
@@ -7,6 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 
 const barChartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -16,6 +26,17 @@ const barChartData = [
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
 ]
+
+const barChartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "var(--chart-1)",
+  },
+  mobile: {
+    label: "Mobile",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
 
 const desktopTotal = barChartData.reduce((sum, item) => sum + item.desktop, 0)
 const mobileTotal = barChartData.reduce((sum, item) => sum + item.mobile, 0)
@@ -34,7 +55,41 @@ export function BarChartCard() {
           volume and mix across platforms and devices at a glance.
         </CardDescription>
       </CardHeader>
-      <CardContent class="pt-0">
+      <CardContent class="flex flex-col gap-4 pt-0">
+        <ChartContainer
+          config={barChartConfig}
+          class="max-h-[180px] w-full style-lyra:**:[rect]:[clip-path:none]! style-sera:**:[rect]:[clip-path:none]!"
+        >
+          <BarChart
+            accessibilityLayer
+            data={barChartData}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+          >
+            <CartesianGrid vertical={false} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              tickMargin={8}
+              axisLine={false}
+              tickFormatter={(value) => String(value).slice(0, 3)}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dashed" />}
+            />
+            <ChartLegend content={<ChartLegendContent />} />
+            <Bar
+              dataKey="desktop"
+              fill="var(--color-desktop)"
+              radius={[6, 6, 0, 0]}
+            />
+            <Bar
+              dataKey="mobile"
+              fill="var(--color-mobile)"
+              radius={[6, 6, 0, 0]}
+            />
+          </BarChart>
+        </ChartContainer>
         <div class="grid w-full grid-cols-3 divide-x divide-border/60">
           <div class="px-2 text-center">
             <div class="text-[0.65rem] text-muted-foreground uppercase">

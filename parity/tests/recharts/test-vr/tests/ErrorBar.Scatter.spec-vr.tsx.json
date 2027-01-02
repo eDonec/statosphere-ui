@@ -1,42 +1,107 @@
 {
   "source": "test-vr/tests/ErrorBar.Scatter.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ComposedChart + implicit direction + root data",
-    "ComposedChart + explicit direction + root data",
-    "ComposedChart + implicit direction + item data",
-    "ComposedChart + explicit direction + item data",
-    "ComposedChart + numeric XAxis + implicit direction + root data",
-    "ComposedChart + numeric XAxis + explicit direction + root data",
-    "ScatterChart + implicit direction + root data",
-    "ScatterChart + explicit direction + root data",
-    "ScatterChart + implicit direction + item data",
-    "ScatterChart + explicit direction + item data",
-    "ScatterChart + numeric XAxis + implicit direction + root data",
-    "ScatterChart + numeric XAxis + explicit direction + root data",
-    "ScatterChart + numeric XAxis + explicit direction + item data",
-    "ScatterChart + numeric XAxis + implicit direction + item data",
-    "ComposedChart vertical + implicit direction + root data",
-    "ComposedChart vertical + explicit direction + root data",
-    "ComposedChart vertical + implicit direction + item data",
-    "ComposedChart vertical + explicit direction + item data",
-    "ComposedChart vertical + both directions + root data",
-    "ComposedChart vertical + both directions + item data",
-    "ScatterChart vertical + implicit direction + root data",
-    "ScatterChart vertical + explicit direction + root data",
-    "ScatterChart vertical + implicit direction + item data",
-    "ScatterChart vertical + explicit direction + item data",
-    "ScatterChart vertical + both directions + root data",
-    "ScatterChart vertical + both directions + item data",
-    "ComposedChart vertical + numeric YAxis + both directions + root data",
-    "ComposedChart vertical + numeric YAxis + both directions + item data",
-    "ScatterChart vertical + numeric YAxis + both directions + root data",
-    "ScatterChart vertical + numeric YAxis + both directions + item data",
-    "ComposedChart vertical + numeric YAxis + implicit direction + root data",
-    "ComposedChart vertical + numeric YAxis + implicit direction + item data",
-    "ScatterChart vertical + numeric YAxis + implicit direction + root data",
-    "ScatterChart vertical + numeric YAxis + implicit direction + item data"
-  ]
+  "cases": {
+    "ComposedChart + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart + explicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart + numeric XAxis + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart + numeric XAxis + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + explicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + numeric XAxis + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + numeric XAxis + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + numeric XAxis + explicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart + numeric XAxis + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + explicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + both directions + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + both directions + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + explicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + explicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + both directions + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + both directions + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + numeric YAxis + both directions + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + numeric YAxis + both directions + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + numeric YAxis + both directions + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + numeric YAxis + both directions + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + numeric YAxis + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ComposedChart vertical + numeric YAxis + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + numeric YAxis + implicit direction + root data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "ScatterChart vertical + numeric YAxis + implicit direction + item data": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

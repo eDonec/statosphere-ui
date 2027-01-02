@@ -1,17 +1,39 @@
 {
   "source": "test/state/selectors/selectStackGroups.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectStackGroups > should return undefined when called out of Recharts context",
-    "selectStackGroups > should return {} when called with initial state",
-    "selectStackGroups > should return empty object in an empty BarChart",
-    "selectStackGroups > should return object keyed by stack IDs, with bar settings and stacked data",
-    "selectStackGroups > should return empty object for Bars without stackId",
-    "selectStackGroups > when items in chart get hidden and then displayed again > on initial render > should select two graphical items in stack group in the DOM insertion order",
-    "selectStackGroups > when items in chart get hidden and then displayed again > after hiding one item and displaying it again > should keep the order of graphical items in stack group",
-    "selectStackGroups > reverseStackOrder > should reverse the order of graphical items and stacked data when reverseStackOrder is true",
-    "selectStackGroups > reverseStackOrder > should maintain original order when reverseStackOrder is false"
-  ]
+  "cases": {
+    "selectStackGroups > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectStackGroups > should return {} when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectStackGroups > should return empty object in an empty BarChart": {
+      "excluded": "Reads the stacks of a chart that has none from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectStackGroups > should return object keyed by stack IDs, with bar settings and stacked data": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart"
+      ],
+      "difference": "Recharts reads its store. The sums and the bars are asserted."
+    },
+    "selectStackGroups > should return empty object for Bars without stackId": {
+      "excluded": "Reads the stacks of a chart that has none from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectStackGroups > when items in chart get hidden and then displayed again > on initial render > should select two graphical items in stack group in the DOM insertion order": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "selectStackGroups > when items in chart get hidden and then displayed again > after hiding one item and displaying it again > should keep the order of graphical items in stack group": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "selectStackGroups > reverseStackOrder > should reverse the order of graphical items and stacked data when reverseStackOrder is true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectStackGroups > reverseStackOrder > should maintain original order when reverseStackOrder is false": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > should stack numerical data with offset: none",
+        "packages/ui/test/browser/chart.test.ts > Chart > a stacked bar stands on the one below"
+      ]
+    }
+  }
 }

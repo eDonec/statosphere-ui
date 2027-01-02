@@ -1,3 +1,4 @@
+import { hold } from "./hold";
 import { flip } from "./place";
 import { nameOf, triggersOf, whileOpen } from "./while-open";
 
@@ -34,7 +35,9 @@ export function reflect(popup: HTMLElement, open: boolean, first?: Element): voi
   const triggers = [...triggersOf(popup)];
   const now = triggers.find((trigger) => follows(popup, trigger));
   const placed = open && !("over" in popup.dataset);
-  flip(popup, placed, first ?? now ?? triggers[0]);
+  const from = first ?? now ?? triggers[0];
+  hold(popup, open, from);
+  flip(popup, placed, from);
   shrink(popup, placed);
   for (const trigger of triggers) {
     const on = open && (!now || trigger === now);

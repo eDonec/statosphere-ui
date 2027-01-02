@@ -114,8 +114,18 @@ The header and the footer are the starter's too. Take them out, or write `text-m
 pnpm does not take a version that is younger than a day while an older one fits. On the day of a release, a site from `create-stato-site` can therefore start with the StatoSphere before it, and `init` stops and says that `@statosphere/ui` needs a later one. `@latest` does not help there. Name the version, in the folder of the site, and run `init` again:
 
 ```bash
-pnpm add "statosphere@^0.12.0"
+pnpm add "statosphere@^0.12.2"
 ```
+
+### If pnpm did not run a build script
+
+StatoSphere builds with esbuild, and esbuild has a build script. pnpm 11 and later do not run such a script until you allow it, and end the install with `ERR_PNPM_IGNORED_BUILDS`. The packages are installed all the same. A site from `create-stato-site` or from `init --name` allows esbuild from the start. In another site, choose once:
+
+```bash
+pnpm approve-builds
+```
+
+`init` and `add` finish their work in such a site, and name the packages that wait for your choice.
 
 ### By hand
 

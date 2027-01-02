@@ -1,13 +1,20 @@
 {
   "source": "test/shape/Dot.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Dot /> > Render 1 circle in simple Dot",
-    "<Dot /> > Don't Render any circle when cx is invalid",
-    "<Dot /> > Don't Render any circle when cy is invalid",
-    "<Dot /> > Don't Render any circle when r is invalid",
-    "<Dot /> > does not pass event handler props to circle"
-  ]
+  "cases": {
+    "<Dot /> > Render 1 circle in simple Dot": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 dots when dot = true"
+    },
+    "<Dot /> > Don't Render any circle when cx is invalid": {
+      "excluded": "A bare Dot whose place or radius is no number. The types refuse it, and a row without value has no dot, which \"Render two paths when connectNulls is false\" asserts."
+    },
+    "<Dot /> > Don't Render any circle when cy is invalid": {
+      "excluded": "A bare Dot whose place or radius is no number. The types refuse it, and a row without value has no dot, which \"Render two paths when connectNulls is false\" asserts."
+    },
+    "<Dot /> > Don't Render any circle when r is invalid": {
+      "excluded": "A bare Dot whose place or radius is no number. The types refuse it, and a row without value has no dot, which \"Render two paths when connectNulls is false\" asserts."
+    },
+    "<Dot /> > does not pass event handler props to circle": {
+      "excluded": "Event handlers on chart elements, never used."
+    }
+  }
 }

@@ -1,10 +1,11 @@
 {
   "source": "test/util/CartesianUtils/rectWithPoints.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "rectWithPoints > should convert two points into a starting point + width + height",
-    "rectWithPoints > should convert rectangles with negative coordinates"
-  ]
+  "cases": {
+    "rectWithPoints > should convert two points into a starting point + width + height": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "rectWithPoints > should convert rectangles with negative coordinates": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    }
+  }
 }

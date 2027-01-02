@@ -1,27 +1,62 @@
 {
   "source": "test/util/round.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "round > should round a number to default precision of 4",
-    "round > should round a number to specified precision",
-    "round > should handle negative numbers",
-    "round > should convert -0 to 0",
-    "round > should handle zero",
-    "round > should handle integers",
-    "round > should handle very small numbers",
-    "round > should handle very large numbers",
-    "round > should handle edge case rounding",
-    "roundTemplateLiteral > should round values in template literal",
-    "roundTemplateLiteral > should handle template with no values",
-    "roundTemplateLiteral > should handle template with single value",
-    "roundTemplateLiteral > should handle negative values",
-    "roundTemplateLiteral > should handle zero values",
-    "roundTemplateLiteral > should handle integers",
-    "roundTemplateLiteral > should handle SVG path with multiple commands",
-    "roundTemplateLiteral > should handle empty string parts",
-    "roundTemplateLiteral > should preserve spacing and formatting",
-    "roundTemplateLiteral > should allow string values without rounding"
-  ]
+  "cases": {
+    "round > should round a number to default precision of 4": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should round a number to specified precision": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle negative numbers": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should convert -0 to 0": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle zero": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle integers": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle very small numbers": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle very large numbers": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "round > should handle edge case rounding": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should round values in template literal": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle template with no values": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle template with single value": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle negative values": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle zero values": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle integers": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle SVG path with multiple commands": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should handle empty string parts": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should preserve spacing and formatting": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    },
+    "roundTemplateLiteral > should allow string values without rounding": {
+      "excluded": "Calls round, a function inside Recharts, by itself. There is no such function here. Paths are written with one decimal of a thousandth of the plot, and their points are asserted within 0.06 px."
+    }
+  }
 }

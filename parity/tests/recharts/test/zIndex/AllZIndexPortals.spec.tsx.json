@@ -1,10 +1,11 @@
 {
   "source": "test/zIndex/AllZIndexPortals.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "AllZIndexPortals > should add z-index portal when z-index consumer is registered",
-    "AllZIndexPortals > should render one child for each of the registered elements"
-  ]
+  "cases": {
+    "AllZIndexPortals > should add z-index portal when z-index consumer is registered": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "AllZIndexPortals > should render one child for each of the registered elements": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    }
+  }
 }

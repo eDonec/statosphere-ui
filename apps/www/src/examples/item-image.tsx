@@ -29,7 +29,7 @@ export default function ItemImage() {
           <Item key={song.title} variant="outline" render={<a href="#" />}>
             <ItemMedia variant="image">
               <img
-                src={`https://avatar.vercel.sh/${song.title}`}
+                src={`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='80' height='80'%3E%3Cpath fill='%23a1a1aa' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2352525b' d='M0 8 8 0v8z'/%3E%3C/svg%3E`}
                 alt={song.title}
                 width={32}
                 height={32}

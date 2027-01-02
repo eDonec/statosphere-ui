@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import { buildRegistry } from "../../scripts/registry/build.ts";
 import { serveNpm, serveRegistry } from "../cli/utils/servers.ts";
 import { SAME_AS_SHADCN } from "./accepted.ts";
-import { getExamples, SITES, type SiteName } from "./pages.ts";
+import { CHARTS, getExamples, SITES, type SiteName } from "./pages.ts";
 
 const CLI = path.resolve(import.meta.dirname, "../..");
 const ROOT = path.resolve(CLI, "../..");
@@ -26,13 +26,13 @@ function getOwnImport(site: string, name: string) {
   }
   const file = name === "lib/cn" ? "utils" : name.replace(/^(?:lib|behaviours)\//, "");
   const folder = /^(?:lib|behaviours)\//.test(name) || name === "slot" ? "lib" : "components/ui";
-  const end = ["", "-behaviour", ".client"].find((candidate) =>
+  const end = ["", "-behaviour", ".client", "/index"].find((candidate) =>
     [".ts", ".tsx"].some((extension) => existsSync(path.join(site, "src", folder, `${file}${candidate}${extension}`))),
   );
   if (end === undefined) {
     throw new Error(`An example imports ${name}, and no item of the registry gives it.`);
   }
-  return `@/${folder}/${file}${end}`;
+  return `@/${folder}/${file}${end === "/index" ? "" : end}`;
 }
 
 async function writePages(site: string, name: SiteName, isTwin: boolean) {
@@ -61,6 +61,15 @@ export default () => (
 );
 `;
     await writeFile(path.join(site, "src/pages/look", `${example}.tsx`), convert(page));
+  }
+  if (!isTwin) {
+    await mkdir(path.join(site, "src/pages/charts"), { recursive: true });
+    for (const chart of Object.keys(CHARTS)) {
+      await writeFile(
+        path.join(site, "src/pages/charts", `${chart}.tsx`),
+        `import Chart from "@/components/${chart}";\n\nexport default () => <Chart />;\n`,
+      );
+    }
   }
   const config = path.join(site, "stato.config.ts");
   await writeFile(config, (await readFile(config, "utf8")).replace("defineConfig({", '$&\n  links: "warn",'));
@@ -117,6 +126,7 @@ export async function makeSites(folder: string) {
   await buildRegistry({
     components: path.join(ROOT, "packages/ui"),
     blocks: path.join(ROOT, "apps/www/src/blocks"),
+    charts: path.join(ROOT, "apps/www/src/charts"),
     output: path.join(folder, "r"),
     styles: Object.values(SITES).map(({ style }) => style),
   });
@@ -141,7 +151,7 @@ export async function makeSites(folder: string) {
       const site = path.join(folder, name);
       const direction = rtl ? "--rtl" : "--no-rtl";
       await cli(CLI, folder, "init", "--name", name, "--preset", style, direction, "--no-monorepo", "-y");
-      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date"]]) {
+      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date", ...Object.keys(CHARTS)]]) {
         await cli(path.join(site, "node_modules/@statosphere/ui-cli"), site, "add", ...wanted, "-y");
       }
       const added = new Set(readdirSync(path.join(site, "src/components/ui")));

@@ -121,9 +121,19 @@ export default function ButtonRtl() {
 }
 ```
 
+### People, pictures and addresses in the demos
+
+- The people are the twelve of `parity/cast.ts`, used the same way everywhere. Amira Haddad is the user of every app. Arabic examples have Arabic names.
+- Their pictures are our drawings, in `apps/www/public/avatars`, and the pictures of cards are in `apps/www/public/covers`. The build of a site stops at a picture path without a file, and a reader's site does not have our files. So `docs-engine/carry.ts` writes the avatars of an example into the code that the page shows, and other pictures in an example are `data:` addresses. A block takes its `.svg` files from `public` along in the registry.
+- Addresses are under `example.com`. No demo loads anything from another host: the site has the default policy, `img-src 'self' data:`.
+- `recast` in `parity/cast.ts` turns the names and pictures in shadcn's examples into ours, for `scripts/port-example.ts` and `npm run pictures`, so that the comparison stays exact. A new name in a ported example gets a line there. The examples of `bench/shadcn` carry the same names.
+- `apps/www/test/names.test.ts` reads the whole built site with its registry. It fails on a name or a host that `apps/www/test/names/allowed.json` does not list with a reason, and on an entry there that nothing needs any more.
+- Pictures of pages that the site shows: `apps/www/scripts/block-pictures.ts`, `pictures.ts` and `sera-pictures.ts`.
+
 ### Slips of shadcn that we do not copy
 
 - The versions in the menu of `apps/www/src/previews/sidebar-example.tsx` have `onClick`. shadcn writes `onSelect`, a prop of the Radix item that the Base UI one does not have, so a version cannot be chosen there.
+- The numbers at the corners of `chart-radar-label-custom` have no colour in shadcn, so they are black on black in the dark theme. Ours have `fill-foreground`.
 
 ## Names that change from React
 
@@ -204,6 +214,9 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 - A behaviour starts before the parts inside it (SPEC 10.2). In a row added in the browser their attributes, such as `data-value`, may still be missing then. Read items when they are needed, or watch for the attribute, as `choice.ts` and `command.client.ts` do. `late-items.test.ts` checks it.
 - `alone()` hides the rest of the page after the first frame of the popup, so that opening does not wait for it. It does nothing when the popup has closed or gone by then.
 - `whileOpen` also ends when an open popup leaves the page, because StatoSphere does not run the cleanup of a behaviour then (`docs/upstream/behaviour-in-a-condition.md`).
+- WebKit closes a popover without `beforetoggle` and `toggle` when a dialog opens or the full screen begins (`docs/upstream/webkit-popover-closes-silently.md`). `whileOpen` sees to it that both arrive, so a behaviour of an `auto` popover, or of a menu, that uses it may rely on them. A context menu is `manual`, which no engine closes for a dialog: `whileOpen` closes it too.
+- A behaviour that starts with `:hover` under it binds its trigger at once, and does not wait for `pointerleave` alone: Firefox may leave it out (`docs/upstream/firefox-pointerleave-not-told.md`).
+- A popup gives the focus back in `beforetoggle`, while it is still shown. At `toggle` it is too late inside a popover: Firefox drops the focus to the page as soon as the popup hides, the popover takes it a frame later, and under load that frame comes before `toggle`.
 - `composing` in `behaviours/while-open.ts` tells a key that belongs to an input method. Every handler of Escape asks it first.
 - A closed popup stays in the page for the duration on the popup itself, 150 ms without one, as in `tw-animate`. A `<dialog>` animates its children, so `lasting()` hands their duration on to it. With reduced motion a popup goes at once, which shadcn's does not.
 - Known limit: a Tooltip or Hover Card whose trigger lies under the pointer while the page loads can stay closed until the pointer leaves and comes back. Firefox sends `pointerover` before the script listens, and `pointermove` in `behaviours/hover.ts` acts only while a wait runs. shadcn's does not open under a pointer at rest either (9 of 9 loads in three engines), but the next movement opened it in 8 of them. To mend it, let the first `pointermove` over a trigger that is closed, not blocked and has had no `pointerover` do what `pointerover` does.
@@ -225,7 +238,7 @@ The popup stands alone in a `<div class="anchoring">`. Firefox places an anchore
 
 Nothing to do. `platform.css` keeps a closing `<dialog>` or popover on the screen while `data-closed:animate-out` runs, through `transition-behavior: allow-discrete`. Never wait for `animationend`.
 
-Without `overlay` (WebKit, Firefox) a closed popover stays laid out, and WebKit goes back to the fallback it chose last, even for another anchor. The last fallback, `var(--again, --fit)`, repeats one of the list, and another one while the popover is closed: the list changes when it opens and when it closes, and the browser chooses again. A new utility with `position-try-fallbacks` ends in it too.
+Without `overlay` (WebKit, Firefox) a closed popover stays laid out, and WebKit goes back to the fallback it chose last, even for another anchor. The last fallback, `var(--again, --fit)`, repeats one of the list, and another one while the popover is closed: the list changes when it opens and when it closes, and the browser chooses again. A new utility with `position-try-fallbacks` ends in it too. While a popup is open inside another one, `behaviours/hold.ts` keeps the outer one where it stands in WebKit (`docs/upstream/webkit-second-choice-in-moved-popup.md`).
 
 `data-starting-style:` and `data-ending-style:` work too, on the children of a `<dialog>`, on a popover and on the child of a `data-slot="*-viewport"` in either: they follow `@starting-style` and the closed state, and the attribute where a script sets one.
 
@@ -300,7 +313,7 @@ npm run bench:www         # script of each page of apps/www/dist, written to ben
 
 Measure sizes and speed again after a change of version of StatoSphere, of the components or of shadcn's side: a test fails when `speed.json` and `results.json` were made with different versions.
 
-The bench measures each component by itself, and cannot see what parts cost beside each other on one site. For that, `bench/www.json` holds the script of all pages of the website together, of the page in the middle, and of a page with buttons alone, with what loads later counted in. `apps/www/test/sizes.test.ts` fails when the average, the middle or the buttons grow by more than 2%. `npm run bench:www -- <dist> <dist before>` compares two builds, lists the pages that grew the most, and writes nothing. Write a larger number only with the reason in the commit.
+The bench measures each component by itself, and cannot see what parts cost beside each other on one site. For that, `bench/www.json` holds the script of all pages of the website together, of the page in the middle, and of a page with buttons alone, with what loads later counted in. `whole` is the same with the scripts written into the pages, and `charts` holds the pages that load a part of a chart, which count nowhere else. `apps/www/test/sizes.test.ts` fails when one of the averages, the middle or the buttons grow by more than 2%. `npm run bench:www -- <dist> <dist before>` compares two builds, lists the pages that grew the most, and writes nothing. Write a larger number only with the reason in the commit.
 
 The layout of the website puts a toaster only on the pages that can call a toast, `withSonner` and `withToasts` in `apps/www/src/pages/_layout.tsx`: the two took half of the script of the site when every page had both. A new example that calls `toast` needs its page in that list, and `apps/www/test/toasters.test.ts` fails until it is there.
 
@@ -356,3 +369,32 @@ A site that uses the library imports one of the eight style files and is done. O
 - A new block gets a line in `apps/www/src/blocks/index.ts` and its two pictures: `node apps/www/scripts/block-pictures.ts http://localhost:<port> <name>`, with the built site served there.
 - `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
 - The cards `assign-issue` and `bar-visualizer` are ported but on no page, as in shadcn's preview for Base UI.
+
+## The labels of an axis
+
+A label hides when it would come too close to its neighbour. The stylesheet decides that (`chart-spaced-x` and `chart-spaced-both` in `styles/chart.css`), so it works without a script and at every width.
+
+- The build estimates the width of each label in `ch` (`lib/chart/text-width.ts`). The estimate fits Geist and Inter and is too small for many other fonts, monospaced ones above all.
+- `chart-measure` holds all labels as one hidden text, a line each, from `data-labels`. Its width is the width of the widest label in the font that is really used. `chart-measured` makes that width a container width, which the ticks inside read as `--chart-label`. The width of the plot reaches them as `--chart-plot`.
+- The measured width counts once it exceeds the estimate by more than 3 px (`--over`). Below that the gap of 5 px takes it up, and the labels shown stay those of the estimate.
+
+`test/browser/chart-labels.test.ts` checks every font of `/create` at three widths.
+
+## The tooltip of a chart
+
+- One part with state serves every chart: `Tip` in `charts/tip.tsx`. It knows the number of rows, the active one and, for each row, bare numbers. It imports no scale and no geometry of a chart, so a page with fixed charts loads neither.
+- A part without state works the numbers out for each kind: `row-tip.tsx`, `dot-tip.tsx`, `pie-tip.tsx`, `radar-tip.tsx` and `radial-tip.tsx`. Each kind stands in a file of its own, because the live components of one file share one script.
+- They go to `Tip` through the context `TipPlaces` and not as props. The compiler writes the value of a fixed context into the page, and that of a changing one not, so a chart with changing data has no places in its HTML.
+- `Tip` sets `--at`, `--of` and `--v0`, `--v1` and so on. The CSS that makes places of them is written by the build. A `null` makes the size of a dot invalid, and the dot is then gone.
+- A closed tooltip has `display: none`. So it opens in its place and slides only from row to row, without a script for it.
+
+## Polar charts
+
+- The radius of a pie, a radar and radial bars follows the smaller side of the chart. CSS computes it from container units (`--r` in `chart-polar.css`), so no script measures and no text is scaled.
+- A radius is therefore pixels, a share of `--r`, or both. A function for `shape`, `label` or `content` gets it as one number that holds both: `outerRadius + 10` gives ten pixels more at every width, and `Sector` reads it. It is no number of pixels. Only a radius that the author gave in pixels is one.
+- `cx`, `cy`, `x` and `y` are 0 in these functions, because the group around them stands in its place already.
+- The registry holds what the build knows. A pie whose rows follow state takes them from `PieChart`: `<PieChart data={rows}><Pie dataKey="visitors" /></PieChart>`. Its legend keeps the rows of the build.
+- A function cannot close over state of the page. A pie with a picked slice takes `activeIndex`, and `shape` gets `isActive`. Both looks of each slice are in the page, one of them hidden. Text that follows state goes into `<Label>` as children.
+- A slice is the stroke of a circle, so that it can move in CSS. A gradient as its fill runs over the whole pie. With `cornerRadius` it is a path, and new values show at once.
+- A stack of radial bars is scaled to its sum. Recharts scales it to the largest single series and cuts the rest.
+- A share next to pixels in one path (a radar with `innerRadius` in pixels, round corners on a share) is drawn for a chart of 250 pixels and scaled from there.

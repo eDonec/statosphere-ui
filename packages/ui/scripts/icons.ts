@@ -199,5 +199,5 @@ const licences = Object.entries(sources).map(([name, address]) => {
 });
 writeFileSync(
   new URL("../THIRD-PARTY-LICENSES.txt", import.meta.url),
-  [`The icons in src/icons of @statosphere/ui, and the check marks of its checkbox, are drawings of these five sets.\nThey were turned from SVG files into StatoSphere components: the paths are theirs, the elements around them are not.\n`, ...licences].join(`\n${"-".repeat(72)}\n\n`),
+  [`The icons in src/icons of @statosphere/ui, and the check marks of its checkbox, are drawings of these five sets.\nThey were turned from SVG files into StatoSphere components: the paths are theirs, the elements around them are not.\n`, ...licences].join(`\n${"-".repeat(72)}\n\n`) + `\n${readFileSync(new URL("licences-charts.txt", import.meta.url), "utf8")}`,
 );

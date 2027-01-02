@@ -32,7 +32,7 @@ export function GithubProfile() {
           <FieldGroup>
             <Field>
               <FieldLabel for="name">Name</FieldLabel>
-              <Input id="name" placeholder="shadcn" />
+              <Input id="name" placeholder="amira" />
               <FieldDescription>
                 Your name may appear around GitHub where you contribute or are
                 mentioned. You can remove it at any time.
@@ -41,11 +41,11 @@ export function GithubProfile() {
             <Field>
               <FieldLabel for="email">Public Email</FieldLabel>
               <NativeSelect id="email">
-                <NativeSelectOption value="m@shadcn.com">
-                  m@shadcn.com
+                <NativeSelectOption value="amira@example.com">
+                  amira@example.com
                 </NativeSelectOption>
-                <NativeSelectOption value="m@gmail.com">
-                  m@gmail.com
+                <NativeSelectOption value="amira@work.example.com">
+                  amira@work.example.com
                 </NativeSelectOption>
               </NativeSelect>
               <FieldDescription>

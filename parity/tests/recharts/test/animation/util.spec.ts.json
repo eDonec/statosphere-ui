@@ -1,19 +1,38 @@
 {
   "source": "test/animation/util.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getDashCase > should convert camelCase to dash-case",
-    "getTransitionVal > should return correct transition string for multiple props",
-    "getTransitionVal > should handle empty props array",
-    "getTransitionVal > should handle numeric and string duration",
-    "getIntersectionKeys > should return keys present in both objects",
-    "getIntersectionKeys > should return empty array if no intersection",
-    "getIntersectionKeys > should return all keys if objects have same keys",
-    "getIntersectionKeys > should handle empty objects",
-    "mapObject > should map values using provided function",
-    "mapObject > should do nothing on an empty object",
-    "mapObject > should allow mapping keys to undefined"
-  ]
+  "cases": {
+    "getDashCase > should convert camelCase to dash-case": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should return correct transition string for multiple props": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should handle empty props array": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getTransitionVal > should handle numeric and string duration": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return keys present in both objects": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return empty array if no intersection": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should return all keys if objects have same keys": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "getIntersectionKeys > should handle empty objects": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should map values using provided function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should do nothing on an empty object": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "mapObject > should allow mapping keys to undefined": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
+  }
 }

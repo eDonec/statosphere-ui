@@ -10,7 +10,7 @@
     "preview": "stato preview"
   },
   "dependencies": {
-    "statosphere": "^0.12.1"
+    "statosphere": "^0.12.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

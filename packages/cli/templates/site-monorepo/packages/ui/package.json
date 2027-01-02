@@ -13,7 +13,7 @@
     "./hooks/*": "./src/hooks/*.ts"
   },
   "dependencies": {
-    "statosphere": "^0.12.1",
+    "statosphere": "^0.12.2",
     "tailwindcss": "^4.3.5"
   }
 }

@@ -19,7 +19,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
-    "statosphere": "^0.12.1"
+    "statosphere": "^0.12.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

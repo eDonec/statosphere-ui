@@ -138,6 +138,35 @@ describe("a StatoSphere site", () => {
     expect(await fs.readFile(path.join(site, "dist/card/index.html"), "utf8")).toContain('data-slot="card"')
   }, 600000)
 
+  it("takes components with pnpm while its build scripts wait for a decision, and says so once", async () => {
+    const site = path.join(folder, "site-undecided")
+    await fs.copy(path.resolve(import.meta.dirname, "../../../templates/site"), site)
+    await fs.remove(path.join(site, "pnpm-workspace.yaml"))
+    await fs.writeFile(path.join(site, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
+
+    const told = (output: string) => output.split("pnpm did not run the build scripts of esbuild").length - 1
+    for (const [args, file] of [
+      [["init", "-y", "--preset", "nova"], "src/lib/utils.ts"],
+      [["add", "button", "-y"], "src/components/ui/button.tsx"],
+      [["add", "chart", "-y"], "src/components/ui/chart.tsx"],
+    ] as const) {
+      const ran = await npxStatoUi(site, [...args], { timeout: 300000 })
+      expect(ran.exitCode, ran.stdout + ran.stderr).toBe(0)
+      expect(await fs.pathExists(path.join(site, file)), file).toBe(true)
+      if (args[0] === "init") {
+        expect(told(ran.stderr), ran.stderr).toBe(1)
+        expect(ran.stderr).toContain("pnpm approve-builds")
+      }
+    }
+    const decided = path.join(site, "pnpm-workspace.yaml")
+    if (await fs.pathExists(decided)) {
+      expect(await fs.readFile(decided, "utf8")).not.toMatch(/esbuild: true/)
+    }
+    const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
+    run(site, stato, "check")
+    run(site, stato, "build")
+  }, 600000)
+
   for (const manager of ["npm", "pnpm"]) {
     itOrWaits(`site.test.ts > a StatoSphere site > is created as a monorepo with ${manager}, and builds`, async () => {
       const name = `mono-${manager}`

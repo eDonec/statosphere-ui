@@ -11,7 +11,7 @@ import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
 import { createServer } from "../mcp/index.ts";
 import { withNeededVersion } from "../needed-versions.ts";
-import { execa } from "../run.ts";
+import { runPackageManager } from "../run-package-manager.ts";
 import { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
 import { updateDependencies } from "../updaters/update-dependencies.ts";
@@ -154,7 +154,7 @@ mcp
           const devFlag = packageManager === "npm" ? "--save-dev" : "-D";
 
           const installSpinner = spinner("Installing dependencies...").start();
-          await execa(packageManager, [installCommand, devFlag, ...DEPENDENCIES], {
+          await runPackageManager(packageManager, [installCommand, devFlag, ...DEPENDENCIES], {
             cwd: options.cwd,
           });
           installSpinner.succeed("Installing dependencies.");
@@ -189,7 +189,7 @@ args = ["@statosphere/ui-cli@${MCP_VERSION}", "mcp"]`);
         const devFlag = packageManager === "npm" ? "--save-dev" : "-D";
 
         const installSpinner = spinner("Installing dependencies...").start();
-        await execa(packageManager, [installCommand, devFlag, ...DEPENDENCIES], {
+        await runPackageManager(packageManager, [installCommand, devFlag, ...DEPENDENCIES], {
           cwd: options.cwd,
         });
         installSpinner.succeed("Installing dependencies.");

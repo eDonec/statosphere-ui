@@ -5,6 +5,7 @@ import { getPackageInfo } from "../get-package-info.ts";
 import { getPackageManager } from "../get-package-manager.ts";
 import { withNeededVersion } from "../needed-versions.ts";
 import { execa } from "../run.ts";
+import { runPackageManager } from "../run-package-manager.ts";
 import type { RegistryItem } from "../schema/schema.ts";
 import { spinner } from "../spinner.ts";
 
@@ -88,7 +89,7 @@ export async function removeDependencies(cwd: string, dependencies: string[]) {
     return;
   }
 
-  await execa(packageManager, ["remove", "--", ...dependencies], { cwd });
+  await runPackageManager(packageManager, ["remove", "--", ...dependencies], { cwd });
 }
 
 function normalizeDependencyRequests(
@@ -197,13 +198,13 @@ async function installWithPackageManager(
   assertSafeDependencies(devDependencies);
 
   if (dependencies.length) {
-    await execa(packageManager, ["add", "--", ...dependencies], {
+    await runPackageManager(packageManager, ["add", "--", ...dependencies], {
       cwd,
     });
   }
 
   if (devDependencies.length) {
-    await execa(packageManager, ["add", "-D", "--", ...devDependencies], {
+    await runPackageManager(packageManager, ["add", "-D", "--", ...devDependencies], {
       cwd,
     });
   }

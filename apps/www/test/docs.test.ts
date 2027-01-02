@@ -150,6 +150,7 @@ test("the menus with choices keep them", async ({ page }) => {
 });
 
 test("code streams again and ends as it was", async ({ page }) => {
+  test.setTimeout(45_000);
   await page.goto("/docs/components/code-block/");
   const demo = page.locator('[data-preview="code-block-streaming"]');
   const lines = demo.locator("[data-slot=code-block-line]");

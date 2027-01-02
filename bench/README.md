@@ -72,13 +72,13 @@ The same code, `src/speed/observer.ts`, watches both sides. A sample in which th
 
 ### The verdict
 
-The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published. There are 180 comparisons, so at 99% one or two of them can be wrong by chance.
+The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published. There are 188 comparisons, so at 99% one or two of them can be wrong by chance.
 
 ### Checking the clock
 
 `npm run speed:verify -w bench` records a trace of the browser beside the benchmark, for six components that open something. It prints the benchmark's number, the moment the trace says that frame was handed on for display, and the first picture in which the place of the popup looks different. Run it after `npm run speed`, which builds the pages.
 
-On 31 December 2026, right after the published run and in the same conditions, 60 samples of the first opening on the slowed processor were traced. The frame was handed on 1.2 to 4.9 ms after the benchmark's number on our side (2.4 in the middle), and 1.0 to 3.9 ms on shadcn's (2.2). An earlier check, drawn by the processor, gave 0.4 to 6.2 ms.
+On 31 December 2026, right after the run for 0.1.2 and in the same conditions, 60 samples of the first opening on the slowed processor were traced. The frame was handed on 1.2 to 4.9 ms after the benchmark's number on our side (2.4 in the middle), and 1.0 to 3.9 ms on shadcn's (2.2). An earlier check, drawn by the processor, gave 0.4 to 6.2 ms.
 
 The picture of a dialog or a sheet comes later than the number on both sides, because they fade or slide in and the first frames are faint or at the edge.
 

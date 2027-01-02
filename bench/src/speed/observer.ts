@@ -3,6 +3,7 @@ export type Seen =
   | { kind: "unfolded"; selector: string; text: string }
   | { kind: "leaving"; selector: string }
   | { kind: "moved"; selector: string; nth?: number }
+  | { kind: "redrawn"; selector: string }
   | { kind: "styled"; selector: string; properties: readonly string[]; text?: string }
   | { kind: "changed"; selector: string }
   | { kind: "count"; selector: string; count: number }
@@ -53,6 +54,15 @@ export function install(): void {
         });
     if (seen.kind === "count") return () => all(seen.selector).filter(visible).length === seen.count;
     if (seen.kind === "text") return () => all(seen.selector).some((element) => visible(element) && words(element) === seen.text);
+    if (seen.kind === "redrawn") {
+      const before = all(seen.selector)[0];
+      if (!before) throw new Error(`nothing matches ${seen.selector}`);
+      const from = box(before);
+      return () => {
+        const [now] = all(seen.selector);
+        return now !== undefined && visible(now) && far(from, box(now));
+      };
+    }
     if (seen.kind === "value") return () => all(seen.selector).some((element) => (element as HTMLInputElement).value === seen.text);
     if (seen.kind === "styled") {
       const look = (): string => {

@@ -50,6 +50,7 @@ The time from the input until the first frame that shows the result is ready to 
 
 - Something that opens is in the window, not hidden, and its opacity is above 0. An animation counts from its first visible frame, not from its end.
 - Something that closes has begun to fade, has moved, or is gone.
+- The first bar of a chart has another height. Recharts puts new elements in the place of the old bars, so the bar is looked up again in each frame, on both sides.
 - A control has changed its colour, a list its number of entries, a field its text.
 
 The same code, `src/speed/observer.ts`, watches both sides. A sample in which the result was there before the input, or did not come within 5 seconds, stops the run.

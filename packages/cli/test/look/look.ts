@@ -52,6 +52,17 @@ export async function settle(page: Page) {
       }
     }
     await frame();
+    const places = () =>
+      Array.from(document.body.querySelectorAll("*"), (element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return `${x} ${y} ${width} ${height}`;
+      }).join();
+    for (let before = "", still = 0; still < 2 && performance.now() < end; ) {
+      await frame();
+      const now = places();
+      still = now === before ? still + 1 : 0;
+      before = now;
+    }
   });
 }
 

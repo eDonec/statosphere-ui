@@ -70,6 +70,7 @@ test.beforeEach(({ context }) => stayLocal(context));
 for (const name of Object.keys(SITES) as SiteName[]) {
   for (const example of getExamples(name)) {
     test(`${name} > ${example} looks like the page made with @statosphere/ui`, async ({ browser, contextOptions, page: site }) => {
+      test.slow(example === "corners", "it loads its page 44 times on each side");
       const context = await browser.newContext(contextOptions);
       await stayLocal(context);
       const twin = await context.newPage();

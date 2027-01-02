@@ -207,7 +207,7 @@ Displays project info and `components.json` configuration. Run this first to dis
 | ------------------ | --------- | -------------------------------------------------------------------- |
 | `framework`        | `string`  | `StatoSphere`, or `Manual` when the project does not depend on it    |
 | `frameworkName`    | `string`  | `statosphere` or `manual`                                            |
-| `frameworkVersion` | `string`  | Framework version (e.g. `0.12.0`)                                    |
+| `frameworkVersion` | `string`  | Framework version (e.g. `0.12.1`)                                    |
 | `srcDirectory`     | `boolean` | Whether the project uses a `src/` directory                          |
 | `tailwindVersion`  | `string`  | `"v3"` or `"v4"`. Components need `"v4"`                             |
 | `tailwindConfig`   | `string`  | Path to the Tailwind config file, usually `null`                     |
